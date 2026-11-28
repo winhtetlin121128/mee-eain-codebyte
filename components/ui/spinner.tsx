@@ -1,0 +1,1 @@
+export function Spinner({ label = "Loading" }: { label?: string }) { return <span role="status" aria-label={label} style={{ display: "inline-block", width: 20, height: 20, border: "2px solid #365036", borderTopColor: "var(--green)", borderRadius: "50%", animation: "spin 0.7s linear infinite" }} />; }

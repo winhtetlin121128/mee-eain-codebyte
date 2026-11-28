@@ -1,0 +1,11 @@
+"use client";
+import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+
+const demos = [["Admin", "admin@meeeain.dev"], ["Volunteer", "volunteer@meeeain.dev"], ["Learner", "aung@meeeain.dev"], ["Learner", "susu@meeeain.dev"], ["Learner", "minthu@meeeain.dev"], ["Learner", "hnin@meeeain.dev"]];
+export function LoginForm() {
+  const router = useRouter(); const [error, setError] = useState(""); const [loading, setLoading] = useState(false);
+  async function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setError(""); setLoading(true); const data = new FormData(event.currentTarget); try { const response = await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: data.get("email"), password: data.get("password") }) }); const result = await response.json() as { redirectTo?: string; error?: string }; if (!response.ok || !result.redirectTo) throw new Error(result.error ?? "Sign in failed"); router.push(result.redirectTo); } catch (caught) { setError(caught instanceof Error ? caught.message : "Sign in failed"); } finally { setLoading(false); } }
+  return <section className="form panel"><Link className="logo" href="/">Mee-Eain<span className="cursor">_</span></Link><h1>WELCOME BACK</h1><p className="muted">Sign in to continue your learning journey.</p><form className="stack" onSubmit={submit}><label><span className="label">Email</span><input className="input" name="email" type="email" autoComplete="email" required /></label><label><span className="label">Password</span><input className="input" name="password" type="password" autoComplete="current-password" required /></label>{error && <p role="alert" style={{ color: "var(--danger)" }}>{error}</p>}<button className="button button-primary" disabled={loading}>{loading ? "Connecting…" : "Login"}</button></form><div className="panel" style={{ marginTop: 24, padding: 14 }}><strong>Demo accounts · development only</strong><p className="muted">Password: MeeEain#2026</p><ul>{demos.map(([role, email]) => <li key={email}><span className="muted">{role} · </span>{email}</li>)}</ul></div></section>;
+}

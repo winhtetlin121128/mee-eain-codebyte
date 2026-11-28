@@ -1,0 +1,57 @@
+"use server";
+import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { getDb } from "@/db";
+import { achievements, bottles, conversations, enrollments, items, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
+import { requireRole } from "@/lib/guards";
+
+export async function saveProfile(input: { name: string; bio: string }) {
+  const user = await requireRole("user"); const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500) }).parse(input);
+  await getDb().update(users).set(data).where(eq(users.id, user.id)); revalidatePath("/app/dashboard/profile");
+}
+export async function submitQuiz(optionIds: string[]) {
+  const user = await requireRole("user"); if (user.quizCompleted) throw new Error("This quiz has already been completed."); const ids = z.array(z.string().uuid()).length(3).parse(optionIds); const db = getDb();
+  const options = await db.select().from(quizOptions).where(inArray(quizOptions.id, ids));
+  if (options.length !== 3 || new Set(options.map((option) => option.questionId)).size !== 3) throw new Error("Choose one answer for each quiz question.");
+  const questionCount = (await db.select({ value: sql<number>`count(*)::int` }).from(quizQuestions))[0]?.value ?? 0;
+  if (questionCount !== 3) throw new Error("The career quiz is not configured.");
+  const counts = new Map<string, number>(); for (const option of options) counts.set(option.careerTag, (counts.get(option.careerTag) ?? 0) + 1);
+  const career = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "developer";
+  for (const option of options) await db.insert(quizAnswers).values({ userId: user.id, questionId: option.questionId, optionId: option.id });
+  await db.update(users).set({ quizCompleted: true, careerResult: career, xp: sql`${users.xp} + 50` }).where(eq(users.id, user.id));
+  if (Math.floor((user.xp + 50) / 50) > Math.floor(user.xp / 50)) {
+    const bottle = (await db.select().from(items).where(eq(items.name, "Empty Bottle")).limit(1))[0];
+    if (bottle) await db.insert(userItems).values({ userId: user.id, itemId: bottle.id, quantity: 1 }).onConflictDoUpdate({ target: [userItems.userId, userItems.itemId], set: { quantity: sql`${userItems.quantity} + 1` } });
+  }
+  const firstQuiz = (await db.select().from(achievements).where(eq(achievements.key, "first-quiz")).limit(1))[0];
+  if (firstQuiz) await db.insert(userAchievements).values({ userId: user.id, achievementId: firstQuiz.id }).onConflictDoNothing();
+  revalidatePath("/app");
+  return career;
+}
+export async function enroll(courseId: string) {
+  const user = await requireRole("user"); const id = z.string().uuid().parse(courseId); await getDb().insert(enrollments).values({ userId: user.id, courseId: id }).onConflictDoNothing(); revalidatePath("/app/dashboard/courses");
+}
+export async function throwBottle(body: string) {
+  const user = await requireRole("user"); z.string().trim().min(1).max(500).parse(body); const db = getDb();
+  const bottleItem = (await db.select().from(items).where(eq(items.name, "Empty Bottle")).limit(1))[0]; if (!bottleItem) throw new Error("Bottle inventory is not set up yet.");
+  const stock = (await db.select().from(userItems).where(and(eq(userItems.userId, user.id), eq(userItems.itemId, bottleItem.id))).limit(1))[0]; if (!stock || stock.quantity < 1) throw new Error("You need an empty bottle before sending a message.");
+  await db.update(userItems).set({ quantity: sql`${userItems.quantity} - 1` }).where(eq(userItems.id, stock.id));
+  const created = (await db.insert(bottles).values({ senderId: user.id, body, status: "drifting" }).returning())[0];
+  const recipient = (await db.select({ id: users.id }).from(users).where(and(eq(users.role, "user"), sql`${users.id} <> ${user.id}`, notInArray(sql`${users.id}::text`, created.passedTo))).orderBy(sql`random()`).limit(1))[0];
+  if (recipient) await db.update(bottles).set({ recipientId: recipient.id, status: "delivered", deliveredAt: new Date() }).where(eq(bottles.id, created.id));
+  revalidatePath("/app/dashboard/bottle"); return recipient ? "delivered" : "drifting";
+}
+export async function receiveBottle(id: string, decision: "accept" | "release") {
+  const user = await requireRole("user"); const bottleId = z.string().uuid().parse(id); const db = getDb();
+  const bottle = (await db.select().from(bottles).where(and(eq(bottles.id, bottleId), eq(bottles.recipientId, user.id), eq(bottles.status, "delivered"))).limit(1))[0]; if (!bottle) throw new Error("This bottle is no longer available.");
+  if (decision === "accept") {
+    await db.update(bottles).set({ status: "accepted" }).where(eq(bottles.id, bottleId));
+    const conversation = (await db.insert(conversations).values({ userAId: bottle.senderId, userBId: user.id, bottleId }).returning())[0];
+    const achievement = (await db.select().from(achievements).where(eq(achievements.key, "first-contact")).limit(1))[0]; if (achievement) await db.insert(userAchievements).values({ userId: user.id, achievementId: achievement.id }).onConflictDoNothing();
+    return conversation.id;
+  }
+  const passed = [...bottle.passedTo, user.id];
+  const recipient = (await db.select({ id: users.id }).from(users).where(and(eq(users.role, "user"), sql`${users.id} <> ${bottle.senderId}`, notInArray(sql`${users.id}::text`, passed))).orderBy(sql`random()`).limit(1))[0];
+  await db.update(bottles).set({ passedTo: passed, recipientId: recipient?.id ?? null, status: recipient ? "delivered" : "drifting", deliveredAt: recipient ? new Date() : null }).where(eq(bottles.id, bottleId)); revalidatePath("/app/dashboard/bottle"); return null;
+}

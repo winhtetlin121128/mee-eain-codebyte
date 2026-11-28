@@ -1,0 +1,3 @@
+import { getDb } from "@/db"; import { users } from "@/db/schema"; import { UserRoles } from "@/components/user-roles";
+export const dynamic = "force-dynamic";
+export default async function UsersPage() { const rows = await getDb().select().from(users); return <><p className="eyebrow">Access management</p><h1 className="page-title">Users</h1><section className="panel table-wrap"><table className="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>XP</th></tr></thead><tbody>{rows.map((user) => <tr key={user.id}><td>{user.name}</td><td>{user.email}</td><td><UserRoles id={user.id} role={user.role} /></td><td>{user.xp}</td></tr>)}</tbody></table></section></>; }

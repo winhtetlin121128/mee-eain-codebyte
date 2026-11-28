@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";
+import { enroll } from "@/lib/actions/user";
+type Course = { id: string; title: string; description: string; level: string; lessonsCount: number };
+export function CourseList({ courses, enrollments }: { courses: Course[]; enrollments: Array<{ courseId: string; progress: number }> }) { const [busy, setBusy] = useState(""); return <div className="grid grid-2">{courses.map((course) => { const progress = enrollments.find((item) => item.courseId === course.id)?.progress; return <article className="panel stack" key={course.id}><span className="badge">{course.level} · {course.lessonsCount} lessons</span><h2 className="card-title">{course.title}</h2><p className="muted">{course.description}</p>{progress !== undefined ? <><div className="progress"><span style={{ width: `${progress}%` }} /></div><small className="muted">{progress}% complete</small></> : <button className="button" disabled={busy === course.id} onClick={async () => { setBusy(course.id); await enroll(course.id); setBusy(""); }}>{busy === course.id ? "Enrolling…" : "Enroll"}</button>}</article>; })}</div>; }
