@@ -10,15 +10,13 @@ export async function completeAppSession() {
     throw new Error(sessionError?.message || "Your account was created. Verify your email if prompted, then sign in.");
   }
 
-  const { data, error: tokenError } = await authClient.token();
-  if (tokenError || !data?.token) throw new Error(tokenError?.message || "Neon did not issue an app token.");
-
   const response = await fetch("/api/auth/session", {
     method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ token: data.token }),
   });
-  const result = await response.json() as AppSessionResponse;
+  const body = await response.text();
+  let result: AppSessionResponse = {};
+  try { result = body ? JSON.parse(body) as AppSessionResponse : {}; }
+  catch { throw new Error(`App session handoff returned invalid JSON (HTTP ${response.status}).`); }
   if (!response.ok || !result.redirectTo) throw new Error(result.error || "Could not finish signing in.");
   return result.redirectTo;
 }

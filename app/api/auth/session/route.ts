@@ -1,16 +1,18 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
+import { auth } from "@/lib/auth/server";
 import { getOrCreateAppUser } from "@/lib/auth/app-user";
 import { setSessionToken } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
-const input = z.object({ token: z.string().min(1) });
 
-export async function POST(request: Request) {
+export async function POST() {
   try {
-    const { token } = input.parse(await request.json());
-    const user = await getOrCreateAppUser(token);
-    await setSessionToken(token);
+    const { data, error } = await auth.getSession();
+    if (error || !data?.user?.id || !data.user.email) {
+      return NextResponse.json({ error: error?.message || "No active Neon Auth session was found." }, { status: 401 });
+    }
+    const user = await getOrCreateAppUser({ id: data.user.id, email: data.user.email, name: data.user.name });
+    await setSessionToken(user.id);
     const redirectTo = user.role === "user" ? user.quizCompleted ? "/app" : "/app/quiz" : `/${user.role}`;
     return NextResponse.json({ redirectTo });
   } catch (error) {
