@@ -4,8 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
-
-type AuthResponse = { redirectTo?: string; error?: string };
+import { completeAppSession } from "@/lib/auth/complete-client-session";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -19,14 +18,13 @@ export function RegisterForm() {
     setLoading(true);
     const form = new FormData(event.currentTarget);
     try {
-      const response = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: form.get("name"), email: form.get("email"), password: form.get("password") }),
+      const { error: signUpError } = await authClient.signUp.email({
+        name: String(form.get("name") ?? "").trim(),
+        email: String(form.get("email") ?? "").trim(),
+        password: String(form.get("password") ?? ""),
       });
-      const result = await response.json() as AuthResponse;
-      if (!response.ok || !result.redirectTo) throw new Error(result.error ?? "Could not create your account.");
-      router.push(result.redirectTo);
+      if (signUpError) throw new Error(signUpError.message || "Could not create your account.");
+      router.push(await completeAppSession());
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not create your account.");
     } finally {

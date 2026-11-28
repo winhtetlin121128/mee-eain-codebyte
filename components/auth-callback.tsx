@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth/client";
+import { completeAppSession } from "@/lib/auth/complete-client-session";
 
 export function AuthCallback() {
   const router = useRouter();
@@ -13,18 +13,8 @@ export function AuthCallback() {
     let active = true;
     async function finishSignIn() {
       try {
-        const { data: session, error: sessionError } = await authClient.getSession();
-        if (sessionError || !session?.user) throw new Error(sessionError?.message || "Neon did not establish a session for this Google account.");
-        const { data, error: tokenError } = await authClient.token();
-        if (tokenError || !data?.token) throw new Error(tokenError?.message || "Neon established the session but did not issue an app token.");
-        const response = await fetch("/api/auth/session", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ token: data.token }),
-        });
-        const result = await response.json() as { redirectTo?: string; error?: string };
-        if (!response.ok || !result.redirectTo) throw new Error(result.error ?? "Could not finish signing in.");
-        if (active) router.replace(result.redirectTo);
+        const redirectTo = await completeAppSession();
+        if (active) router.replace(redirectTo);
       } catch (caught) {
         if (active) setError(caught instanceof Error ? caught.message : "Could not finish signing in.");
       }
