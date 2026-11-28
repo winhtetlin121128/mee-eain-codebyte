@@ -1,17 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 
 export function AuthCallback() {
   const router = useRouter();
   const [error, setError] = useState("");
+  const started = useRef(false);
 
   useEffect(() => {
     let active = true;
     async function finishSignIn() {
       try {
+        const { data: session, error: sessionError } = await authClient.getSession();
+        if (sessionError || !session?.user) throw new Error(sessionError?.message || "Google did not return a session.");
         const { data, error: tokenError } = await authClient.token();
         if (tokenError || !data?.token) throw new Error(tokenError?.message || "Google did not return a session.");
         const response = await fetch("/api/auth/session", {
@@ -26,7 +29,10 @@ export function AuthCallback() {
         if (active) setError(caught instanceof Error ? caught.message : "Could not finish signing in.");
       }
     }
-    void finishSignIn();
+    if (!started.current) {
+      started.current = true;
+      void finishSignIn();
+    }
     return () => { active = false; };
   }, [router]);
 
