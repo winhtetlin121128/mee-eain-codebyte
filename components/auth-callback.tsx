@@ -14,9 +14,9 @@ export function AuthCallback() {
     async function finishSignIn() {
       try {
         const { data: session, error: sessionError } = await authClient.getSession();
-        if (sessionError || !session?.user) throw new Error(sessionError?.message || "Google did not return a session.");
+        if (sessionError || !session?.user) throw new Error(sessionError?.message || "Neon did not establish a session for this Google account.");
         const { data, error: tokenError } = await authClient.token();
-        if (tokenError || !data?.token) throw new Error(tokenError?.message || "Google did not return a session.");
+        if (tokenError || !data?.token) throw new Error(tokenError?.message || "Neon established the session but did not issue an app token.");
         const response = await fetch("/api/auth/session", {
           method: "POST",
           headers: { "content-type": "application/json" },
