@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Press_Start_2P } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { ToastProvider } from "@/components/ui/toast";
 import "./globals.css";
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
+const sans = Geist({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const pixel = Press_Start_2P({
-  variable: "--font-pixel",
-  weight: "400",
+const mono = Geist_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
@@ -21,6 +20,6 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${mono.variable} ${pixel.variable}`}><body><ToastProvider>{children}</ToastProvider></body></html>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}><body><ToastProvider>{children}</ToastProvider></body></html>
   );
 }
