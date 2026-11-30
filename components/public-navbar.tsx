@@ -4,8 +4,7 @@ import { LearnDropdown } from "@/components/learn-dropdown";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 
 const links = [
-  ["Home", "guide"],
-  ["Guide", "guide"],
+  ["Home", "explore"],
   ["Explore", "explore"],
   ["About", "about"],
   ["Pricing", "pricing"],
@@ -21,9 +20,9 @@ export function PublicNavbar() {
       <nav className="public-nav" aria-label="Main navigation">
         <Logo />
         <div className="public-nav-links">
-          {links.slice(0, 2).map(navLink)}
+          {links.slice(0, 1).map(navLink)}
           <LearnDropdown />
-          {links.slice(2).map(navLink)}
+          {links.slice(1).map(navLink)}
         </div>
         <Link className="public-nav-login" href="/login">Login</Link>
       </nav>

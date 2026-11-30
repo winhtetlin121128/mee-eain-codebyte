@@ -3,11 +3,10 @@ import { PublicFooter } from "@/components/public-footer";
 import { AnimatedLandingContent } from "@/components/animated-landing-content";
 
 const sections = [
-  { id: "guide", number: "01", overline: "FIND YOUR WAY", eyebrow: "A GUIDE FOR WHAT'S NEXT", before: "Start with a", accent: "step." },
-  { id: "explore", number: "02", overline: "SEE WHAT'S OUT THERE", eyebrow: "FIND A NEW DIRECTION", before: "Follow your", accent: "curiosity." },
-  { id: "about", number: "03", overline: "GROWING TOGETHER", eyebrow: "A COMMUNITY THAT GETS IT", before: "Better,", accent: "together." },
-  { id: "welcome", number: "04", overline: "OUT HERE TOGETHER", eyebrow: "A LITTLE SPACE ON THE INTERNET", before: "Pull up a", accent: "chair." },
-  { id: "pricing", number: "05", overline: "YOUR NEXT CHAPTER", eyebrow: "ROOM TO KEEP GOING", before: "Make space", accent: "for more." },
+  { id: "explore", number: "01", overline: "SEE WHAT'S OUT THERE", eyebrow: "FIND A NEW DIRECTION", before: "Follow your", accent: "curiosity." },
+  { id: "about", number: "02", overline: "GROWING TOGETHER", eyebrow: "A COMMUNITY THAT GETS IT", before: "Better,", accent: "together." },
+  { id: "welcome", number: "03", overline: "OUT HERE TOGETHER", eyebrow: "A LITTLE SPACE ON THE INTERNET", before: "Pull up a", accent: "chair." },
+  { id: "pricing", number: "04", overline: "YOUR NEXT CHAPTER", eyebrow: "ROOM TO KEEP GOING", before: "Make space", accent: "for more." },
 ] as const;
 
 export function LandingSections() {

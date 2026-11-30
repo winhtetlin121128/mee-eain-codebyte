@@ -3,8 +3,7 @@ import { Logo } from "@/components/ui/logo";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 
 const footerLinks = [
-  ["Home", "#guide"],
-  ["Guide", "#guide"],
+  ["Home", "#explore"],
   ["Explore", "#explore"],
   ["About", "#about"],
   ["Pricing", "#pricing"],
@@ -21,7 +20,7 @@ const careerAreas = [
 export function PublicFooter() {
   return (
     <footer className="public-footer">
-      <SmoothScrollLink className="footer-top-link" href="#guide" aria-label="Back to top">↑</SmoothScrollLink>
+      <SmoothScrollLink className="footer-top-link" href="#explore" aria-label="Back to top">↑</SmoothScrollLink>
       <div className="footer-inner">
         <div className="footer-main">
           <div className="footer-brand">
