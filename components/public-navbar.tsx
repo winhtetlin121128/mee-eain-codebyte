@@ -3,7 +3,7 @@ import { Logo } from "@/components/ui/logo";
 import { LearnDropdown } from "@/components/learn-dropdown";
 
 const links = [
-  ["Home", "home"],
+  ["Home", "guide"],
   ["Guide", "guide"],
   ["Explore", "explore"],
   ["About", "about"],
