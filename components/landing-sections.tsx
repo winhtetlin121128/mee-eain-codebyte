@@ -1,5 +1,6 @@
 import { PublicNavbar } from "@/components/public-navbar";
 import { PublicFooter } from "@/components/public-footer";
+import { AnimatedLandingContent } from "@/components/animated-landing-content";
 
 const sections = [
   { id: "guide", number: "01", overline: "FIND YOUR WAY", eyebrow: "A GUIDE FOR WHAT'S NEXT", before: "Start with a", accent: "step." },
@@ -24,7 +25,7 @@ export function LandingSections() {
                 className="landing-section"
                 aria-labelledby={`${section.id}-title`}
               >
-                <div className="landing-section-content">
+                <AnimatedLandingContent>
                   <div className="section-overline">
                     <span>{section.number}</span>
                     <span className="section-overline-rule" aria-hidden="true" />
@@ -34,7 +35,7 @@ export function LandingSections() {
                   <TitleTag className="section-title" id={`${section.id}-title`}>
                     {section.before} <span>{section.accent}</span>
                   </TitleTag>
-                </div>
+                </AnimatedLandingContent>
               </section>
             );
           })}

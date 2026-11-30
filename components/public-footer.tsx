@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
+import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 
 const footerLinks = [
   ["Home", "#guide"],
@@ -20,19 +21,19 @@ const careerAreas = [
 export function PublicFooter() {
   return (
     <footer className="public-footer">
-      <a className="footer-top-link" href="#guide" aria-label="Back to top">↑</a>
+      <SmoothScrollLink className="footer-top-link" href="#guide" aria-label="Back to top">↑</SmoothScrollLink>
       <div className="footer-inner">
         <div className="footer-main">
           <div className="footer-brand">
             <Logo />
-            <span className="footer-brand-tag"><i aria-hidden="true" /> LEARN · CONNECT · GROW</span>
+            <span className="footer-brand-tag"><i aria-hidden="true" /> LEARNING-PLATFORM</span>
             <p>A learning community for curious minds across Myanmar and ASEAN.</p>
           </div>
 
           <nav className="footer-columns" aria-label="Footer navigation">
             <section>
               <h2>QUICK LINKS</h2>
-              <ul>{footerLinks.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul>
+              <ul>{footerLinks.map(([label, href]) => <li key={label}><SmoothScrollLink href={href}>{label}</SmoothScrollLink></li>)}</ul>
             </section>
             <section>
               <h2>CAREER AREAS</h2>

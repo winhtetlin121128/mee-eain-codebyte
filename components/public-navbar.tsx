@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { LearnDropdown } from "@/components/learn-dropdown";
+import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 
 const links = [
   ["Home", "guide"],
@@ -12,7 +13,7 @@ const links = [
 
 export function PublicNavbar() {
   function navLink([label, id]: (typeof links)[number]) {
-    return <Link key={label} href={`#${id}`}>{label}</Link>;
+    return <SmoothScrollLink key={label} href={`#${id}`}>{label}</SmoothScrollLink>;
   }
 
   return (
