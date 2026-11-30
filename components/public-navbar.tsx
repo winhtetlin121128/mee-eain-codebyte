@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { LearnDropdown } from "@/components/learn-dropdown";
@@ -12,9 +10,9 @@ const links = [
   ["Pricing", "pricing"],
 ] as const;
 
-export function PublicNavbar({ onNavigate }: { onNavigate: (id: string) => void }) {
+export function PublicNavbar() {
   function navLink([label, id]: (typeof links)[number]) {
-    return <Link key={label} href={`#${id}`} onClick={(event) => { event.preventDefault(); onNavigate(id); }}>{label}</Link>;
+    return <Link key={label} href={`#${id}`}>{label}</Link>;
   }
 
   return (
@@ -23,7 +21,7 @@ export function PublicNavbar({ onNavigate }: { onNavigate: (id: string) => void 
         <Logo />
         <div className="public-nav-links">
           {links.slice(0, 2).map(navLink)}
-          <LearnDropdown onNavigate={onNavigate} />
+          <LearnDropdown />
           {links.slice(2).map(navLink)}
         </div>
         <Link className="public-nav-login" href="/login">Login</Link>

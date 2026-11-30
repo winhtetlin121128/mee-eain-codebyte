@@ -26,7 +26,7 @@ const categories = [
   },
 ];
 
-export function LearnDropdown({ onNavigate }: { onNavigate: (id: string) => void }) {
+export function LearnDropdown() {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -54,18 +54,11 @@ export function LearnDropdown({ onNavigate }: { onNavigate: (id: string) => void
       <button
         className="learn-toggle"
         type="button"
-        onClick={() => { setOpen(false); onNavigate("learn"); }}
-      >
-        Learn
-      </button>
-      <button
-        className="learn-menu-toggle"
-        type="button"
-        aria-label="Open Learn career categories"
         aria-expanded={open}
         aria-controls="learn-menu"
         onClick={() => setOpen((value) => !value)}
       >
+        Learn
         <span className="learn-chevron" aria-hidden="true" />
       </button>
       <AnimatePresence initial={false}>
