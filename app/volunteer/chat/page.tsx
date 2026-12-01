@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { desc, eq, or } from "drizzle-orm";
+import { getDb } from "@/db";
+import { conversations, messages, users } from "@/db/schema";
+import { requireRole } from "@/lib/guards";
+export const dynamic = "force-dynamic";
+export default async function VolunteerChatPage() { const user = await requireRole("volunteer"); const db = getDb(); const rows = await db.select().from(conversations).where(or(eq(conversations.userAId, user.id), eq(conversations.userBId, user.id))).orderBy(desc(conversations.createdAt)); const peers = await Promise.all(rows.map(async (row) => { const peerId = row.userAId === user.id ? row.userBId : row.userAId; const peer = (await db.select().from(users).where(eq(users.id, peerId)).limit(1))[0]; const last = (await db.select().from(messages).where(eq(messages.conversationId, row.id)).orderBy(desc(messages.createdAt)).limit(1))[0]; return { id: row.id, name: peer?.name ?? "Community member", preview: last?.body ?? "Your conversation is ready. Say hello!", date: last?.createdAt ?? row.createdAt }; })); return <><p className="eyebrow">Volunteer workspace</p><h1 className="page-title">Chat</h1><div className="stack">{peers.map((peer) => <Link className="panel" key={peer.id} href={`/volunteer/chat/${peer.id}`}><strong>{peer.name}</strong><p className="muted">{peer.preview}</p></Link>)}{!peers.length && <div className="panel empty">No conversations yet. Your community conversations will appear here.</div>}</div></>; }

@@ -1,1 +1,7 @@
-export default function VolunteerPage() { return <main aria-label="Volunteer area" />; }
+import Link from "next/link";
+import { count, eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import { courses, posts } from "@/db/schema";
+import { requireRole } from "@/lib/guards";
+export const dynamic = "force-dynamic";
+export default async function VolunteerPage() { const user = await requireRole("volunteer"); const db = getDb(); const [courseRows] = await db.select({ total: count() }).from(courses).where(eq(courses.submittedById, user.id)); const [postRows] = await db.select({ total: count() }).from(posts).where(eq(posts.authorId, user.id)); const areas = [{ href: "/volunteer/post", title: "Post an update", copy: "Share a project, event, or community update.", count: `${postRows.total} posts` }, { href: "/volunteer/courses", title: "Submit a course", copy: "Create learning material for the community.", count: `${courseRows.total} submissions` }, { href: "/volunteer/chat", title: "Chat", copy: "Continue conversations with community members." }, { href: "/volunteer/community", title: "Community Q&A", copy: "Ask questions and share answers." }]; return <><p className="eyebrow">Volunteer workspace</p><h1 className="page-title">Welcome, {user.name}</h1><p className="muted">Your space to share, teach, and support the community.</p><div className="grid grid-2" style={{ marginTop: 24 }}>{areas.map((area) => <Link href={area.href} className="panel volunteer-area" key={area.href}><div className="row" style={{ justifyContent: "space-between" }}><h2 className="card-title">{area.title}</h2><span aria-hidden="true">↗</span></div><p className="muted">{area.copy}</p>{area.count && <span className="badge">{area.count}</span>}</Link>)}</div></>; }
