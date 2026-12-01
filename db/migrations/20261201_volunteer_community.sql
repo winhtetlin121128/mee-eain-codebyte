@@ -8,6 +8,8 @@ ALTER TABLE public.courses
   ADD COLUMN IF NOT EXISTS is_approved boolean NOT NULL DEFAULT true;
 ALTER TABLE public.courses
   ADD COLUMN IF NOT EXISTS is_rejected boolean NOT NULL DEFAULT false;
+ALTER TABLE public.courses
+  ADD COLUMN IF NOT EXISTS created_at timestamp NOT NULL DEFAULT now();
 ALTER TABLE public.posts
   ADD COLUMN IF NOT EXISTS author_id uuid REFERENCES public.users(id) ON DELETE SET NULL;
 
