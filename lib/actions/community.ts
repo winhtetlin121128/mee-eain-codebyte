@@ -21,7 +21,14 @@ export async function submitVolunteerCourse(form: FormData) {
   if (user.role !== "volunteer") throw new Error("Only volunteers can submit courses.");
   const lessonsCount = Number(form.get("lessonsCount"));
   if (!Number.isInteger(lessonsCount) || lessonsCount < 1) throw new Error("Enter a valid lesson count.");
-  await getDb().insert(courses).values({ title: value(form, "title", 140), description: value(form, "description"), level: value(form, "level", 40), lessonsCount, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
+  const videoUrl = value(form, "videoUrl", 500);
+  let parsedUrl: URL;
+  try { parsedUrl = new URL(videoUrl); } catch { throw new Error("Enter a valid YouTube video link."); }
+  const allowedHosts = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"];
+  if (!allowedHosts.includes(parsedUrl.hostname)) throw new Error("Enter a valid YouTube video link.");
+  const videoId = parsedUrl.hostname === "youtu.be" ? parsedUrl.pathname.split("/").filter(Boolean)[0] : parsedUrl.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? parsedUrl.searchParams.get("v");
+  if (!videoId || !/^[\w-]{11}$/.test(videoId)) throw new Error("Enter a valid YouTube video link.");
+  await getDb().insert(courses).values({ title: value(form, "title", 140), description: value(form, "description"), level: value(form, "level", 40), lessonsCount, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
   revalidatePath("/volunteer"); revalidatePath("/admin/course"); revalidatePath("/admin");
 }
 

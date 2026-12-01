@@ -3,7 +3,7 @@ import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { achievements, bottles, conversations, enrollments, items, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
+import { achievements, bottles, conversations, courses, enrollments, items, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 
 export async function saveProfile(input: { name: string; bio: string }) {
@@ -30,7 +30,30 @@ export async function submitQuiz(optionIds: string[]) {
   return career;
 }
 export async function enroll(courseId: string) {
-  const user = await requireRole("user"); const id = z.string().uuid().parse(courseId); await getDb().insert(enrollments).values({ userId: user.id, courseId: id }).onConflictDoNothing(); revalidatePath("/app/dashboard/courses");
+  const user = await requireRole("user"); const id = z.string().uuid().parse(courseId); const db = getDb();
+  const course = (await db.select({ id: courses.id }).from(courses).where(and(eq(courses.id, id), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
+  if (!course) throw new Error("This course is not available for enrollment.");
+  await db.insert(enrollments).values({ userId: user.id, courseId: id }).onConflictDoNothing(); revalidatePath("/app/dashboard/courses");
+}
+export async function recordCourseWatch(courseId: string, reportedWatchedSeconds: number, reportedDurationSeconds: number) {
+  const user = await requireRole("user");
+  const id = z.string().uuid().parse(courseId);
+  const watched = z.number().int().min(0).max(86400).parse(reportedWatchedSeconds);
+  const duration = z.number().int().min(1).max(86400).parse(reportedDurationSeconds);
+  const db = getDb();
+  const course = (await db.select({ id: courses.id, videoUrl: courses.videoUrl }).from(courses).where(and(eq(courses.id, id), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
+  if (!course?.videoUrl) throw new Error("This course has no available video.");
+  const enrollment = (await db.select().from(enrollments).where(and(eq(enrollments.userId, user.id), eq(enrollments.courseId, id))).limit(1))[0];
+  if (!enrollment) throw new Error("Enroll in this course before tracking progress.");
+  const now = new Date();
+  const elapsed = enrollment.lastWatchedAt ? Math.max(0, Math.floor((now.getTime() - enrollment.lastWatchedAt.getTime()) / 1000)) : 15;
+  // Allow normal playback plus a small heartbeat tolerance. This prevents seeks and forged large jumps from counting as watched time.
+  const maxIncrease = Math.min(30, elapsed * 2 + 4);
+  const watchedSeconds = Math.min(duration, Math.max(enrollment.watchedSeconds, Math.min(watched, enrollment.watchedSeconds + maxIncrease)));
+  const progress = Math.min(100, Math.floor((watchedSeconds / duration) * 100));
+  await db.update(enrollments).set({ watchedSeconds, progress, lastWatchedAt: now }).where(eq(enrollments.id, enrollment.id));
+  await db.update(courses).set({ videoDurationSeconds: duration }).where(eq(courses.id, id));
+  return { watchedSeconds, progress, durationSeconds: duration };
 }
 export async function throwBottle(body: string) {
   const user = await requireRole("user"); z.string().trim().min(1).max(500).parse(body); const db = getDb();
