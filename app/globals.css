@@ -139,6 +139,13 @@ button, a, input, textarea, select { outline-offset: 3px; }
 .community-votes span { margin-bottom: 8px; font-size: 11px; }
 .community-answer { margin: 18px 0 0; padding: 16px 18px; border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; background: #f4f8f4; }
 .community-answer p { margin-bottom: 0; }
+.community-answer.accepted { border-left-color: #13a66b; background: #eff9f1; }
+.community-answer-head { justify-content: space-between; flex-wrap: wrap; }
+.vote-button { border: 0; background: transparent; color: var(--green-dim); font-weight: 700; cursor: pointer; padding: 6px 8px; border-radius: 6px; }
+.vote-button:hover:not(:disabled) { background: #e9f6ed; }
+.vote-button:disabled { opacity: .45; cursor: default; }
+.community-notice { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.community-notice strong { display: block; }
 .community-reply { display: grid; gap: 10px; justify-items: start; margin-top: 18px; }
 .course-review { margin-bottom: 24px; border-color: #f0d899; background: #fffcf2; }
 .course-review-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }

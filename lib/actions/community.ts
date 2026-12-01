@@ -1,8 +1,8 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { communityAnswers, communityQuestions, courses, posts } from "@/db/schema";
+import { communityAnswerVotes, communityAnswers, communityQuestionVotes, communityQuestions, courses, posts } from "@/db/schema";
 import { getSession } from "@/lib/session";
 
 function value(form: FormData, key: string, max = 4000) {
@@ -36,7 +36,9 @@ export async function reviewVolunteerCourse(form: FormData) {
 
 export async function askCommunityQuestion(form: FormData) {
   const user = await signedIn();
-  const tags = value(form, "tags", 160).split(",").map((tag) => tag.trim().toLowerCase()).filter(Boolean).slice(0, 5);
+  const rawTags = String(form.get("tags") ?? "").trim();
+  if (rawTags.length > 160) throw new Error("Tags must be under 160 characters.");
+  const tags = rawTags.split(",").map((tag) => tag.trim().toLowerCase()).filter(Boolean).slice(0, 5);
   await getDb().insert(communityQuestions).values({ authorId: user.id, title: value(form, "title", 180), body: value(form, "body"), tags });
   revalidatePath("/app/dashboard/community"); revalidatePath("/admin/community"); revalidatePath("/volunteer/community");
 }
@@ -44,6 +46,43 @@ export async function askCommunityQuestion(form: FormData) {
 export async function answerCommunityQuestion(form: FormData) {
   const user = await signedIn();
   await getDb().insert(communityAnswers).values({ questionId: value(form, "questionId", 64), authorId: user.id, body: value(form, "body") });
+  revalidatePath("/app/dashboard/community"); revalidatePath("/admin/community"); revalidatePath("/volunteer/community");
+}
+
+export async function voteCommunityQuestion(form: FormData) {
+  const user = await signedIn();
+  const db = getDb();
+  const questionId = value(form, "questionId", 64);
+  const question = (await db.select().from(communityQuestions).where(eq(communityQuestions.id, questionId)).limit(1))[0];
+  if (!question) throw new Error("Question not found.");
+  if (question.authorId === user.id) throw new Error("You can’t vote on your own question.");
+  const [vote] = await db.insert(communityQuestionVotes).values({ questionId, userId: user.id }).onConflictDoNothing().returning({ id: communityQuestionVotes.id });
+  if (vote) await db.update(communityQuestions).set({ votes: sql`${communityQuestions.votes} + 1` }).where(eq(communityQuestions.id, questionId));
+  revalidatePath("/app/dashboard/community"); revalidatePath("/admin/community"); revalidatePath("/volunteer/community");
+}
+
+export async function voteCommunityAnswer(form: FormData) {
+  const user = await signedIn();
+  const db = getDb();
+  const answerId = value(form, "answerId", 64);
+  const answer = (await db.select().from(communityAnswers).where(eq(communityAnswers.id, answerId)).limit(1))[0];
+  if (!answer) throw new Error("Answer not found.");
+  if (answer.authorId === user.id) throw new Error("You can’t vote on your own answer.");
+  const [vote] = await db.insert(communityAnswerVotes).values({ answerId, userId: user.id }).onConflictDoNothing().returning({ id: communityAnswerVotes.id });
+  if (vote) await db.update(communityAnswers).set({ votes: sql`${communityAnswers.votes} + 1` }).where(eq(communityAnswers.id, answerId));
+  revalidatePath("/app/dashboard/community"); revalidatePath("/admin/community"); revalidatePath("/volunteer/community");
+}
+
+export async function acceptCommunityAnswer(form: FormData) {
+  const user = await signedIn();
+  const db = getDb();
+  const answerId = value(form, "answerId", 64);
+  const answer = (await db.select().from(communityAnswers).where(eq(communityAnswers.id, answerId)).limit(1))[0];
+  if (!answer) throw new Error("Answer not found.");
+  const question = (await db.select().from(communityQuestions).where(eq(communityQuestions.id, answer.questionId)).limit(1))[0];
+  if (!question || question.authorId !== user.id) throw new Error("Only the question author can accept an answer.");
+  await db.update(communityAnswers).set({ isAccepted: false }).where(eq(communityAnswers.questionId, answer.questionId));
+  await db.update(communityAnswers).set({ isAccepted: true }).where(eq(communityAnswers.id, answerId));
   revalidatePath("/app/dashboard/community"); revalidatePath("/admin/community"); revalidatePath("/volunteer/community");
 }
 
