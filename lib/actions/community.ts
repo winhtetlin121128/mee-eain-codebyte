@@ -11,7 +11,7 @@ function value(form: FormData, key: string, max = 4000) {
   return result;
 }
 function readChapterLine(line: string): LessonChapter | null {
-  const match = line.trim().match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s*(?:[|–—-]\s*)?(.{1,140})$/);
+  const match = line.trim().match(/^(\d{1,3}:\d{2}(?::\d{2})?)(?:\s*\/\s*\d{1,3}:\d{2}(?::\d{2})?)?\s*(?:[|–—-]\s*)?(.{1,140})$/);
   if (!match) return null;
   const parts = match[1].split(":").map(Number);
   if (parts.length === 2 ? parts[1] >= 60 : parts[1] >= 60 || parts[2] >= 60) return null;
@@ -54,22 +54,37 @@ async function signedIn() {
   return session.user;
 }
 
-export async function submitVolunteerCourse(form: FormData) {
-  const user = await signedIn();
-  if (user.role !== "volunteer") throw new Error("Only volunteers can submit courses.");
-  const videoUrl = value(form, "videoUrl", 500);
-  let parsedUrl: URL;
-  try { parsedUrl = new URL(videoUrl); } catch { throw new Error("Enter a valid YouTube video link."); }
-  const allowedHosts = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"];
-  if (!allowedHosts.includes(parsedUrl.hostname)) throw new Error("Enter a valid YouTube video link.");
-  const videoId = parsedUrl.hostname === "youtu.be" ? parsedUrl.pathname.split("/").filter(Boolean)[0] : parsedUrl.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? parsedUrl.searchParams.get("v");
-  if (!videoId || !/^[\w-]{11}$/.test(videoId)) throw new Error("Enter a valid YouTube video link.");
-  const chapters = await fetchYouTubeChapters(videoId);
-  const manualChapters = String(form.get("lessonChapters") ?? "").trim();
-  const savedChapters = chapters.length ? chapters : manualChapters ? parseManualChapters(manualChapters) : [];
-  if (!savedChapters.length) throw new Error("No YouTube chapters were found. Add a timestamp and title for each part below.");
-  await getDb().insert(courses).values({ title: value(form, "title", 140), description: value(form, "description"), level: value(form, "level", 40), lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
-  revalidatePath("/volunteer"); revalidatePath("/admin/course"); revalidatePath("/admin");
+export type VolunteerCourseFormState = { error?: string; success?: string };
+
+export async function submitVolunteerCourse(_previousState: VolunteerCourseFormState, form: FormData): Promise<VolunteerCourseFormState> {
+  try {
+    const user = await signedIn();
+    if (user.role !== "volunteer") return { error: "Only volunteers can submit courses." };
+    const title = value(form, "title", 140);
+    const description = value(form, "description");
+    const level = value(form, "level", 40);
+    const videoUrl = value(form, "videoUrl", 500);
+    let parsedUrl: URL;
+    try { parsedUrl = new URL(videoUrl); } catch { return { error: "Enter a valid YouTube video link." }; }
+    const allowedHosts = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"];
+    if (!allowedHosts.includes(parsedUrl.hostname)) return { error: "Enter a valid YouTube video link." };
+    const videoId = parsedUrl.hostname === "youtu.be" ? parsedUrl.pathname.split("/").filter(Boolean)[0] : parsedUrl.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? parsedUrl.searchParams.get("v");
+    if (!videoId || !/^[\w-]{11}$/.test(videoId)) return { error: "Enter a valid YouTube video link." };
+    const chapters = await fetchYouTubeChapters(videoId);
+    const manualChapters = String(form.get("lessonChapters") ?? "").trim();
+    const savedChapters = chapters.length ? chapters : manualChapters ? parseManualChapters(manualChapters) : [];
+    if (!savedChapters.length) return { error: "No YouTube chapters were found. Add one timestamp and title per video part below." };
+    try {
+      await getDb().insert(courses).values({ title, description, level, lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
+    } catch (error) {
+      console.error("Unable to save volunteer course submission", error);
+      return { error: "We couldn’t save your course right now. Please try again in a moment." };
+    }
+    revalidatePath("/volunteer/courses"); revalidatePath("/admin/course"); revalidatePath("/admin");
+    return { success: "Course sent for admin review." };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Please check the course details and try again." };
+  }
 }
 
 export async function reviewVolunteerCourse(form: FormData) {

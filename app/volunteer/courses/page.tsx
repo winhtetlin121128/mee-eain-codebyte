@@ -2,7 +2,7 @@ import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { courses } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
-import { submitVolunteerCourse } from "@/lib/actions/community";
+import { CourseSubmitForm } from "./course-submit-form";
 
 export const dynamic = "force-dynamic";
 function chapterTime(seconds: number) { const hours = Math.floor(seconds / 3600); const minutes = Math.floor((seconds % 3600) / 60); return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}` : `${minutes}:${String(seconds % 60).padStart(2, "0")}`; }
@@ -15,15 +15,7 @@ export default async function VolunteerCoursesPage() {
     <section className="panel" style={{ margin: "20px 0" }}>
       <h2 className="card-title">Submit a course</h2>
       <p className="muted">When YouTube chapter import is configured, we’ll read chapter titles from the video description. Otherwise, add one timestamp and title per line below. An admin will review your course before it appears in the learner catalog.</p>
-      <form action={submitVolunteerCourse} className="stack">
-        <label><span className="label">Course title</span><input className="input" name="title" required maxLength={140} /></label>
-        <label><span className="label">Description</span><textarea className="textarea" name="description" required /></label>
-        <label><span className="label">YouTube video link</span><input className="input" name="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=…" required /></label>
-        <label><span className="label">Chapter list (fallback)</span><textarea className="textarea chapter-input" name="lessonChapters" placeholder={"00:00 What is Python?\n04:16 Installing Python\n12:30 Variables and data types"} /></label>
-        <p className="muted">Use one timestamp and title per line. Start at 00:00. Example chapter lines become clickable lesson parts.</p>
-        <label><span className="label">Level</span><select className="select" name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
-        <button className="button button-primary">Send for review</button>
-      </form>
+      <CourseSubmitForm />
     </section>
     <h2 className="card-title">Your submissions</h2>
     <div className="stack">{rows.map((course) => <article className="panel" key={course.id}>
