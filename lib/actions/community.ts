@@ -20,7 +20,7 @@ export async function submitVolunteerCourse(form: FormData) {
   const user = await signedIn();
   if (user.role !== "volunteer") throw new Error("Only volunteers can submit courses.");
   const lessonsCount = Number(form.get("lessonsCount"));
-  if (!Number.isInteger(lessonsCount) || lessonsCount < 1) throw new Error("Enter a valid lesson count.");
+  if (!Number.isInteger(lessonsCount) || lessonsCount < 1 || lessonsCount > 100) throw new Error("Enter a lesson count from 1 to 100.");
   const videoUrl = value(form, "videoUrl", 500);
   let parsedUrl: URL;
   try { parsedUrl = new URL(videoUrl); } catch { throw new Error("Enter a valid YouTube video link."); }

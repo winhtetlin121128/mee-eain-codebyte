@@ -206,6 +206,16 @@ button, a, input, textarea, select { outline-offset: 3px; }
 .course-detail-stat { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #e8eee9; }
 .course-video-locked, .course-video-unavailable { min-height: 280px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; }
 .course-error { color: var(--danger); }
+.lesson-parts { margin-top: 8px; padding: 18px; border: 1px solid #dce7de; border-radius: 12px; background: #fff; }
+.lesson-parts-heading { justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.lesson-parts-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lesson-part { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 9px; background: #f7faf7; }
+.lesson-part-number { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #eaf1eb; color: var(--muted); font-size: 13px; font-weight: 700; }
+.lesson-part-copy { display: grid; gap: 2px; flex: 1; }
+.lesson-part-copy small { color: var(--muted); }
+.lesson-part.is-finished { background: #effaf2; }
+.lesson-part.is-finished .lesson-part-number { background: #d9f3df; color: #168442; }
+.lesson-part-finished, .course-xp-notice { color: #168442; font-weight: 700; }
 @media (max-width: 850px) { .course-detail-layout { grid-template-columns: 1fr; } .course-detail-sidebar { position: static; } }
 .mobile-nav { display: none; }
 .mobile-nav summary { cursor: pointer; list-style: none; }

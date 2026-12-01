@@ -1,5 +1,5 @@
 "use server";
-import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
@@ -35,25 +35,50 @@ export async function enroll(courseId: string) {
   if (!course) throw new Error("This course is not available for enrollment.");
   await db.insert(enrollments).values({ userId: user.id, courseId: id }).onConflictDoNothing(); revalidatePath("/app/dashboard/courses");
 }
-export async function recordCourseWatch(courseId: string, reportedWatchedSeconds: number, reportedDurationSeconds: number) {
+export async function recordCourseWatch(courseId: string, reportedPositionSeconds: number, reportedDurationSeconds: number) {
   const user = await requireRole("user");
   const id = z.string().uuid().parse(courseId);
-  const watched = z.number().int().min(0).max(86400).parse(reportedWatchedSeconds);
+  const position = z.number().int().min(0).max(86400).parse(reportedPositionSeconds);
   const duration = z.number().int().min(1).max(86400).parse(reportedDurationSeconds);
   const db = getDb();
-  const course = (await db.select({ id: courses.id, videoUrl: courses.videoUrl }).from(courses).where(and(eq(courses.id, id), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
+  const course = (await db.select({ id: courses.id, videoUrl: courses.videoUrl, videoDurationSeconds: courses.videoDurationSeconds, lessonsCount: courses.lessonsCount }).from(courses).where(and(eq(courses.id, id), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
   if (!course?.videoUrl) throw new Error("This course has no available video.");
   const enrollment = (await db.select().from(enrollments).where(and(eq(enrollments.userId, user.id), eq(enrollments.courseId, id))).limit(1))[0];
   if (!enrollment) throw new Error("Enroll in this course before tracking progress.");
+  const videoDuration = course.videoDurationSeconds ?? duration;
+  if (Math.abs(videoDuration - duration) > 2) throw new Error("The reported video duration does not match this course.");
+  if (course.videoDurationSeconds === null) await db.update(courses).set({ videoDurationSeconds: videoDuration }).where(and(eq(courses.id, id), isNull(courses.videoDurationSeconds)));
   const now = new Date();
-  const elapsed = enrollment.lastWatchedAt ? Math.max(0, Math.floor((now.getTime() - enrollment.lastWatchedAt.getTime()) / 1000)) : 15;
-  // Allow normal playback plus a small heartbeat tolerance. This prevents seeks and forged large jumps from counting as watched time.
-  const maxIncrease = Math.min(30, elapsed * 2 + 4);
-  const watchedSeconds = Math.min(duration, Math.max(enrollment.watchedSeconds, Math.min(watched, enrollment.watchedSeconds + maxIncrease)));
-  const progress = Math.min(100, Math.floor((watchedSeconds / duration) * 100));
-  await db.update(enrollments).set({ watchedSeconds, progress, lastWatchedAt: now }).where(eq(enrollments.id, enrollment.id));
-  await db.update(courses).set({ videoDurationSeconds: duration }).where(eq(courses.id, id));
-  return { watchedSeconds, progress, durationSeconds: duration };
+  const elapsed = enrollment.lastWatchedAt ? Math.max(0, Math.floor((now.getTime() - enrollment.lastWatchedAt.getTime()) / 1000)) : 0;
+  const previousPosition = enrollment.lastPositionSeconds;
+  // Count only short, forward playback intervals. Seeks and long idle gaps reset the playback baseline.
+  const delta = previousPosition !== null && elapsed <= 60 ? position - previousPosition : 0;
+  const credited = delta > 0 && delta <= Math.min(30, elapsed * 2 + 4) ? delta : 0;
+  const partCount = Math.min(Math.max(1, course.lessonsCount), 100);
+  const watchedParts = Array.from({ length: partCount }, (_, index) => enrollment.lessonWatchedSeconds[index] ?? 0);
+  if (credited > 0 && previousPosition !== null) {
+    for (let index = 0; index < partCount; index++) {
+      const segmentStart = Math.floor(index * videoDuration / partCount);
+      const segmentEnd = Math.floor((index + 1) * videoDuration / partCount);
+      const overlap = Math.max(0, Math.min(position, segmentEnd) - Math.max(previousPosition, segmentStart));
+      watchedParts[index] = Math.min(segmentEnd - segmentStart, watchedParts[index] + overlap);
+    }
+  }
+  const completedParts = watchedParts.flatMap((seconds, index) => {
+    const segmentLength = Math.floor((index + 1) * videoDuration / partCount) - Math.floor(index * videoDuration / partCount);
+    return seconds >= Math.ceil(segmentLength * 0.95) ? [index + 1] : [];
+  });
+  const watchedSeconds = Math.min(videoDuration, Math.floor(watchedParts.reduce((sum, seconds) => sum + seconds, 0)));
+  const progress = Math.min(100, Math.floor((watchedSeconds / videoDuration) * 100));
+  const xpAwarded = Math.min(100, Math.floor(completedParts.length * 100 / partCount));
+  const xpEarned = Math.max(0, xpAwarded - enrollment.xpAwarded);
+  const [saved] = await db.update(enrollments).set({ watchedSeconds, progress, lastWatchedAt: now, lastPositionSeconds: position, lessonWatchedSeconds: watchedParts, completedParts, xpAwarded }).where(and(eq(enrollments.id, enrollment.id), sql`${enrollments.lastWatchedAt} IS NOT DISTINCT FROM ${enrollment.lastWatchedAt}`)).returning({ id: enrollments.id });
+  if (saved && xpEarned > 0) {
+    await db.update(users).set({ xp: sql`${users.xp} + ${xpEarned}` }).where(eq(users.id, user.id));
+    revalidatePath("/app/dashboard");
+  }
+  const finalEnrollment = saved ? { watchedSeconds, progress, completedParts, xpAwarded } : (await db.select({ watchedSeconds: enrollments.watchedSeconds, progress: enrollments.progress, completedParts: enrollments.completedParts, xpAwarded: enrollments.xpAwarded }).from(enrollments).where(eq(enrollments.id, enrollment.id)).limit(1))[0];
+  return { ...finalEnrollment, durationSeconds: videoDuration, lessonsCount: partCount, xpEarned: saved ? xpEarned : 0 };
 }
 export async function throwBottle(body: string) {
   const user = await requireRole("user"); z.string().trim().min(1).max(500).parse(body); const db = getDb();
