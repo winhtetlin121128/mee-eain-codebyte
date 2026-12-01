@@ -10,6 +10,17 @@ function value(form: FormData, key: string, max = 4000) {
   if (!result || result.length > max) throw new Error(`${key} is required and must be under ${max} characters.`);
   return result;
 }
+function isCourseTitleConflict(error: unknown) {
+  const seen = new Set<object>();
+  let current: unknown = error;
+  while (current && typeof current === "object" && !seen.has(current)) {
+    seen.add(current);
+    const detail = current as Record<string, unknown>;
+    if (detail.code === "23505" && detail.constraint === "courses_title_unique") return true;
+    current = detail.cause;
+  }
+  return false;
+}
 function readChapterLine(line: string): LessonChapter | null {
   const match = line.trim().match(/^(\d{1,3}:\d{2}(?::\d{2})?)(?:\s*\/\s*\d{1,3}:\d{2}(?::\d{2})?)?\s*(?:[|–—-]\s*)?(.{1,140})$/);
   if (!match) return null;
@@ -77,6 +88,7 @@ export async function submitVolunteerCourse(_previousState: VolunteerCourseFormS
     try {
       await getDb().insert(courses).values({ title, description, level, lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
     } catch (error) {
+      if (isCourseTitleConflict(error)) return { error: "A course with this title already exists. Choose a different title and submit again." };
       console.error("Unable to save volunteer course submission", error);
       return { error: "We couldn’t save your course right now. Please try again in a moment." };
     }
