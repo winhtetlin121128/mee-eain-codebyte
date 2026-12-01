@@ -210,12 +210,17 @@ button, a, input, textarea, select { outline-offset: 3px; }
 .lesson-parts-heading { justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .lesson-parts-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .lesson-part { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 9px; background: #f7faf7; }
+.lesson-part-button { display: flex; flex: 1; align-items: center; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.lesson-part-button:hover .lesson-part-copy strong { color: var(--green); }
 .lesson-part-number { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #eaf1eb; color: var(--muted); font-size: 13px; font-weight: 700; }
 .lesson-part-copy { display: grid; gap: 2px; flex: 1; }
 .lesson-part-copy small { color: var(--muted); }
 .lesson-part.is-finished { background: #effaf2; }
 .lesson-part.is-finished .lesson-part-number { background: #d9f3df; color: #168442; }
 .lesson-part-finished, .course-xp-notice { color: #168442; font-weight: 700; }
+.chapter-input { min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.submission-chapter-list { display: grid; gap: 6px; padding-left: 20px; color: var(--muted); }
+.submission-chapter-list span { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 700; }
 @media (max-width: 850px) { .course-detail-layout { grid-template-columns: 1fr; } .course-detail-sidebar { position: static; } }
 .mobile-nav { display: none; }
 .mobile-nav summary { cursor: pointer; list-style: none; }

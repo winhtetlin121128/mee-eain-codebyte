@@ -17,5 +17,5 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ c
   const course = (await db.select().from(courses).where(and(eq(courses.id, parsedId.data), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
   if (!course) notFound();
   const enrollment = (await db.select({ progress: enrollments.progress, watchedSeconds: enrollments.watchedSeconds, completedParts: enrollments.completedParts, xpAwarded: enrollments.xpAwarded, lastPositionSeconds: enrollments.lastPositionSeconds }).from(enrollments).where(and(eq(enrollments.userId, user.id), eq(enrollments.courseId, course.id))).limit(1))[0] ?? null;
-  return <CourseDetail course={{ id: course.id, title: course.title, description: course.description, level: course.level, lessonsCount: course.lessonsCount, videoUrl: course.videoUrl, videoDurationSeconds: course.videoDurationSeconds }} initialEnrollment={enrollment} />;
+  return <CourseDetail course={{ id: course.id, title: course.title, description: course.description, level: course.level, lessonsCount: course.lessonsCount, videoUrl: course.videoUrl, videoDurationSeconds: course.videoDurationSeconds, lessonChapters: course.lessonChapters }} initialEnrollment={enrollment} />;
 }

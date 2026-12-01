@@ -1,0 +1,1 @@
+ALTER TABLE courses ADD COLUMN IF NOT EXISTS lesson_chapters jsonb NOT NULL DEFAULT '[]'::jsonb;

@@ -41,7 +41,7 @@ export async function recordCourseWatch(courseId: string, reportedPositionSecond
   const position = z.number().int().min(0).max(86400).parse(reportedPositionSeconds);
   const duration = z.number().int().min(1).max(86400).parse(reportedDurationSeconds);
   const db = getDb();
-  const course = (await db.select({ id: courses.id, videoUrl: courses.videoUrl, videoDurationSeconds: courses.videoDurationSeconds, lessonsCount: courses.lessonsCount }).from(courses).where(and(eq(courses.id, id), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
+  const course = (await db.select({ id: courses.id, videoUrl: courses.videoUrl, videoDurationSeconds: courses.videoDurationSeconds, lessonsCount: courses.lessonsCount, lessonChapters: courses.lessonChapters }).from(courses).where(and(eq(courses.id, id), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
   if (!course?.videoUrl) throw new Error("This course has no available video.");
   const enrollment = (await db.select().from(enrollments).where(and(eq(enrollments.userId, user.id), eq(enrollments.courseId, id))).limit(1))[0];
   if (!enrollment) throw new Error("Enroll in this course before tracking progress.");
@@ -54,18 +54,22 @@ export async function recordCourseWatch(courseId: string, reportedPositionSecond
   // Count only short, forward playback intervals. Seeks and long idle gaps reset the playback baseline.
   const delta = previousPosition !== null && elapsed <= 60 ? position - previousPosition : 0;
   const credited = delta > 0 && delta <= Math.min(30, elapsed * 2 + 4) ? delta : 0;
-  const partCount = Math.min(Math.max(1, course.lessonsCount), 100);
+  const chapters = course.lessonChapters ?? [];
+  const partCount = Math.min(Math.max(1, chapters.length || course.lessonsCount), 100);
+  if (chapters.some((chapter) => chapter.startSeconds >= videoDuration)) throw new Error("A chapter timestamp is outside the video duration.");
   const watchedParts = Array.from({ length: partCount }, (_, index) => enrollment.lessonWatchedSeconds[index] ?? 0);
   if (credited > 0 && previousPosition !== null) {
     for (let index = 0; index < partCount; index++) {
-      const segmentStart = Math.floor(index * videoDuration / partCount);
-      const segmentEnd = Math.floor((index + 1) * videoDuration / partCount);
+      const segmentStart = chapters[index]?.startSeconds ?? Math.floor(index * videoDuration / partCount);
+      const segmentEnd = chapters.length ? chapters[index + 1]?.startSeconds ?? videoDuration : Math.floor((index + 1) * videoDuration / partCount);
       const overlap = Math.max(0, Math.min(position, segmentEnd) - Math.max(previousPosition, segmentStart));
       watchedParts[index] = Math.min(segmentEnd - segmentStart, watchedParts[index] + overlap);
     }
   }
   const completedParts = watchedParts.flatMap((seconds, index) => {
-    const segmentLength = Math.floor((index + 1) * videoDuration / partCount) - Math.floor(index * videoDuration / partCount);
+    const segmentStart = chapters[index]?.startSeconds ?? Math.floor(index * videoDuration / partCount);
+    const segmentEnd = chapters.length ? chapters[index + 1]?.startSeconds ?? videoDuration : Math.floor((index + 1) * videoDuration / partCount);
+    const segmentLength = segmentEnd - segmentStart;
     return seconds >= Math.ceil(segmentLength * 0.95) ? [index + 1] : [];
   });
   const watchedSeconds = Math.min(videoDuration, Math.floor(watchedParts.reduce((sum, seconds) => sum + seconds, 0)));

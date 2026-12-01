@@ -2,13 +2,29 @@
 import { revalidatePath } from "next/cache";
 import { eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { communityAnswerVotes, communityAnswers, communityQuestionVotes, communityQuestions, courses, posts } from "@/db/schema";
+import { communityAnswerVotes, communityAnswers, communityQuestionVotes, communityQuestions, courses, posts, type LessonChapter } from "@/db/schema";
 import { getSession } from "@/lib/session";
 
 function value(form: FormData, key: string, max = 4000) {
   const result = String(form.get(key) ?? "").trim();
   if (!result || result.length > max) throw new Error(`${key} is required and must be under ${max} characters.`);
   return result;
+}
+function parseLessonChapters(input: string): LessonChapter[] {
+  const lines = input.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  if (!lines.length || lines.length > 100) throw new Error("Add between 1 and 100 video chapters.");
+  const chapters = lines.map((line) => {
+    const match = line.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.{2,140})$/);
+    if (!match) throw new Error("Use one chapter per line, formatted like 00:00 What is Python?");
+    const parts = match[1].split(":").map(Number);
+    const validTime = parts.length === 2 ? parts[1] < 60 : parts[1] < 60 && parts[2] < 60;
+    if (!validTime) throw new Error("Chapter timestamps must use valid minutes and seconds.");
+    const startSeconds = parts.length === 2 ? parts[0] * 60 + parts[1] : parts[0] * 3600 + parts[1] * 60 + parts[2];
+    return { title: match[2].trim(), startSeconds };
+  });
+  if (chapters[0].startSeconds !== 0) throw new Error("The first chapter must start at 00:00.");
+  if (chapters.some((chapter, index) => index > 0 && chapter.startSeconds <= chapters[index - 1].startSeconds)) throw new Error("Chapter timestamps must be in ascending order with no duplicates.");
+  return chapters;
 }
 async function signedIn() {
   const session = await getSession();
@@ -19,8 +35,7 @@ async function signedIn() {
 export async function submitVolunteerCourse(form: FormData) {
   const user = await signedIn();
   if (user.role !== "volunteer") throw new Error("Only volunteers can submit courses.");
-  const lessonsCount = Number(form.get("lessonsCount"));
-  if (!Number.isInteger(lessonsCount) || lessonsCount < 1 || lessonsCount > 100) throw new Error("Enter a lesson count from 1 to 100.");
+  const chapters = parseLessonChapters(String(form.get("lessonChapters") ?? ""));
   const videoUrl = value(form, "videoUrl", 500);
   let parsedUrl: URL;
   try { parsedUrl = new URL(videoUrl); } catch { throw new Error("Enter a valid YouTube video link."); }
@@ -28,7 +43,7 @@ export async function submitVolunteerCourse(form: FormData) {
   if (!allowedHosts.includes(parsedUrl.hostname)) throw new Error("Enter a valid YouTube video link.");
   const videoId = parsedUrl.hostname === "youtu.be" ? parsedUrl.pathname.split("/").filter(Boolean)[0] : parsedUrl.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? parsedUrl.searchParams.get("v");
   if (!videoId || !/^[\w-]{11}$/.test(videoId)) throw new Error("Enter a valid YouTube video link.");
-  await getDb().insert(courses).values({ title: value(form, "title", 140), description: value(form, "description"), level: value(form, "level", 40), lessonsCount, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
+  await getDb().insert(courses).values({ title: value(form, "title", 140), description: value(form, "description"), level: value(form, "level", 40), lessonsCount: chapters.length, lessonChapters: chapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
   revalidatePath("/volunteer"); revalidatePath("/admin/course"); revalidatePath("/admin");
 }
 
