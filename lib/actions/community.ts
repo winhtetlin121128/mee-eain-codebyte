@@ -10,21 +10,43 @@ function value(form: FormData, key: string, max = 4000) {
   if (!result || result.length > max) throw new Error(`${key} is required and must be under ${max} characters.`);
   return result;
 }
-function parseLessonChapters(input: string): LessonChapter[] {
+function readChapterLine(line: string): LessonChapter | null {
+  const match = line.trim().match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s*(?:[|–—-]\s*)?(.{1,140})$/);
+  if (!match) return null;
+  const parts = match[1].split(":").map(Number);
+  if (parts.length === 2 ? parts[1] >= 60 : parts[1] >= 60 || parts[2] >= 60) return null;
+  const startSeconds = parts.length === 2 ? parts[0] * 60 + parts[1] : parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return { title: match[2].trim(), startSeconds };
+}
+function validChapterSequence(chapters: LessonChapter[]) {
+  return chapters.length > 0 && chapters.length <= 100 && chapters[0].startSeconds === 0 && chapters.every((chapter, index) => index === 0 || chapter.startSeconds > chapters[index - 1].startSeconds);
+}
+function parseManualChapters(input: string): LessonChapter[] {
   const lines = input.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   if (!lines.length || lines.length > 100) throw new Error("Add between 1 and 100 video chapters.");
-  const chapters = lines.map((line) => {
-    const match = line.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.{2,140})$/);
-    if (!match) throw new Error("Use one chapter per line, formatted like 00:00 What is Python?");
-    const parts = match[1].split(":").map(Number);
-    const validTime = parts.length === 2 ? parts[1] < 60 : parts[1] < 60 && parts[2] < 60;
-    if (!validTime) throw new Error("Chapter timestamps must use valid minutes and seconds.");
-    const startSeconds = parts.length === 2 ? parts[0] * 60 + parts[1] : parts[0] * 3600 + parts[1] * 60 + parts[2];
-    return { title: match[2].trim(), startSeconds };
-  });
-  if (chapters[0].startSeconds !== 0) throw new Error("The first chapter must start at 00:00.");
-  if (chapters.some((chapter, index) => index > 0 && chapter.startSeconds <= chapters[index - 1].startSeconds)) throw new Error("Chapter timestamps must be in ascending order with no duplicates.");
-  return chapters;
+  const chapters = lines.map(readChapterLine);
+  if (chapters.some((chapter) => !chapter)) throw new Error("Use one chapter per line, formatted like 00:00 What is Python?");
+  const valid = chapters as LessonChapter[];
+  if (valid.some((chapter) => chapter.startSeconds < 0)) throw new Error("Chapter timestamps must be valid.");
+  if (valid[0].startSeconds !== 0) throw new Error("The first chapter must start at 00:00.");
+  if (valid.some((chapter, index) => index > 0 && chapter.startSeconds <= valid[index - 1].startSeconds)) throw new Error("Chapter timestamps must be in ascending order with no duplicates.");
+  return valid;
+}
+function parseVideoDescriptionChapters(description: string): LessonChapter[] {
+  const chapters = description.split(/\r?\n/).map(readChapterLine).filter((chapter): chapter is LessonChapter => chapter !== null);
+  return chapters.length >= 3 && validChapterSequence(chapters) ? chapters : [];
+}
+async function fetchYouTubeChapters(videoId: string): Promise<LessonChapter[]> {
+  const apiKey = process.env.YOUTUBE_DATA_API_KEY?.trim();
+  if (!apiKey) return [];
+  try {
+    const endpoint = new URL("https://www.googleapis.com/youtube/v3/videos");
+    endpoint.searchParams.set("part", "snippet"); endpoint.searchParams.set("id", videoId); endpoint.searchParams.set("key", apiKey);
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(5000), cache: "no-store" });
+    if (!response.ok) return [];
+    const result = await response.json() as { items?: Array<{ snippet?: { description?: string } }> };
+    return parseVideoDescriptionChapters(result.items?.[0]?.snippet?.description ?? "");
+  } catch { return []; }
 }
 async function signedIn() {
   const session = await getSession();
@@ -35,7 +57,6 @@ async function signedIn() {
 export async function submitVolunteerCourse(form: FormData) {
   const user = await signedIn();
   if (user.role !== "volunteer") throw new Error("Only volunteers can submit courses.");
-  const chapters = parseLessonChapters(String(form.get("lessonChapters") ?? ""));
   const videoUrl = value(form, "videoUrl", 500);
   let parsedUrl: URL;
   try { parsedUrl = new URL(videoUrl); } catch { throw new Error("Enter a valid YouTube video link."); }
@@ -43,7 +64,11 @@ export async function submitVolunteerCourse(form: FormData) {
   if (!allowedHosts.includes(parsedUrl.hostname)) throw new Error("Enter a valid YouTube video link.");
   const videoId = parsedUrl.hostname === "youtu.be" ? parsedUrl.pathname.split("/").filter(Boolean)[0] : parsedUrl.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? parsedUrl.searchParams.get("v");
   if (!videoId || !/^[\w-]{11}$/.test(videoId)) throw new Error("Enter a valid YouTube video link.");
-  await getDb().insert(courses).values({ title: value(form, "title", 140), description: value(form, "description"), level: value(form, "level", 40), lessonsCount: chapters.length, lessonChapters: chapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
+  const chapters = await fetchYouTubeChapters(videoId);
+  const manualChapters = String(form.get("lessonChapters") ?? "").trim();
+  const savedChapters = chapters.length ? chapters : manualChapters ? parseManualChapters(manualChapters) : [];
+  if (!savedChapters.length) throw new Error("No YouTube chapters were found. Add a timestamp and title for each part below.");
+  await getDb().insert(courses).values({ title: value(form, "title", 140), description: value(form, "description"), level: value(form, "level", 40), lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
   revalidatePath("/volunteer"); revalidatePath("/admin/course"); revalidatePath("/admin");
 }
 
