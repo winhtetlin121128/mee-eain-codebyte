@@ -1,4 +1,8 @@
+import { eq, sql } from "drizzle-orm";
 import Link from "next/link";
+import { getDb } from "@/db";
+import { courses, enrollments } from "@/db/schema";
+import { ShareProfileButton } from "@/components/share-profile-button";
 import { ProfileForm } from "@/components/profile-form";
 import { getPersonalRecords, records } from "@/lib/records";
 import type { AppUser } from "@/lib/session";
@@ -6,21 +10,27 @@ import type { AppUser } from "@/lib/session";
 function initials(name: string) { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "M"; }
 
 export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankingHref: string }) {
-  const data = await getPersonalRecords(user.id);
+  const [data, courseCount] = await Promise.all([
+    getPersonalRecords(user.id),
+    user.role === "user"
+      ? getDb().select({ value: sql<number>`count(*)::int` }).from(enrollments).where(eq(enrollments.userId, user.id))
+      : user.role === "volunteer"
+        ? getDb().select({ value: sql<number>`count(*)::int` }).from(courses).where(eq(courses.submittedById, user.id))
+        : getDb().select({ value: sql<number>`count(*)::int` }).from(courses),
+  ]);
   const badgesEarned = data.badges.filter((badge) => badge.earned).length;
   const joinedDate = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(user.createdAt);
-  const stats = [["Total XP", `${user.xp.toLocaleString()} XP`], ["Weekly XP", `${data.weeklyXp.toLocaleString()} XP`], ["Lesson parts", data.completedLessons.toLocaleString()], ["Best streak", `${data.longestDays} days`]];
+  const courseLabel = user.role === "user" ? "Courses" : user.role === "volunteer" ? "Courses shared" : "Courses";
+  const stats = [[courseLabel, Number(courseCount[0]?.value ?? 0).toLocaleString()], ["Weekly XP", data.weeklyXp.toLocaleString()], ["Total XP", user.xp.toLocaleString()], ["Parts completed", data.completedLessons.toLocaleString()]];
   return <div className="role-profile-page">
-    <section className="role-profile-hero">
-      <div className="role-profile-topline"><Link href={rankingHref} className="role-profile-back">‹ <span>Weekly rankings</span></Link><span className="role-profile-role">{user.role}</span></div>
-      <div className="role-profile-identity"><div className="role-profile-avatar" aria-hidden="true">{initials(user.name)}</div><div><p className="role-profile-kicker">ACCOUNT PROFILE</p><h1>{user.name}</h1><p className="role-profile-muted">Member since {joinedDate}</p></div></div>
-      <p className="role-profile-bio">{user.bio || "Building skills and sharing knowledge with the Mee-Eain community."}</p>
-      <div className="role-profile-stats">{stats.map(([label, value]) => <div className="role-profile-stat" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
-      <div className="role-profile-award-summary"><span className="role-profile-award-icon" aria-hidden="true">✦</span><span><strong>{badgesEarned} / {records.length}</strong><small>records earned</small></span><Link href={rankingHref}>View weekly league →</Link></div>
+    <section className="profile-cover">
+      <div className="profile-cover-tools"><ShareProfileButton name={user.name} xp={user.xp} /><a className="profile-settings-button" href="#profile-settings" aria-label="Edit profile settings" title="Edit profile settings">⚙</a></div>
+      <div className="profile-cover-copy"><span className="profile-role-tag">{user.role}</span><h1>{user.name}</h1><p>{user.bio || "Learning, sharing, and growing with the Mee-Eain community."}</p></div>
+      <div className="profile-cover-avatar" role="img" aria-label={`${user.name} profile avatar`}>{initials(user.name)}</div>
     </section>
-
-    <section className="role-profile-awards"><div className="role-profile-section-heading"><div><p className="eyebrow">ACHIEVEMENTS</p><h2>Awards &amp; badges</h2></div><span>{badgesEarned} earned</span></div><div className="role-profile-badge-grid">{data.badges.map((badge, index) => { const item = records[index]; return <article className={`role-profile-badge${badge.earned ? " is-earned" : ""}${badge.unavailable ? " is-unavailable" : ""}`} key={item[0]}><span className="role-profile-medal" aria-hidden="true">{item[3]}</span><strong>{item[1]}</strong><small>{badge.detail}</small><span className="role-profile-badge-status">{badge.earned ? "UNLOCKED" : badge.unavailable ? "NOT TRACKED" : "LOCKED"}</span></article>; })}</div></section>
-
-    <section className="role-profile-edit"><div><p className="eyebrow">ACCOUNT SETTINGS</p><h2>Edit your profile</h2></div><ProfileForm name={user.name} bio={user.bio} email={user.email} role={user.role} /></section>
+    <section className="profile-account-info"><div className="profile-account-heading"><strong>@{user.email.split("@")[0]}</strong><span>· Joined {joinedDate}</span></div><div className="profile-account-stats">{stats.map(([label, value]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
+    <section className="profile-overview"><h2>Overview</h2><div className="profile-overview-grid"><div><span className="profile-overview-icon streak">🔥</span><strong>{data.longestDays} days</strong><span>Longest streak</span></div><div><span className="profile-overview-icon xp">⚡</span><strong>{user.xp.toLocaleString()} XP</strong><span>Experience</span></div><div><span className="profile-overview-icon lessons">📚</span><strong>{data.completedLessons}</strong><span>Parts completed</span></div><div><span className="profile-overview-icon league">🏆</span><strong>{data.weeklyRank ? `#${data.weeklyRank}` : "—"}</strong><span>Weekly rank</span></div></div></section>
+    <section className="profile-awards"><div className="profile-awards-heading"><h2>Awards &amp; achievements</h2><span>{badgesEarned} earned</span></div><div className="profile-awards-grid">{data.badges.map((badge, index) => { const item = records[index]; return <article className={`profile-award${badge.earned ? " is-earned" : ""}${badge.unavailable ? " is-unavailable" : ""}`} key={item[0]}><span className="profile-award-medal" aria-hidden="true">{item[3]}</span><strong>{item[1]}</strong><small>{badge.detail}</small><span className="profile-award-state">{badge.earned ? "EARNED" : badge.unavailable ? "NOT TRACKED" : "LOCKED"}</span></article>; })}</div><Link className="profile-ranking-link" href={rankingHref}>Open weekly rankings →</Link></section>
+    <section className="profile-edit" id="profile-settings"><div><p className="eyebrow">ACCOUNT SETTINGS</p><h2>Edit your profile</h2></div><ProfileForm name={user.name} bio={user.bio} email={user.email} role={user.role} /></section>
   </div>;
 }
