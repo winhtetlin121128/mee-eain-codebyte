@@ -21,6 +21,11 @@ The app uses the Neon Auth REST endpoints `/sign-in/email` and `/sign-up/email`.
 | `NEON_AUTH_URL` | Neon Auth REST base URL |
 | `NEON_AUTH_JWKS_URL` | Remote key set used to validate session JWTs |
 | `APP_URL` | Application origin sent to Neon Auth; use `http://localhost:3000` locally |
+| `UPLOADTHING_TOKEN` | UploadThing token used by the admin PNG product icon uploader |
+
+## Product shop
+
+Admins manage XP priced products at `/admin/product`. Users can buy products with XP or send giftable products to another account by email; gifts are added to the recipient's inventory. Apply `db/migrations/20261203_product_shop.sql` to the Neon database to add shop fields, transaction records, and three sample holiday gifts. Add `UPLOADTHING_TOKEN` to `.env.local` and the Vercel project environment to enable PNG uploads (maximum 2 MB).
 
 **Security:** the database password was shared in plain text while preparing the original project prompt. Rotate it in the Neon console before deploying, and keep `.env.local` private. Environment files are ignored by Git.
 
