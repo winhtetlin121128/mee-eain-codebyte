@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDb } from "@/db";
 import { courses, enrollments } from "@/db/schema";
 import { ShareProfileButton } from "@/components/share-profile-button";
-import { ProfileForm } from "@/components/profile-form";
+import { ProfileEditModal } from "@/components/profile-edit-modal";
 import { getPersonalRecords, records } from "@/lib/records";
 import type { AppUser } from "@/lib/session";
 
@@ -24,13 +24,12 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
   const stats = [[courseLabel, Number(courseCount[0]?.value ?? 0).toLocaleString()], ["Weekly XP", data.weeklyXp.toLocaleString()], ["Total XP", user.xp.toLocaleString()], ["Parts completed", data.completedLessons.toLocaleString()]];
   return <div className="role-profile-page">
     <section className="profile-cover">
-      <div className="profile-cover-tools"><ShareProfileButton name={user.name} xp={user.xp} /><a className="profile-settings-button" href="#profile-settings" aria-label="Edit profile settings" title="Edit profile settings">⚙</a></div>
+      <div className="profile-cover-tools"><ShareProfileButton name={user.name} xp={user.xp} /><ProfileEditModal name={user.name} bio={user.bio} email={user.email} role={user.role} /></div>
       <div className="profile-cover-copy"><span className="profile-role-tag">{user.role}</span><h1>{user.name}</h1><p>{user.bio || "Learning, sharing, and growing with the Mee-Eain community."}</p></div>
       <div className="profile-cover-avatar" role="img" aria-label={`${user.name} profile avatar`}>{initials(user.name)}</div>
     </section>
     <section className="profile-account-info"><div className="profile-account-heading"><strong>@{user.email.split("@")[0]}</strong><span>· Joined {joinedDate}</span></div><div className="profile-account-stats">{stats.map(([label, value]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
     <section className="profile-overview"><h2>Overview</h2><div className="profile-overview-grid"><div><span className="profile-overview-icon streak">🔥</span><strong>{data.longestDays} days</strong><span>Longest streak</span></div><div><span className="profile-overview-icon xp">⚡</span><strong>{user.xp.toLocaleString()} XP</strong><span>Experience</span></div><div><span className="profile-overview-icon lessons">📚</span><strong>{data.completedLessons}</strong><span>Parts completed</span></div><div><span className="profile-overview-icon league">🏆</span><strong>{data.weeklyRank ? `#${data.weeklyRank}` : "—"}</strong><span>Weekly rank</span></div></div></section>
     <section className="profile-awards"><div className="profile-awards-heading"><h2>Awards &amp; achievements</h2><span>{badgesEarned} earned</span></div><div className="profile-awards-grid">{data.badges.map((badge, index) => { const item = records[index]; return <article className={`profile-award${badge.earned ? " is-earned" : ""}${badge.unavailable ? " is-unavailable" : ""}`} key={item[0]}><span className="profile-award-medal" aria-hidden="true">{item[3]}</span><strong>{item[1]}</strong><small>{badge.detail}</small><span className="profile-award-state">{badge.earned ? "EARNED" : badge.unavailable ? "NOT TRACKED" : "LOCKED"}</span></article>; })}</div><Link className="profile-ranking-link" href={rankingHref}>Open weekly rankings →</Link></section>
-    <section className="profile-edit" id="profile-settings"><div><p className="eyebrow">ACCOUNT SETTINGS</p><h2>Edit your profile</h2></div><ProfileForm name={user.name} bio={user.bio} email={user.email} role={user.role} /></section>
   </div>;
 }
