@@ -249,6 +249,51 @@ button, a, input, textarea, select { outline-offset: 3px; }
 .ranking-personal-stats > span { display: flex; justify-content: space-between; gap: 18px; color: var(--muted); }
 .ranking-personal-stats strong { color: var(--ink); }
 .ranking-self { background: #effaf4; font-weight: 700; }
+.role-profile-page { display: grid; gap: 28px; max-width: 1100px; margin: 0 auto; }
+.role-profile-hero { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 44px); border: 1px solid #343e50; border-radius: 22px; background: radial-gradient(ellipse at 10% 10%, #34425b 0, transparent 42%), linear-gradient(145deg, #202a3e, #151d2e 76%); color: #f4f6fb; box-shadow: 0 22px 60px #11192b2a; }
+.role-profile-hero::before { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 30px, #ffffff08 31px 32px); content: ""; pointer-events: none; }
+.role-profile-topline, .role-profile-identity, .role-profile-stats, .role-profile-award-summary { position: relative; z-index: 1; }
+.role-profile-topline { display: flex; align-items: center; justify-content: space-between; }
+.role-profile-back { display: inline-flex; align-items: center; gap: 8px; color: #c9d2e2; font-size: 14px; }
+.role-profile-back:first-letter { font-size: 24px; }
+.role-profile-role { padding: 5px 12px; border: 1px solid #66758f; border-radius: 999px; color: #d6def0; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.role-profile-identity { display: flex; align-items: center; gap: 18px; margin: 36px 0 14px; }
+.role-profile-avatar { display: grid; width: 76px; height: 76px; flex: 0 0 76px; place-items: center; border: 3px solid #a6b8ec; border-radius: 50%; background: linear-gradient(145deg, #8098dc, #564687); color: white; font-size: 25px; font-weight: 800; box-shadow: 0 0 0 6px #c9d5ff16; }
+.role-profile-kicker { margin: 0 0 2px; color: #9eb0d5; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.role-profile-identity h1 { margin: 0; color: #f8f9ff; font-size: clamp(28px, 4vw, 38px); line-height: 1.15; letter-spacing: -.04em; }
+.role-profile-muted { margin: 4px 0 0; color: #aeb8ca; font-size: 13px; }
+.role-profile-bio { position: relative; max-width: 660px; margin: 0 0 25px 94px; color: #c6cedb; font-size: 14px; }
+.role-profile-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #ffffff1c; border-bottom: 1px solid #ffffff1c; }
+.role-profile-stat { display: grid; gap: 3px; padding: 17px 18px; border-right: 1px solid #ffffff1c; }
+.role-profile-stat:first-child { padding-left: 0; }
+.role-profile-stat:last-child { border-right: 0; }
+.role-profile-stat span { color: #aeb8ca; font-size: 11px; }
+.role-profile-stat strong { color: #f5f7fc; font-size: 19px; }
+.role-profile-award-summary { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.role-profile-award-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #a88d56; border-radius: 12px; background: linear-gradient(145deg, #675636, #302b29); color: #f0d48f; font-size: 21px; }
+.role-profile-award-summary > span:nth-child(2) { display: grid; gap: 0; }
+.role-profile-award-summary strong { color: #f1f4fb; font-size: 14px; }
+.role-profile-award-summary small { color: #aeb8ca; font-size: 11px; }
+.role-profile-award-summary a { margin-left: auto; color: #cbd5ff; font-size: 13px; }
+.role-profile-awards { padding: clamp(20px, 3vw, 32px); border: 1px solid #dfe5ed; border-radius: 20px; background: #f9fafc; }
+.role-profile-section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+.role-profile-section-heading .eyebrow { margin-bottom: 3px; color: #7785a0; font-size: 10px; letter-spacing: .14em; }
+.role-profile-section-heading h2, .role-profile-edit h2 { margin: 0; color: #202b40; font-size: 23px; letter-spacing: -.03em; }
+.role-profile-section-heading > span { color: #66728a; font-size: 12px; }
+.role-profile-badge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.role-profile-badge { display: grid; min-height: 194px; justify-items: center; align-content: start; gap: 8px; padding: 17px 12px; border: 1px solid #e1e5ec; border-radius: 15px; background: linear-gradient(155deg, #fff, #f1f3f8); text-align: center; }
+.role-profile-badge.is-earned { border-color: #cbb36e; background: linear-gradient(155deg, #fffdf3, #f4edd6); box-shadow: inset 0 0 0 1px #eadcae; }
+.role-profile-badge.is-unavailable { opacity: .64; }
+.role-profile-medal { display: grid; width: 55px; height: 55px; place-items: center; border: 2px solid #b7bfce; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #dce1ea 70%); color: #68758c; font-size: 24px; filter: grayscale(.7); }
+.role-profile-badge.is-earned .role-profile-medal { border-color: #b89a4c; background: radial-gradient(circle at 35% 30%, #fff9d8, #d3ac51 72%); color: #705117; filter: none; box-shadow: 0 4px 12px #9a772c38; }
+.role-profile-badge strong { color: #27344d; font-size: 12px; line-height: 1.35; }
+.role-profile-badge small { min-height: 32px; color: #69748a; font-size: 10px; line-height: 1.5; }
+.role-profile-badge-status { color: #8a93a4; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.role-profile-badge.is-earned .role-profile-badge-status { color: #8c6b1f; }
+.role-profile-edit { display: grid; grid-template-columns: minmax(170px, .55fr) minmax(0, 1.45fr); gap: 24px; align-items: start; padding: clamp(20px, 3vw, 32px); border: 1px solid #dfe5ed; border-radius: 20px; background: #f9fafc; }
+.role-profile-edit > div:first-child .eyebrow { margin-top: 0; color: #7785a0; font-size: 10px; letter-spacing: .14em; }
+.role-profile-edit > form { max-width: none !important; }
+.role-profile-edit .input, .role-profile-edit .textarea { border-color: #d8deea; background: #fff; }
 .icon { width: 19px; height: 19px; flex: 0 0 auto; }
 .emoji-icon { width: 38px; height: 38px; display: inline-grid; place-items: center; border-radius: 12px; background: #e9f6ed; color: var(--green-dim); }
 .emoji-icon .icon { width: 22px; height: 22px; }
@@ -285,6 +330,24 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
   .grid-2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
+  .role-profile-page { gap: 18px; }
+  .role-profile-hero { padding: 20px 17px; border-radius: 18px; }
+  .role-profile-identity { gap: 14px; margin-top: 28px; }
+  .role-profile-avatar { width: 62px; height: 62px; flex-basis: 62px; font-size: 21px; }
+  .role-profile-bio { margin: 0 0 20px; }
+  .role-profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .role-profile-stat { padding: 13px 10px; border-bottom: 1px solid #ffffff1c; }
+  .role-profile-stat:first-child { padding-left: 10px; }
+  .role-profile-stat:nth-child(2) { border-right: 0; }
+  .role-profile-stat:nth-child(n+3) { border-bottom: 0; }
+  .role-profile-stat strong { font-size: 16px; }
+  .role-profile-award-summary { gap: 9px; }
+  .role-profile-award-summary a { font-size: 11px; }
+  .role-profile-awards, .role-profile-edit { padding: 18px 14px; border-radius: 17px; }
+  .role-profile-section-heading h2, .role-profile-edit h2 { font-size: 20px; }
+  .role-profile-badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .role-profile-badge { min-height: 184px; padding: 14px 9px; }
+  .role-profile-edit { grid-template-columns: 1fr; gap: 12px; }
   .public-nav-shell .public-nav { height: 72px; gap: 12px; padding-inline: 14px; }
   .public-nav-shell .logo { font-size: 13px; }
   .logo-mark { width: 19px; height: 25px; }

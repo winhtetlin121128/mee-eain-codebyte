@@ -5,10 +5,11 @@ import { z } from "zod";
 import { getDb } from "@/db";
 import { achievements, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
+import { getSession } from "@/lib/session";
 
 export async function saveProfile(input: { name: string; bio: string }) {
-  const user = await requireRole("user"); const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500) }).parse(input);
-  await getDb().update(users).set(data).where(eq(users.id, user.id)); revalidatePath("/app/dashboard/profile");
+  const session = await getSession(); if (!session) throw new Error("Please sign in first."); const user = session.user; const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500) }).parse(input);
+  await getDb().update(users).set(data).where(eq(users.id, user.id)); revalidatePath("/app/dashboard/profile"); revalidatePath("/volunteer/profile"); revalidatePath("/admin/profile");
 }
 export async function submitQuiz(optionIds: string[]) {
   const user = await requireRole("user"); if (user.quizCompleted) throw new Error("This quiz has already been completed."); const ids = z.array(z.string().uuid()).length(3).parse(optionIds); const db = getDb();
