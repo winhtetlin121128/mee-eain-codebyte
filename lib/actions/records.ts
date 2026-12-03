@@ -2,17 +2,35 @@
 
 import { and, eq, isNull } from "drizzle-orm";
 import { getDb } from "@/db";
-import { userStreaks } from "@/db/schema";
+import { userStreaks, users } from "@/db/schema";
 import { getSession } from "@/lib/session";
-import { dateDifference, rangoonDate } from "@/lib/records";
+import { dateDifference, getStreakSnapshot, localDateInTimeZone } from "@/lib/records";
+import { z } from "zod";
 
 export type StreakActionState = { claimed?: boolean; currentDays?: number; longestDays?: number; message?: string };
 
-export async function claimDailyStreak(): Promise<StreakActionState> {
+function parseTimeZone(value: unknown) {
+  const timeZone = z.string().trim().min(1).max(100).parse(value);
+  try { new Intl.DateTimeFormat("en", { timeZone }).format(new Date()); }
+  catch { throw new Error("Your browser returned an invalid time zone."); }
+  return timeZone;
+}
+
+export async function syncStreakTimeZone(input: string) {
+  const session = await getSession();
+  if (!session) throw new Error("Sign in to sync your local streak time.");
+  const timeZone = parseTimeZone(input);
+  if (session.user.timeZone !== timeZone) await getDb().update(users).set({ timeZone }).where(eq(users.id, session.user.id));
+  return getStreakSnapshot(session.user.id, timeZone);
+}
+
+export async function claimDailyStreak(_previous: StreakActionState, formData: FormData): Promise<StreakActionState> {
   const session = await getSession();
   if (!session) return { message: "Sign in to claim your daily streak." };
   const userId = session.user.id;
-  const today = rangoonDate();
+  const timeZone = parseTimeZone(formData.get("timeZone") || session.user.timeZone);
+  if (session.user.timeZone !== timeZone) await getDb().update(users).set({ timeZone }).where(eq(users.id, userId));
+  const today = localDateInTimeZone(timeZone);
   const db = getDb();
   const previous = (await db.select().from(userStreaks).where(eq(userStreaks.userId, userId)).limit(1))[0];
   if (previous?.lastClaimedOn === today) return { claimed: true, currentDays: previous.currentDays, longestDays: previous.longestDays, message: "Today’s streak is already claimed." };

@@ -11,7 +11,7 @@ function initials(name: string) { return name.trim().split(/\s+/).slice(0, 2).ma
 
 export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankingHref: string }) {
   const [data, courseCount] = await Promise.all([
-    getPersonalRecords(user.id),
+    getPersonalRecords(user.id, user.timeZone),
     user.role === "user"
       ? getDb().select({ value: sql<number>`count(*)::int` }).from(enrollments).where(eq(enrollments.userId, user.id))
       : user.role === "volunteer"
@@ -23,10 +23,10 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
   const courseLabel = user.role === "user" ? "Courses" : user.role === "volunteer" ? "Courses shared" : "Courses";
   const stats = [[courseLabel, Number(courseCount[0]?.value ?? 0).toLocaleString()], ["Weekly XP", data.weeklyXp.toLocaleString()], ["Total XP", user.xp.toLocaleString()], ["Parts completed", data.completedLessons.toLocaleString()]];
   return <div className="role-profile-page">
-    <section className="profile-cover">
-      <div className="profile-cover-tools"><ShareProfileButton name={user.name} xp={user.xp} /><ProfileEditModal name={user.name} bio={user.bio} email={user.email} role={user.role} /></div>
+    <section className="profile-cover" style={user.backgroundUrl ? { backgroundImage: `linear-gradient(130deg, #8cddf975, #74caef88), url(${JSON.stringify(user.backgroundUrl)})`, backgroundPosition: "center", backgroundSize: "cover" } : undefined}>
+      <div className="profile-cover-tools"><ShareProfileButton name={user.name} xp={user.xp} /><ProfileEditModal name={user.name} bio={user.bio} email={user.email} role={user.role} avatarUrl={user.avatarUrl} backgroundUrl={user.backgroundUrl} /></div>
       <div className="profile-cover-copy"><span className="profile-role-tag">{user.role}</span><h1>{user.name}</h1><p>{user.bio || "Learning, sharing, and growing with the Mee-Eain community."}</p></div>
-      <div className="profile-cover-avatar" role="img" aria-label={`${user.name} profile avatar`}>{initials(user.name)}</div>
+      <div className="profile-cover-avatar" role="img" aria-label={`${user.name} profile avatar`}>{user.avatarUrl ? <img src={user.avatarUrl} alt={`${user.name} profile`} /> : initials(user.name)}</div>
     </section>
     <section className="profile-account-info"><div className="profile-account-heading"><strong>@{user.email.split("@")[0]}</strong><span>· Joined {joinedDate}</span></div><div className="profile-account-stats">{stats.map(([label, value]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
     <section className="profile-overview"><h2>Overview</h2><div className="profile-overview-grid"><div><span className="profile-overview-icon streak">🔥</span><strong>{data.longestDays} days</strong><span>Longest streak</span></div><div><span className="profile-overview-icon xp">⚡</span><strong>{user.xp.toLocaleString()} XP</strong><span>Experience</span></div><div><span className="profile-overview-icon lessons">📚</span><strong>{data.completedLessons}</strong><span>Parts completed</span></div><div><span className="profile-overview-icon league">🏆</span><strong>{data.weeklyRank ? `#${data.weeklyRank}` : "—"}</strong><span>Weekly rank</span></div></div></section>

@@ -19,7 +19,12 @@ export const records = [
 ] as const;
 
 export function rangoonDate(now = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Yangon", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  return localDateInTimeZone("Asia/Yangon", now);
+}
+export function localDateInTimeZone(timeZone: string, now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}-${values.month}-${values.day}`;
 }
 export function dateDifference(later: string, earlier: string) {
   return Math.round((Date.parse(`${later}T00:00:00Z`) - Date.parse(`${earlier}T00:00:00Z`)) / 86400000);
@@ -34,12 +39,12 @@ export function mondayStartMyanmar(now = new Date()) {
   return new Date(monday.getTime() + 17.5 * 60 * 60 * 1000);
 }
 
-export async function getStreakSnapshot(userId: string) {
+export async function getStreakSnapshot(userId: string, timeZone = "Asia/Yangon") {
   const row = (await getDb().select().from(userStreaks).where(eq(userStreaks.userId, userId)).limit(1))[0];
-  const today = rangoonDate();
+  const today = localDateInTimeZone(timeZone);
   const gap = row?.lastClaimedOn ? dateDifference(today, row.lastClaimedOn) : null;
   const currentDays = gap !== null && gap > 3 ? 0 : row?.currentDays ?? 0;
-  return { currentDays, longestDays: row?.longestDays ?? 0, claimedToday: gap === 0, frozen: gap !== null && gap > 1 && gap <= 3, gap };
+  return { currentDays, longestDays: row?.longestDays ?? 0, claimedToday: gap === 0, frozen: gap !== null && gap >= 1 && gap <= 3, gap, timeZone };
 }
 
 export async function getRankings() {
@@ -51,9 +56,9 @@ export async function getRankings() {
   return { weekStart, people: people.map((person) => ({ ...person, weeklyXp: weeklyMap.get(person.id) ?? 0 })).sort((a, b) => b.weeklyXp - a.weeklyXp || b.xp - a.xp || a.name.localeCompare(b.name)).slice(0, 50) };
 }
 
-export async function getPersonalRecords(userId: string) {
+export async function getPersonalRecords(userId: string, timeZone = "Asia/Yangon") {
   const db = getDb();
-  const streak = await getStreakSnapshot(userId);
+  const streak = await getStreakSnapshot(userId, timeZone);
   const [rankings, activity, lessonStats, helpful, stories, xpLeader, weeklyRank] = await Promise.all([
     getRankings(),
     db.execute(sql`SELECT
