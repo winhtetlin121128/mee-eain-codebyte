@@ -7,8 +7,10 @@ import { achievements, bottles, conversations, courses, enrollments, items, lear
 import { requireRole } from "@/lib/guards";
 import { getSession } from "@/lib/session";
 
-export async function saveProfile(input: { name: string; bio: string }) {
-  const session = await getSession(); if (!session) throw new Error("Please sign in first."); const user = session.user; const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500) }).parse(input);
+export async function saveProfile(input: { name: string; bio: string; avatarUrl?: string | null; backgroundUrl?: string | null }) {
+  const session = await getSession(); if (!session) throw new Error("Please sign in first."); const user = session.user;
+  const imageUrl = z.string().url().max(2048).refine((value) => { try { return new URL(value).protocol === "https:"; } catch { return false; } });
+  const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500), avatarUrl: imageUrl.nullable().optional(), backgroundUrl: imageUrl.nullable().optional() }).parse(input);
   await getDb().update(users).set(data).where(eq(users.id, user.id)); revalidatePath("/app/dashboard/profile"); revalidatePath("/volunteer/profile"); revalidatePath("/admin/profile");
 }
 export async function submitQuiz(optionIds: string[]) {
