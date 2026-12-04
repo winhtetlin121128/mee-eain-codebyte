@@ -78,8 +78,36 @@ export function LandingSections({ posts }: { posts: ExplorePost[] }) {
                       </div>
                     </div>
                   </section>
-                  <section className="about-blank-space" aria-hidden="true" />
                   <DeveloperTeam />
+                  <section id="pricing" className="pricing-section" aria-labelledby="pricing-title">
+                    <div className="pricing-inner">
+                      <p className="pricing-kicker"><span aria-hidden="true">✦</span> A place to grow</p>
+                      <h2 id="pricing-title">Choose your <span>path.</span></h2>
+                      <p className="pricing-intro">Start learning and connecting with the Mee-Eain community for free.</p>
+                      <div className="pricing-grid">
+                        <article className="pricing-card pricing-card-free">
+                          <span className="pricing-card-label">PLAYER 01 · FREE</span>
+                          <h3>Free</h3>
+                          <p className="pricing-price">$0 <span>/ always</span></p>
+                          <p className="pricing-description">Everything you need to take your next step.</p>
+                          <ul>
+                            <li>Explore learning courses</li>
+                            <li>Join the community</li>
+                            <li>Discover opportunities</li>
+                          </ul>
+                          <Link className="pricing-action pricing-action-free" href="/register">Start for free <span aria-hidden="true">→</span></Link>
+                        </article>
+                        <article className="pricing-card pricing-card-plus">
+                          <span className="pricing-card-label">NEW LEVEL · SOON</span>
+                          <h3>Plus</h3>
+                          <p className="pricing-price pricing-price-soon">Coming soon</p>
+                          <p className="pricing-description">We’ll share the Plus plan details here when they’re ready.</p>
+                          <div className="pricing-pixel-art" aria-hidden="true"><span>✦</span><span>+</span><span>✧</span></div>
+                          <span className="pricing-action pricing-action-soon" aria-label="Plus plan coming soon">Coming soon</span>
+                        </article>
+                      </div>
+                    </div>
+                  </section>
                 </Fragment>
               );
             }
