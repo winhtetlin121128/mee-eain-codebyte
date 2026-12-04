@@ -24,7 +24,6 @@ export function CourseList({ courses, enrollments }: { courses: Course[]; enroll
         <h1>Courses</h1>
         <p>Choose a path, learn by building, and keep your momentum.</p>
       </div>
-      <img className="course-catalog-mascot" src="/lantern-cat/lantern-cat-frame-01.png" alt="Mee-Eain learning mascot" />
     </header>
 
     <div className="course-catalog-grid">

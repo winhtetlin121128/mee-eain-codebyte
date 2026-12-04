@@ -772,7 +772,6 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .course-catalog-copy .eyebrow { color: #8ae700; }
 .course-catalog-copy h1 { margin: 0; color: #f4f5fb; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(30px, 4vw, 48px); font-weight: 900; letter-spacing: .035em; line-height: 1.1; text-shadow: 3px 3px 0 #172640; }
 .course-catalog-copy > p:last-child { margin: 10px 0 0; color: #d3deed; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-.course-catalog-mascot { position: relative; z-index: 1; width: 84px; height: 84px; flex: 0 0 84px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 5px 8px #020711a8); }
 .course-catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .course-catalog-card { display: flex; min-width: 0; flex-direction: column; gap: 13px; padding: 18px; border: 1px solid transparent; border-radius: 8px; background: #0d1729; color: #e9eef8; text-decoration: none; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
 .course-catalog-card:hover, .course-catalog-card:focus-visible { transform: translateY(-2px); border-color: #35527a; background: #101c31; outline: none; }
@@ -798,4 +797,4 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .course-review-copy { display: flex; align-items: flex-start; gap: 14px; }
 .course-submission-icon { width: 48px; height: 48px; flex: 0 0 48px; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; image-rendering: pixelated; }
 @media (max-width: 720px) { .course-catalog-grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .course-catalog-hero { min-height: 140px; padding: 18px; } .course-catalog-mascot { width: 60px; height: 60px; flex-basis: 60px; } .course-catalog-copy h1 { font-size: 30px; } .course-catalog-copy > p:last-child { max-width: 250px; font-size: 11px; } .course-catalog-card { padding: 15px; } }
+@media (max-width: 520px) { .course-catalog-hero { min-height: 140px; padding: 18px; } .course-catalog-copy h1 { font-size: 30px; } .course-catalog-copy > p:last-child { max-width: 250px; font-size: 11px; } .course-catalog-card { padding: 15px; } }
