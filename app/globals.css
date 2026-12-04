@@ -317,6 +317,49 @@ button, a, input, textarea, select { outline-offset: 3px; }
 .side-link .icon { color: #789084; }
 .side-link.active .icon { color: var(--green-dim); }
 .main-content { flex: 1; min-width: 0; padding: 34px 32px; }
+.user-app-top-nav { width: 100%; max-width: none; padding-inline: clamp(20px, 6.5vw, 90px); border-bottom-color: #182027; background: #050709; color: #f4f6f8; }
+.user-app-top-nav .logo { color: #f3f5f7; }
+.user-app-top-nav .hide-mobile > a { color: #d8e0ec; }
+.user-app-top-nav .hide-mobile > a:hover { color: #8ae700; }
+.user-app-top-nav .button-ghost { border-color: #34445f; color: #e7ebef; }
+.user-app-top-nav .button-ghost:hover { background: #101b2e; }
+.user-dashboard-theme { min-height: calc(100vh - 76px); background-color: #070b14; background-image: radial-gradient(#9eb7df12 .8px, transparent .8px), linear-gradient(90deg, #94a3b807 1px, transparent 1px), linear-gradient(#94a3b807 1px, transparent 1px), radial-gradient(ellipse at 50% 0, #17274955, transparent 62%); background-size: 28px 28px, 32px 32px, 32px 32px, auto; color: #f4f5fb; }
+.user-dashboard-shell { max-width: 1440px; min-height: calc(100vh - 76px); }
+.user-dashboard-theme .sidebar { border-right: 1px solid #25324b; background: #080d1bdb; }
+.user-dashboard-theme .side-nav { border-right-color: #25324b; }
+.user-dashboard-theme .side-link { border-radius: 4px; color: #aab9d0; }
+.user-dashboard-theme .side-link:hover, .user-dashboard-theme .side-link.active { background: #101b2e; color: #8ae700; }
+.user-dashboard-theme .side-link .icon, .user-dashboard-theme .side-link.active .icon { color: currentColor; }
+.user-dashboard-theme .main-content { color: #f4f5fb; }
+.user-dashboard-theme .page-title, .user-dashboard-theme .card-title, .user-dashboard-theme h2, .user-dashboard-theme h3 { color: #f4f5fb; }
+.user-dashboard-theme .eyebrow { color: #76ee42; }
+.user-dashboard-theme .muted { color: #aab9d0; }
+.user-dashboard-theme .panel { border-color: #2a4168; border-radius: 8px; background: #0e192c; color: #e6edf8; box-shadow: 0 10px 28px #0003; }
+.user-dashboard-theme .stat strong { color: #8ae700; }
+.user-dashboard-theme .button { border-color: #3b537a; color: #d4deed; }
+.user-dashboard-theme .button:hover { background: #172640; }
+.user-dashboard-theme .button-primary { border-color: #8af75d; background: #67e82e; color: #10220b; box-shadow: 0 4px 16px #53e63130; }
+.user-dashboard-theme .button-primary:hover { background: #78f044; }
+.user-dashboard-theme .button-ghost { border-color: #3b537a; color: #d4deed; }
+.user-dashboard-theme .input, .user-dashboard-theme .textarea, .user-dashboard-theme .select { border-color: #3b537a; background: #111c31; color: #f4f5fb; }
+.user-dashboard-theme .input:focus, .user-dashboard-theme .textarea:focus, .user-dashboard-theme .select:focus { border-color: #67e82e; box-shadow: 0 0 0 3px #67e82e24; }
+.user-dashboard-theme .label { color: #d4deed; }
+.user-dashboard-theme .table { color: #d4deed; }
+.user-dashboard-theme .table th, .user-dashboard-theme .table td { border-bottom-color: #273754; }
+.user-dashboard-theme .table th { color: #91a4c1; }
+.user-dashboard-theme .chip { border-color: #3b537a; background: #111c31; color: #b9c8dd; }
+.user-dashboard-theme .chip.active { border-color: #67e82e; background: #13251a; color: #8ae700; }
+.user-dashboard-theme .empty { border-color: #3b537a; background: #0e192c; color: #aab9d0; }
+.user-dashboard-theme .progress { background: #24334d; }
+.user-dashboard-theme .progress > span { background: #67e82e; }
+.user-dashboard-theme .community-error-details { border-color: #31496b; background: #111c31; color: #d4deed; }
+.user-dashboard-theme .community-answer { border-left-color: #67e82e; background: #101b2e; color: #d4deed; }
+.user-dashboard-theme .community-answer.accepted { border-left-color: #8ae700; background: #12251b; }
+.user-dashboard-theme .community-reply { border-top-color: #273754; }
+.user-dashboard-theme .vote-button { color: #8ae700; }
+.user-dashboard-theme .vote-button:hover:not(:disabled) { background: #172640; }
+.user-dashboard-theme .course-notice, .user-dashboard-theme .course-review { border-color: #6b582e; background: #211d14; }
+.user-dashboard-theme .course-review-row { border-bottom-color: #3b3424; }
 .stat { min-height: 130px; }
 .stat strong { display: block; font-size: 28px; color: var(--green-dim); }
 .card-title { font-size: 17px; font-weight: 680; letter-spacing: -.02em; }
@@ -702,3 +745,23 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 @media (prefers-reduced-motion: reduce) { .home-hero-cat-frame { animation: none !important; opacity: 0; } .home-hero-cat-frame:first-child { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .landing-sky-lamps { transform: none !important; transition: none !important; } .landing-sky-lamp { bottom: var(--lamp-static-bottom) !important; animation: none !important; opacity: var(--lamp-opacity) !important; } .landing-sky-lamp-aura { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .landing-text-lantern { bottom: var(--card-static-bottom) !important; animation: none !important; opacity: var(--card-opacity) !important; } .landing-text-lantern-aura, .landing-text-lantern-base span, .landing-text-lantern-tassel { animation: none !important; } }
+.user-app-top-nav .mobile-nav .panel { border-color: #2a4168; background: #0e192c; color: #e6edf8; }
+.user-app-top-nav .mobile-nav a { color: #d4deed; }
+.user-app-top-nav .mobile-nav a:hover { color: #8ae700; }
+.user-dashboard-theme .badge { background: #13251a; color: #8ae700; }
+.user-dashboard-theme .course-open-link, .user-dashboard-theme .course-back-link { color: #8ae700; }
+.user-dashboard-theme .course-detail-stat { border-top-color: #273754; }
+.user-dashboard-theme .course-error { color: #ff8791; }
+.user-dashboard-theme .course-xp-notice, .user-dashboard-theme .lesson-part-finished { color: #8ae700; }
+.user-dashboard-theme .product-card-art, .user-dashboard-theme .product-icon { border-color: #31496b; background: linear-gradient(145deg, #172640, #101b2e); }
+.user-dashboard-theme .role-profile-awards, .user-dashboard-theme .role-profile-edit { border-color: #2a4168; background: #0e192c; color: #e6edf8; }
+.user-dashboard-theme .role-profile-section-heading h2, .user-dashboard-theme .role-profile-edit h2 { color: #f4f5fb; }
+.user-dashboard-theme .role-profile-section-heading .eyebrow, .user-dashboard-theme .role-profile-edit > div:first-child .eyebrow { color: #76ee42; }
+.user-dashboard-theme .role-profile-section-heading > span, .user-dashboard-theme .role-profile-badge small { color: #aab9d0; }
+.user-dashboard-theme .role-profile-badge { border-color: #31496b; background: linear-gradient(155deg, #15233b, #101827); }
+.user-dashboard-theme .role-profile-badge.is-earned { border-color: #8b7442; background: linear-gradient(155deg, #2b271b, #171d29); }
+.user-dashboard-theme .role-profile-badge strong { color: #e6edf8; }
+.user-dashboard-theme .role-profile-badge-status { color: #91a4c1; }
+.user-dashboard-theme .role-profile-badge.is-earned .role-profile-badge-status { color: #f3d888; }
+.user-dashboard-theme .role-profile-badge:not(.is-earned) .role-profile-medal { border-color: #52647e; background: radial-gradient(circle at 35% 30%, #63728a, #263349 70%); color: #c5d1e5; }
+.user-dashboard-theme .role-profile-edit .input, .user-dashboard-theme .role-profile-edit .textarea { border-color: #3b537a; background: #111c31; color: #f4f5fb; }
