@@ -3,10 +3,9 @@ import { Logo } from "@/components/ui/logo";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 
 const footerLinks = [
-  ["Home", "#explore"],
-  ["Explore", "#explore"],
+  ["Home", "#hero"],
+  ["Explore", "#opportunities"],
   ["About", "#about"],
-  ["Pricing", "#pricing"],
 ] as const;
 
 const careerAreas = [
@@ -20,7 +19,6 @@ const careerAreas = [
 export function PublicFooter() {
   return (
     <footer className="public-footer">
-      <SmoothScrollLink className="footer-top-link" href="#explore" aria-label="Back to top">↑</SmoothScrollLink>
       <div className="footer-inner">
         <div className="footer-main">
           <div className="footer-brand">
@@ -49,7 +47,7 @@ export function PublicFooter() {
         </div>
 
         <div className="footer-bottom">
-          <p>Copyright © {new Date().getFullYear()} Mee-Eain. All Rights Reserved.</p>
+          <p>Copyright &copy; {new Date().getFullYear()} Mee-Eain. All Rights Reserved.</p>
         </div>
         <div className="footer-wordmark" aria-hidden="true">MEE-EAIN</div>
       </div>

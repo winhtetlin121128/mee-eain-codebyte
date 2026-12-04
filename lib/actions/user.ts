@@ -3,12 +3,15 @@ import { and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { achievements, bottles, conversations, courses, enrollments, items, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
+import { achievements, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
+import { getSession } from "@/lib/session";
 
-export async function saveProfile(input: { name: string; bio: string }) {
-  const user = await requireRole("user"); const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500) }).parse(input);
-  await getDb().update(users).set(data).where(eq(users.id, user.id)); revalidatePath("/app/dashboard/profile");
+export async function saveProfile(input: { name: string; bio: string; avatarUrl?: string | null; backgroundUrl?: string | null }) {
+  const session = await getSession(); if (!session) throw new Error("Please sign in first."); const user = session.user;
+  const imageUrl = z.string().url().max(2048).refine((value) => { try { return new URL(value).protocol === "https:"; } catch { return false; } });
+  const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500), avatarUrl: imageUrl.nullable().optional(), backgroundUrl: imageUrl.nullable().optional() }).parse(input);
+  await getDb().update(users).set(data).where(eq(users.id, user.id)); revalidatePath("/app/dashboard/profile"); revalidatePath("/volunteer/profile"); revalidatePath("/admin/profile");
 }
 export async function submitQuiz(optionIds: string[]) {
   const user = await requireRole("user"); if (user.quizCompleted) throw new Error("This quiz has already been completed."); const ids = z.array(z.string().uuid()).length(3).parse(optionIds); const db = getDb();
@@ -20,6 +23,7 @@ export async function submitQuiz(optionIds: string[]) {
   const career = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "developer";
   for (const option of options) await db.insert(quizAnswers).values({ userId: user.id, questionId: option.questionId, optionId: option.id });
   await db.update(users).set({ quizCompleted: true, careerResult: career, xp: sql`${users.xp} + 50` }).where(eq(users.id, user.id));
+  await db.insert(learningActivity).values({ userId: user.id, kind: "career_quiz", xpEarned: 50 });
   if (Math.floor((user.xp + 50) / 50) > Math.floor(user.xp / 50)) {
     const bottle = (await db.select().from(items).where(eq(items.name, "Empty Bottle")).limit(1))[0];
     if (bottle) await db.insert(userItems).values({ userId: user.id, itemId: bottle.id, quantity: 1 }).onConflictDoUpdate({ target: [userItems.userId, userItems.itemId], set: { quantity: sql`${userItems.quantity} + 1` } });
@@ -81,6 +85,7 @@ export async function recordCourseWatch(courseId: string, reportedPositionSecond
     await db.update(users).set({ xp: sql`${users.xp} + ${xpEarned}` }).where(eq(users.id, user.id));
     revalidatePath("/app/dashboard");
   }
+  if (saved && (credited > 0 || xpEarned > 0)) await db.insert(learningActivity).values({ userId: user.id, kind: "course_video", xpEarned: xpEarned, studySeconds: credited });
   const finalEnrollment = saved ? { watchedSeconds, progress, completedParts, xpAwarded } : (await db.select({ watchedSeconds: enrollments.watchedSeconds, progress: enrollments.progress, completedParts: enrollments.completedParts, xpAwarded: enrollments.xpAwarded }).from(enrollments).where(eq(enrollments.id, enrollment.id)).limit(1))[0];
   return { ...finalEnrollment, durationSeconds: videoDuration, lessonsCount: partCount, xpEarned: saved ? xpEarned : 0 };
 }

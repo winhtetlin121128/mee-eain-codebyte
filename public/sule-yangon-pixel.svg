@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 460" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+  <title id="title">Sule Pagoda and downtown Yangon at night</title>
+  <desc id="desc">A quiet, people-free pixel-art streetscape with Sule Pagoda, colonial-era Yangon buildings, trees, streetlights and a road leading toward the pagoda.</desc>
+
+  <!-- Distant Yangon skyline -->
+  <g fill="#10192f">
+    <path d="M0 239h42v-61h12v-18h14v18h14v61h36v-89h15v-17h16v17h16v89h47v-66h12v-19h18v19h13v66h58v-100h13v-18h18v18h14v100h58v-76h12v-16h17v16h14v76h59v-95h12v-15h17v15h15v95h58v-65h12v-18h14v18h15v65h56v-105h14v-21h18v21h14v105h58v-74h13v-17h15v17h14v74h58v-93h13v-16h18v16h13v93h53v-72h12v-19h18v19h14v72h53v-105h13v-19h18v19h15v105h59v-79h14v-16h16v16h15v79h70v31H0z"/>
+    <path d="M0 263h1440v60H0z" fill="#152039"/>
+  </g>
+
+  <!-- Old Yangon facades: stepped roofs, balconies and warm windows -->
+  <g>
+    <g fill="#27324d">
+      <path d="M34 204h188v119H34zM26 196h204v9H26zM43 185h27v11H43zm47 0h27v11H90zm47 0h27v11h-27zm47 0h27v11h-27z"/>
+      <path d="M1032 211h174v112h-174zM1024 203h190v9h-190zM1043 192h25v11h-25zm43 0h25v11h-25zm43 0h25v11h-25zm43 0h25v11h-25z"/>
+      <path d="M1228 222h166v101h-166zM1219 214h184v9h-184z"/>
+    </g>
+    <g fill="#11182d">
+      <path d="M47 217h25v35H47zm42 0h25v35H89zm42 0h25v35h-25zm42 0h25v35h-25zM47 270h25v35H47zm42 0h25v35H89zm42 0h25v35h-25zm42 0h25v35h-25z"/>
+      <path d="M1045 225h23v31h-23zm39 0h23v31h-23zm39 0h23v31h-23zm39 0h23v31h-23zM1045 271h23v31h-23zm39 0h23v31h-23zm39 0h23v31h-23zm39 0h23v31h-23z"/>
+      <path d="M1241 237h22v28h-22zm38 0h22v28h-22zm38 0h22v28h-22zm-76 43h22v26h-22zm38 0h22v26h-22zm38 0h22v26h-22z"/>
+    </g>
+    <g fill="#e9b95f" opacity=".72">
+      <path d="M53 223h12v20H53zm42 0h12v20H95zm42 0h12v20h-12zm42 0h12v20h-12zm-126 54h12v20H53zm42 0h12v20H95zm42 0h12v20h-12zm42 0h12v20h-12z"/>
+      <path d="M1051 231h11v18h-11zm39 0h11v18h-11zm39 0h11v18h-11zm39 0h11v18h-11zm-117 45h11v18h-11zm39 0h11v18h-11zm39 0h11v18h-11zm39 0h11v18h-11z"/>
+      <path d="M1247 242h10v17h-10zm38 0h10v17h-10zm38 0h10v17h-10zm-76 44h10v16h-10zm38 0h10v16h-10zm38 0h10v16h-10z"/>
+    </g>
+    <g fill="#45506a">
+      <path d="M29 253h201v5H29zm995 8h190v5h-190zm195 3h184v5h-184z"/>
+      <path d="M35 310h188v7H35zm997 0h174v7h-174zm196 0h164v7h-164z"/>
+    </g>
+  </g>
+
+  <!-- Signature Sule Pagoda: golden spire and stepped bell above the traffic circle -->
+  <g>
+    <!-- Tall Sule hti and crown, with narrow stepped tiers like the reference -->
+    <path d="M718 21h4v15h-4zm-4 15h12v5h-12zm-3 5h18v5h-18zm-2 5h22v5h-22z" fill="#bd813d"/>
+    <path d="M715 21h2v13h-2zm3 20h3v5h-3zm-5 5h3v5h-3z" fill="#ffe6a0"/>
+    <path d="M710 51h20v6h-20zm-3 6h26v7h-26zm-2 7h30v7h-30zm-4 7h38v7h-38zm-3 7h44v8h-44zm-4 8h52v8h-52zm-4 8h60v8h-60zm-4 8h68v8h-68zm-4 8h76v8h-76zm-5 8h86v9h-86zm-6 9h98v9h-98zm-7 9h112v9H669zm-7 9h126v10H662z" fill="#e6ae52"/>
+    <path d="M717 52h6v4h-6zm-2 11h6v4h-6zm-5 14h7v4h-7zm-7 15h8v4h-8zm-7 15h8v4h-8zm-8 15h9v4h-9zm-8 15h9v4h-9zm-8 15h10v4h-10z" fill="#ffe293" opacity=".88"/>
+    <path d="M726 58h4v7h-4zm5 16h5v7h-5zm6 16h6v7h-6zm5 16h7v7h-7zm5 16h8v7h-8zm6 16h8v7h-8z" fill="#a96f35" opacity=".8"/>
+    <path d="M684 119h72v8h-72zm-13 8h98v8h-98zm-11 8h120v8H660zm-11 8h142v10H649z" fill="#e6ae52"/>
+    <path d="M662 149h126v12H662z" fill="#e6ae52"/>
+    <path d="M638 161h164v10H638zm-14 10h192v12H624z" fill="#f5cd73"/>
+    <path d="M618 183h204v12H618zm-18 12h240v13H600z" fill="#d89c45"/>
+    <path d="M601 208h238v12H601zm-17 12h272v13H584z" fill="#f1c668"/>
+    <path d="M579 233h282v14H579zm-16 14h314v15H563z" fill="#d69a45"/>
+    <path d="M550 262h340v14H550zm-16 14h372v14H534z" fill="#f3c66b"/>
+    <path d="M522 290h396v13H522zm-18 13h432v13H504z" fill="#bd813d"/>
+    <path d="M493 316h454v13H493z" fill="#f0c56a"/>
+    <path d="M568 334h304v9H568z" fill="#785337" opacity=".9"/>
+    <g fill="#fff0bd" opacity=".88">
+      <rect x="626" y="190" width="9" height="7"/><rect x="805" y="190" width="9" height="7"/>
+      <rect x="602" y="239" width="9" height="7"/><rect x="830" y="239" width="9" height="7"/>
+      <rect x="585" y="267" width="9" height="7"/><rect x="846" y="267" width="9" height="7"/>
+    </g>
+    <path d="M711 54h4v3h-4zm-5 16h5v3h-5zm-6 17h6v3h-6zm-8 18h7v3h-7zm-8 17h8v3h-8zm-8 17h8v3h-8z" fill="#fff1b2"/>
+  </g>
+
+  <!-- Quiet tree-lined roundabout and street lamps -->
+  <g fill="#0c1728">
+    <path d="M285 280h10v64h-10zm-23-18h55v15h-55zm-14 16h69v18h-69zm21 17h48v16h-48z"/>
+    <path d="M1138 283h9v62h-9zm-22-18h51v14h-51zm-12 15h66v17h-66zm18 16h47v16h-47z"/>
+  </g>
+  <g fill="#1d3b38">
+    <path d="M263 268h16v-17h18v12h18v-14h14v22h16v17h-19v14h-48v-12h-20v-12h5z"/>
+    <path d="M1095 271h16v-17h18v12h18v-14h14v22h16v17h-19v14h-48v-12h-20v-12h5z"/>
+  </g>
+  <g fill="#52644a">
+    <rect x="272" y="263" width="8" height="7"/><rect x="311" y="266" width="8" height="7"/><rect x="280" y="292" width="8" height="7"/>
+    <rect x="1105" y="264" width="8" height="7"/><rect x="1144" y="267" width="8" height="7"/><rect x="1113" y="293" width="8" height="7"/>
+  </g>
+  <g fill="#d9b76b">
+    <path d="M367 240h5v72h-5zm-12-8h28v5h-28zm-5 5h38v4h-38zM1067 245h5v66h-5zm-11-8h27v5h-27zm-5 5h37v4h-37z"/>
+  </g>
+  <g fill="#ffe8a1" opacity=".8">
+    <rect x="361" y="239" width="18" height="7"/><rect x="1061" y="244" width="17" height="7"/>
+  </g>
+
+  <!-- Continuous ground strip: closes the gap between buildings and road -->
+  <path d="M0 323h1440v21H0z" fill="#152039"/>
+  <path d="M0 337h1440v7H0z" fill="#27324d"/>
+
+  <!-- Pixel road and paving stones lead the eye toward the pagoda -->
+  <path d="M0 344h1440v116H0z" fill="#202745"/>
+  <path d="M0 450h1440v10H0z" fill="#0a1224"/>
+</svg>
