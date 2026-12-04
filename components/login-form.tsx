@@ -13,6 +13,7 @@ export function LoginForm() {
   return (
     <section className="login-card" aria-labelledby="login-title">
       <div className="login-card-content">
+        <Link className="login-close" href="/" aria-label="Back to home">×</Link>
         <div className="login-brand-row">
           <Logo />
           <span className="login-verified" aria-label="Welcome to Mee-Eain">✓</span>
