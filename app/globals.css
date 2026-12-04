@@ -767,7 +767,7 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .user-dashboard-theme .role-profile-badge:not(.is-earned) .role-profile-medal { border-color: #52647e; background: radial-gradient(circle at 35% 30%, #63728a, #263349 70%); color: #c5d1e5; }
 .user-dashboard-theme .role-profile-edit .input, .user-dashboard-theme .role-profile-edit .textarea { border-color: #3b537a; background: #111c31; color: #f4f5fb; }
 .course-catalog { display: grid; gap: 20px; }
-.course-catalog-hero { position: relative; display: flex; min-height: 156px; align-items: center; justify-content: space-between; overflow: hidden; padding: 24px 28px; border: 1px solid #344869; border-radius: 8px; background-color: #101a2d; background-image: linear-gradient(90deg, #08111ff5 0%, #08111fdc 44%, #08111f54 100%), url("/sule-yangon-pixel.svg"); background-position: center; background-size: cover; }
+.course-catalog-hero { position: relative; display: flex; min-height: 156px; align-items: center; justify-content: space-between; overflow: hidden; padding: 24px 28px; border: 1px solid #344869; border-radius: 8px; background-color: #101a2d; background-image: linear-gradient(90deg, #08111fe8 0%, #08111f76 48%, #08111f32 100%), url("/course-workspace.png"); background-position: center 54%; background-size: cover; }
 .course-catalog-copy { position: relative; z-index: 1; }
 .course-catalog-copy .eyebrow { color: #8ae700; }
 .course-catalog-copy h1 { margin: 0; color: #f4f5fb; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(30px, 4vw, 48px); font-weight: 900; letter-spacing: .035em; line-height: 1.1; text-shadow: 3px 3px 0 #172640; }
