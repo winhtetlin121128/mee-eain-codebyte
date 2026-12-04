@@ -56,7 +56,7 @@ export function LandingSections({ posts }: { posts: ExplorePost[] }) {
                         <h2 id="community-scene-title">Little feelings,<br /><span>carried together.</span></h2>
                         <span className="community-scene-caption">A place to share a little hope, gratitude, and encouragement.</span>
                       </div>
-                      <img className="community-scene-landscape" src="/sule-yangon-pixel.svg" alt="Pixel art of Sule Pagoda and downtown Yangon at night" />
+                      <img className="community-scene-landscape" src="/community-yangon-scene.png" alt="Pixel art of Sule Pagoda and downtown Yangon at night" />
                     </section>
                   </div>
                   <Explore posts={posts} variant="landing" />
