@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import { achievements, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 import { getSession } from "@/lib/session";
+import { questions as careerQuestions, scoreCareerQuiz } from "@/data/quizData";
 
 export async function saveProfile(input: { name: string; bio: string; avatarUrl?: string | null; backgroundUrl?: string | null }) {
   const session = await getSession(); if (!session) throw new Error("Please sign in first."); const user = session.user;
@@ -32,6 +33,40 @@ export async function submitQuiz(optionIds: string[]) {
   if (firstQuiz) await db.insert(userAchievements).values({ userId: user.id, achievementId: firstQuiz.id }).onConflictDoNothing();
   revalidatePath("/app");
   return career;
+}
+
+export async function saveCareerDiscoveryResult(rawAnswers: unknown) {
+  const user = await requireRole("user");
+  const answers = z.array(z.union([z.string().length(1), z.array(z.string().length(1)).max(4)])).length(careerQuestions.length).parse(rawAnswers);
+  for (const [index, question] of careerQuestions.entries()) {
+    const selected = Array.isArray(answers[index]) ? answers[index] : [answers[index]];
+    if ((question.multiSelect && (selected.length < 1 || selected.length > question.maxSelections || (selected.includes("G") && selected.length > 1))) || (!question.multiSelect && selected.length !== 1) || new Set(selected).size !== selected.length || selected.some((letter) => !question.options.some((option) => option.letter === letter))) {
+      throw new Error("Please answer every career question before saving your result.");
+    }
+  }
+
+  const result = scoreCareerQuiz(answers);
+  const db = getDb();
+  const [firstCompletion] = await db.update(users)
+    .set({ quizCompleted: true, careerResult: result.primaryRole.name, xp: sql`${users.xp} + 50` })
+    .where(and(eq(users.id, user.id), eq(users.quizCompleted, false)))
+    .returning({ id: users.id });
+
+  if (firstCompletion) {
+    await db.insert(learningActivity).values({ userId: user.id, kind: "career_quiz", xpEarned: 50 });
+    const firstQuiz = (await db.select().from(achievements).where(eq(achievements.key, "first-quiz")).limit(1))[0];
+    if (firstQuiz) await db.insert(userAchievements).values({ userId: user.id, achievementId: firstQuiz.id }).onConflictDoNothing();
+    if (Math.floor((user.xp + 50) / 50) > Math.floor(user.xp / 50)) {
+      const bottle = (await db.select().from(items).where(eq(items.name, "Empty Bottle")).limit(1))[0];
+      if (bottle) await db.insert(userItems).values({ userId: user.id, itemId: bottle.id, quantity: 1 }).onConflictDoUpdate({ target: [userItems.userId, userItems.itemId], set: { quantity: sql`${userItems.quantity} + 1` } });
+    }
+  } else {
+    await db.update(users).set({ careerResult: result.primaryRole.name }).where(eq(users.id, user.id));
+  }
+
+  revalidatePath("/app");
+  revalidatePath("/app/dashboard");
+  return { ...result, profile: { id: user.id, name: user.name, email: user.email, role: user.role, isAuthenticated: true, careerResult: result.primaryRole.name } };
 }
 export async function enroll(courseId: string) {
   const user = await requireRole("user"); const id = z.string().uuid().parse(courseId); const db = getDb();
