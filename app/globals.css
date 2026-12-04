@@ -796,5 +796,70 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .course-image-picker .input { flex: 1; min-width: 180px; }
 .course-review-copy { display: flex; align-items: flex-start; gap: 14px; }
 .course-submission-icon { width: 48px; height: 48px; flex: 0 0 48px; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; image-rendering: pixelated; }
+.community-page { display: grid; gap: 18px; }
+.community-cover { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 154px; overflow: hidden; padding: 20px; border: 1px solid #384866; border-radius: 8px; background-color: #11182b; background-image: linear-gradient(90deg, #080d18ed 0%, #0a1020c4 48%, #0a102052 100%), url("/community-sunset.svg"); background-position: center 56%; background-size: cover; box-shadow: 0 5px 0 #090c16; color: #f4f5fb; }
+.community-cover::after { position: absolute; right: 0; bottom: 7px; left: 0; height: 3px; background: #f3c75a50; content: ""; }
+.community-cover-mark { display: grid; width: 58px; height: 58px; place-items: center; border: 2px solid #f3c75a; border-radius: 50%; color: #f3c75a; font-size: 25px; box-shadow: 0 0 18px #f3c75a40, inset 0 0 10px #f3c75a25; }
+.community-cover-copy { min-width: 0; padding-left: 14px; border-left: 2px solid #f3c75a; }
+.community-cover-kicker { margin: 0 0 3px; color: #8ae700; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.community-cover-copy h1 { margin: 0; color: #f4f5fb; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: clamp(19px, 3vw, 29px); font-weight: 400; line-height: 1.5; text-shadow: 2px 2px 0 #202b47; }
+.community-cover-copy > p:last-child { margin: 3px 0 0; color: #e0e3ed; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; }
+.community-create-button { display: inline-flex; align-items: center; gap: 12px; align-self: end; margin-bottom: 0; border-radius: 4px; padding: 10px 13px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; white-space: nowrap; box-shadow: 0 4px 0 #08784f; }
+.community-create-button span { font-size: 15px; }
+.community-tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.community-tab { min-height: 42px; padding: 0 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.community-tab:hover, .community-tab.active { color: var(--fg); }
+.community-tab.active { border-bottom-color: var(--green); font-weight: 750; }
+.community-feed-heading { align-items: center; margin: 0; padding: 0 2px 12px; border-bottom: 1px solid var(--line); }
+.community-feed-heading .card-title { margin: 0; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 14px; font-weight: 400; }
+.community-feed-heading p { margin: 2px 0 0; font-size: 11px; }
+.community-explore-link { flex: 0 0 auto; padding: 8px 11px; border: 1px solid var(--green); border-radius: 5px; color: var(--green-dim); font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; font-weight: 700; }
+.community-explore-link:hover { background: #e9f5ec; }
+.community-toolbar { margin: 0; }
+.community-search { min-height: 42px; }
+.community-post-count { color: var(--muted); font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; white-space: nowrap; }
+.community-feed { max-width: none; gap: 12px; }
+.community-post { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 0 14px; padding: 16px; border-radius: 7px; }
+.community-post-vote-rail { grid-column: 1; grid-row: 1 / span 2; display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 8px 4px; border-radius: 5px; background: var(--surface-2); color: var(--muted); }
+.community-post-vote-rail strong { color: var(--fg); font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; }
+.community-post-vote-rail > span { font-size: 9px; }
+.community-post-author { grid-column: 2; padding: 0 0 8px; }
+.community-avatar { border-radius: 5px; font-family: var(--font-mono), ui-monospace, monospace; }
+.community-post-author > div { min-width: 0; }
+.community-post-author strong { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; }
+.community-post-author p { font-size: 10px; }
+.community-category-tag { margin-left: auto; padding: 3px 8px; border-radius: 3px; background: var(--surface-2); color: var(--green-dim); font-family: var(--font-mono), ui-monospace, monospace; font-size: 9px; white-space: nowrap; }
+.community-post-content { grid-column: 2; min-width: 0; }
+.community-post-title { margin: 0 0 7px; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 13px; font-weight: 400; line-height: 1.7; }
+.community-error-details { margin: 0 0 9px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.community-error-details .eyebrow { display: none; }
+.community-error-details p { margin: 0; font-size: 12px; line-height: 1.65; }
+.community-tags { flex-wrap: wrap; margin: 0 0 8px; }
+.community-tags .badge { border-radius: 3px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 9px; }
+.community-post-stats { padding: 0 0 10px; border-bottom: 1px solid var(--line); font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; }
+.community-answer { margin-top: 10px; padding: 12px; border-radius: 4px; }
+.community-answer p { font-size: 12px; }
+.community-reply { padding: 12px 0 0; border-top: 0; }
+.community-reply .textarea { min-height: 70px; border-radius: 5px; }
+.user-dashboard-theme .community-cover { border-color: #384866; }
+.user-dashboard-theme .community-cover-kicker { color: #8ae700; }
+.user-dashboard-theme .community-tab { color: #aab9d0; }
+.user-dashboard-theme .community-tab:hover, .user-dashboard-theme .community-tab.active { color: #f4f5fb; }
+.user-dashboard-theme .community-tab.active { border-bottom-color: #8ae700; }
+.user-dashboard-theme .community-feed-heading { border-bottom-color: #2a4168; }
+.user-dashboard-theme .community-explore-link { border-color: #8ae700; color: #8ae700; }
+.user-dashboard-theme .community-explore-link:hover { background: #101b2e; }
+.user-dashboard-theme .community-post { border-color: #2a4168; background: #0e192c; color: #e6edf8; }
+.user-dashboard-theme .community-post-vote-rail { background: #15233b; color: #aab9d0; }
+.user-dashboard-theme .community-post-vote-rail strong { color: #f4f5fb; }
+.user-dashboard-theme .community-category-tag { background: #15233b; color: #8ae700; }
+.user-dashboard-theme .community-error-details p { color: #d4deed; }
+.user-dashboard-theme .community-post-stats { border-bottom-color: #2a4168; }
+.user-dashboard-theme .community-answer { border-left-color: #8ae700; background: #111d32; }
+.user-dashboard-theme .community-answer.accepted { border-left-color: #68e830; background: #14271d; }
+.user-dashboard-theme .community-reply { border-top-color: #2a4168; }
+.user-dashboard-theme .community-reply .textarea { border-color: #3b537a; background: #111c31; color: #f4f5fb; }
+@media (max-width: 720px) { .community-cover { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; padding: 16px; } .community-cover-mark { width: 48px; height: 48px; } .community-create-button { grid-column: 2; justify-self: start; align-self: start; } }
+@media (max-width: 560px) { .community-cover { min-height: 190px; align-content: center; } .community-cover-copy h1 { font-size: 18px; } .community-cover-copy > p:last-child { max-width: 250px; font-size: 10px; } .community-feed-heading { align-items: flex-start; } .community-explore-link { padding: 7px 8px; font-size: 9px; } .community-post { grid-template-columns: 36px minmax(0, 1fr); gap: 0 9px; padding: 12px; } .community-post-vote-rail { padding-inline: 1px; } .community-post-author { gap: 8px; } .community-avatar { width: 32px; height: 32px; flex-basis: 32px; } .community-category-tag { font-size: 8px; } .community-post-title { font-size: 11px; } }
 @media (max-width: 720px) { .course-catalog-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .course-catalog-hero { min-height: 140px; padding: 18px; } .course-catalog-copy h1 { font-size: 30px; } .course-catalog-copy > p:last-child { max-width: 250px; font-size: 11px; } .course-catalog-card { padding: 15px; } }
