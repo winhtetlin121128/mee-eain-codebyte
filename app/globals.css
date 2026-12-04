@@ -489,6 +489,17 @@ button, a, input, textarea, select { outline-offset: 3px; }
 .login-switch { margin: 14px 0 0; color: #aebdd2; font-size: 11px; text-align: center; }
 .login-switch a { margin-left: 3px; color: #35e879; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .login-error { margin: 0; color: #ff8791; font-size: 12px; line-height: 1.45; }
+.callback-card { text-align: center; }
+.callback-card .login-brand-row { text-align: left; }
+.callback-loader { display: grid; width: 60px; height: 60px; place-items: center; margin: 20px auto 16px; border: 1px solid #31496b; border-radius: 8px; background: #101b2e; }
+.callback-spinner { width: 27px; height: 27px; border: 3px solid #31496b; border-top-color: #67e82e; border-radius: 50%; animation: callback-spin .8s linear infinite; }
+@keyframes callback-spin { to { transform: rotate(360deg); } }
+.callback-kicker { margin: 0 0 8px; color: #78ec48; font-family: var(--font-mono), monospace; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.callback-kicker-error { color: #ff8791; }
+.callback-card h1 { font-size: clamp(18px, 5vw, 23px); }
+.callback-message { margin: 10px 0 0; color: #aebdd2; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.callback-error { color: #ff9ba3; }
+.callback-back { width: 100%; margin-top: 20px; text-decoration: none; }
 dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: min(720px, calc(100vw - 40px)); max-width: none; max-height: calc(100vh - 40px); }
 .admin-resource-form { width: min(100%, 520px); margin-inline: auto; }
 
