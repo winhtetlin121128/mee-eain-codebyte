@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import teamImage from "../public/developer-team.gif";
 
 const developers = [
   { id: "raiden", name: "Raiden", role: "Designer and Researcher", x: 11, y: 68, w: 17, h: 62 },
@@ -9,8 +10,6 @@ const developers = [
   { id: "shunpiti", name: "Shun Piti", role: "Researcher and Pitch", x: 91, y: 55, w: 16, h: 59 },
   { id: "mee-eain", name: "Mee-Eain", role: "Learning mascot", x: 64, y: 81, w: 18, h: 24 },
 ];
-
-const teamImage = "https://mee-eain-beta.netlify.app/assets/developer-team.gif";
 
 export function DeveloperTeam() {
   return (
@@ -32,7 +31,7 @@ export function DeveloperTeam() {
 
         <div className="developer-art-stage">
           <img
-            src={teamImage}
+            src={teamImage.src}
             alt="The Mee-Eain developers working together in a pixel-art studio"
             width={640}
             height={360}
