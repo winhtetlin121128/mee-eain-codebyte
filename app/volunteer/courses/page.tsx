@@ -19,7 +19,7 @@ export default async function VolunteerCoursesPage() {
     </section>
     <h2 className="card-title">Your submissions</h2>
     <div className="stack">{rows.map((course) => <article className="panel" key={course.id}>
-      <div className="row" style={{ justifyContent: "space-between" }}><h3 className="card-title">{course.title}</h3><span className="badge">{course.isApproved ? "Approved" : course.isRejected ? "Not approved" : "Awaiting review"}</span></div>
+      <div className="row" style={{ justifyContent: "space-between" }}>{course.imageUrl && <img className="course-submission-icon" src={course.imageUrl} alt="" />}<h3 className="card-title">{course.title}</h3><span className="badge">{course.isApproved ? "Approved" : course.isRejected ? "Not approved" : "Awaiting review"}</span></div>
       <p className="muted">{course.level} · {course.lessonsCount} lessons</p><p>{course.description}</p>
       {course.lessonChapters.length > 0 && <ol className="submission-chapter-list">{course.lessonChapters.map((chapter, index) => <li key={`${chapter.startSeconds}-${index}`}><span>{chapterTime(chapter.startSeconds)}</span> {chapter.title}</li>)}</ol>}
     </article>)}{!rows.length && <p className="muted">You haven’t submitted a course yet.</p>}</div>

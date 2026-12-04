@@ -12,6 +12,15 @@ async function requireSignedInAccount() {
 }
 
 export const uploadRouter = {
+  courseIcon: f({ image: { maxFileSize: "2MB", maxFileCount: 1 } })
+    .middleware(async () => {
+      const session = await getSession();
+      if (!session || !["admin", "volunteer"].includes(session.user.role)) {
+        throw new UploadThingError("Only admins and volunteers can upload course icons.");
+      }
+      return { userId: session.user.id };
+    })
+    .onUploadComplete(async ({ file, metadata }) => ({ uploadedBy: metadata.userId, imageUrl: file.ufsUrl })),
   productIcon: f({ image: { maxFileSize: "2MB", maxFileCount: 1 } })
     .middleware(async () => {
       const user = await requireRole("admin");

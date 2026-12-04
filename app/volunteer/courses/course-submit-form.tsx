@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { CourseImageUpload } from "@/components/course-image-upload";
 import { submitVolunteerCourse, type VolunteerCourseFormState } from "@/lib/actions/community";
 
 const initialState: VolunteerCourseFormState = {};
@@ -10,6 +11,7 @@ export function CourseSubmitForm() {
 
   return <form action={formAction} className="stack">
     <label><span className="label">Course title</span><input className="input" name="title" required maxLength={140} /></label>
+    <CourseImageUpload />
     <label><span className="label">Description</span><textarea className="textarea" name="description" required /></label>
     <label><span className="label">YouTube video link</span><input className="input" name="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=…" required /></label>
     <label><span className="label">Chapter list (fallback)</span><textarea className="textarea chapter-input" name="lessonChapters" placeholder={"00:00 What is Python?\n04:16 Installing Python\n12:30 Variables and data types"} /></label>

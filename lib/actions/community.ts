@@ -74,6 +74,17 @@ export async function submitVolunteerCourse(_previousState: VolunteerCourseFormS
     const title = value(form, "title", 140);
     const description = value(form, "description");
     const level = value(form, "level", 40);
+    const rawImageUrl = String(form.get("imageUrl") ?? "").trim();
+    let imageUrl: string | null = null;
+    if (rawImageUrl) {
+      try {
+        const image = new URL(rawImageUrl);
+        if (image.protocol !== "https:") return { error: "Course icon must use a secure image URL." };
+        imageUrl = image.toString();
+      } catch {
+        return { error: "Upload a valid course icon or remove it before submitting." };
+      }
+    }
     const videoUrl = value(form, "videoUrl", 500);
     let parsedUrl: URL;
     try { parsedUrl = new URL(videoUrl); } catch { return { error: "Enter a valid YouTube video link." }; }
@@ -86,7 +97,7 @@ export async function submitVolunteerCourse(_previousState: VolunteerCourseFormS
     const savedChapters = chapters.length ? chapters : manualChapters ? parseManualChapters(manualChapters) : [];
     if (!savedChapters.length) return { error: "No YouTube chapters were found. Add one timestamp and title per video part below." };
     try {
-      await getDb().insert(courses).values({ title, description, level, lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
+      await getDb().insert(courses).values({ title, description, level, imageUrl, lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
     } catch (error) {
       if (isCourseTitleConflict(error)) return { error: "A course with this title already exists. Choose a different title and submit again." };
       console.error("Unable to save volunteer course submission", error);
