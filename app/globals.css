@@ -314,6 +314,7 @@ button, a, input, textarea, select { outline-offset: 3px; }
 .side-nav { display: flex; flex-direction: column; gap: 5px; padding: 22px 14px; border-right: 1px solid var(--line); }
 .side-link { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 8px; color: var(--muted); font-weight: 550; transition: background .16s ease, color .16s ease; }
 .side-link:hover, .side-link.active { color: var(--green-dim); background: #e9f5ec; }
+.side-link.active::after { content: ""; width: 7px; height: 7px; flex: 0 0 7px; margin-left: auto; border-radius: 50%; background: currentColor; }
 .side-link .icon { color: #789084; }
 .side-link.active .icon { color: var(--green-dim); }
 .main-content { flex: 1; min-width: 0; padding: 34px 32px; }
