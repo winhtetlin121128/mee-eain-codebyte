@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Logo } from "@/components/ui/logo";
 import { authClient } from "@/lib/auth/client";
 import { completeAppSession } from "@/lib/auth/complete-client-session";
 
@@ -47,19 +48,39 @@ export function RegisterForm() {
     }
   }
 
-  return <section className="form panel">
-    <Link className="logo" href="/">Mee-Eain<span className="cursor">_</span></Link>
-    <h1>CREATE ACCOUNT</h1>
-    <p className="muted">Start your learning journey.</p>
-    <form className="stack" onSubmit={submit}>
-      <label><span className="label">Name</span><input className="input" name="name" autoComplete="name" required maxLength={100} /></label>
-      <label><span className="label">Email</span><input className="input" name="email" type="email" autoComplete="email" required /></label>
-      <label><span className="label">Password</span><input className="input" name="password" type="password" autoComplete="new-password" required minLength={8} /></label>
-      {error && <p role="alert" style={{ color: "var(--danger)" }}>{error}</p>}
-      <button className="button button-primary" disabled={loading || googleLoading}>{loading ? "Creating account…" : "Create account"}</button>
-    </form>
-    <div className="auth-divider"><span>OR</span></div>
-    <button className="button auth-google" type="button" disabled={loading || googleLoading} onClick={signUpWithGoogle}>{googleLoading ? "Connecting to Google…" : "Continue with Google"}</button>
-    <p className="muted auth-switch">Already have an account? <Link href="/login">Sign in</Link></p>
-  </section>;
+  return (
+    <section className="login-card register-card" aria-labelledby="register-title">
+      <div className="login-card-content">
+        <Link className="login-close" href="/" aria-label="Back to home">×</Link>
+        <div className="login-brand-row">
+          <Logo />
+          <span className="login-verified" aria-label="Welcome to Mee-Eain">✓</span>
+        </div>
+        <h1 id="register-title">JOIN MEE-EAIN</h1>
+        <p className="login-subtitle">Create your account to unlock roadmaps &amp; events.</p>
+        <form className="login-form" onSubmit={submit}>
+          <label>
+            <span className="label">Username</span>
+            <input className="input" name="name" autoComplete="nickname" placeholder="Fullname" required maxLength={100} />
+          </label>
+          <label>
+            <span className="label">Email</span>
+            <input className="input" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span className="label">Password</span>
+            <input className="input" name="password" type="password" autoComplete="new-password" placeholder="••••••••" required minLength={8} />
+          </label>
+          {error && <p className="login-error" role="alert">{error}</p>}
+          <button className="button login-submit" disabled={loading || googleLoading}>{loading ? "Creating account…" : "Create Account"}</button>
+        </form>
+        <div className="login-divider"><span>OR</span></div>
+        <button className="button login-google" type="button" disabled={loading || googleLoading} onClick={signUpWithGoogle}>
+          <span className="login-google-mark" aria-hidden="true">G</span>
+          {googleLoading ? "Connecting to Google…" : "Continue with Google"}
+        </button>
+        <p className="login-switch">Already have an account? <Link href="/login">Sign in</Link></p>
+      </div>
+    </section>
+  );
 }

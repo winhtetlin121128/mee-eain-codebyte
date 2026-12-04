@@ -47,7 +47,7 @@ export function PublicFooter() {
         </div>
 
         <div className="footer-bottom">
-          <p>Copyright © {new Date().getFullYear()} Mee-Eain. All Rights Reserved.</p>
+          <p>Copyright &copy; {new Date().getFullYear()} Mee-Eain. All Rights Reserved.</p>
         </div>
         <div className="footer-wordmark" aria-hidden="true">MEE-EAIN</div>
       </div>
