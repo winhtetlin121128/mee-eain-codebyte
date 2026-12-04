@@ -102,7 +102,11 @@ export function LandingSections({ posts }: { posts: ExplorePost[] }) {
                           <h3>Plus</h3>
                           <p className="pricing-price pricing-price-soon">Coming soon</p>
                           <p className="pricing-description">We’ll share the Plus plan details here when they’re ready.</p>
-                          <div className="pricing-pixel-art" aria-hidden="true"><span>✦</span><span>+</span><span>✧</span></div>
+                          <div className="pricing-pixel-art" aria-hidden="true">
+                            <ul>
+                              
+                            </ul>
+                          </div>
                           <span className="pricing-action pricing-action-soon" aria-label="Plus plan coming soon">Coming soon</span>
                         </article>
                       </div>
