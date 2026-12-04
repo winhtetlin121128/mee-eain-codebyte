@@ -4,7 +4,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { items, users } from "@/db/schema";
+import { items, userItems, users } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 
 const productInput = z.object({
@@ -13,7 +13,7 @@ const productInput = z.object({
   emoji: z.string().trim().min(1).max(12).default("🎁"),
   description: z.string().trim().min(2).max(500),
   priceXp: z.coerce.number().int().min(0).max(1_000_000),
-  imageUrl: z.union([z.string().url(), z.literal("")]).default(""),
+  imageUrl: z.string().url().refine((value) => value.startsWith("https://"), "Border images must use HTTPS."),
   purchaseMode: z.enum(["purchase", "gift", "both"]).default("both"),
   isActive: z.boolean().default(true),
 });
@@ -26,9 +26,10 @@ export async function saveShopProduct(input: unknown) {
     emoji: data.emoji,
     description: data.description,
     priceXp: data.priceXp,
-    imageUrl: data.imageUrl || null,
+    imageUrl: data.imageUrl,
     purchaseMode: data.purchaseMode,
     isActive: data.isActive,
+    isProfileBorder: true,
   };
   const db = getDb();
   if (data.id) await db.update(items).set(values).where(eq(items.id, data.id));
@@ -50,18 +51,39 @@ export async function giftShopProduct(itemId: string, recipientEmail: string, qu
   return transferProduct({ actorId: actor.id, recipientId: recipient.id, itemId, quantity, kind: "gift" });
 }
 
+export async function equipProfileBorder(itemId: string | null) {
+  const user = await requireRole("user");
+  if (!itemId) {
+    await getDb().update(users).set({ avatarBorderUrl: null }).where(eq(users.id, user.id));
+    revalidatePath("/app/dashboard/profile");
+    revalidatePath("/app/dashboard/products");
+    return;
+  }
+
+  const id = z.string().uuid().parse(itemId);
+  const border = (await getDb().select({ imageUrl: items.imageUrl }).from(userItems)
+    .innerJoin(items, eq(items.id, userItems.itemId))
+    .where(and(eq(userItems.userId, user.id), eq(userItems.itemId, id), eq(items.isProfileBorder, true), eq(items.isActive, true)))
+    .limit(1))[0];
+  if (!border?.imageUrl) throw new Error("You need to own an available profile border before equipping it.");
+
+  await getDb().update(users).set({ avatarBorderUrl: border.imageUrl }).where(eq(users.id, user.id));
+  revalidatePath("/app/dashboard/profile");
+  revalidatePath("/app/dashboard/products");
+}
+
 async function transferProduct({ actorId, recipientId, itemId, quantity, kind }: { actorId: string; recipientId: string; itemId: string; quantity: number; kind: "purchase" | "gift" }) {
   const id = z.string().uuid().parse(itemId);
   const amount = z.number().int().min(1).max(10).parse(quantity);
   const db = getDb();
-  const product = (await db.select({ id: items.id, priceXp: items.priceXp, purchaseMode: items.purchaseMode }).from(items).where(and(eq(items.id, id), eq(items.isActive, true))).limit(1))[0];
+  const product = (await db.select({ id: items.id, priceXp: items.priceXp, purchaseMode: items.purchaseMode }).from(items).where(and(eq(items.id, id), eq(items.isActive, true), eq(items.isProfileBorder, true))).limit(1))[0];
   if (!product || (kind === "gift" && product.purchaseMode === "purchase") || (kind === "purchase" && product.purchaseMode === "gift")) throw new Error("This product is not available for this action.");
 
   // One SQL statement keeps the XP debit, inventory grant, and receipt atomic.
   const result = await db.execute(sql`
     WITH selected_item AS (
       SELECT id, price_xp FROM items
-      WHERE id = ${id}::uuid AND is_active = true
+      WHERE id = ${id}::uuid AND is_active = true AND is_profile_border = true
         AND purchase_mode IN ('both', ${kind})
     ), charged AS (
       UPDATE users
@@ -92,6 +114,7 @@ async function transferProduct({ actorId, recipientId, itemId, quantity, kind }:
 
   revalidatePath("/app/dashboard/products");
   revalidatePath("/app/dashboard/inventory");
+  revalidatePath("/app/dashboard/profile");
   revalidatePath("/app/dashboard");
   return { xpSpent: product.priceXp * amount };
 }
