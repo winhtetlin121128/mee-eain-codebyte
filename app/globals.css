@@ -1011,6 +1011,13 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .user-dashboard-theme .course-detail-stat { border-top-color: #273754; }
 .user-dashboard-theme .course-error { color: #ff8791; }
 .user-dashboard-theme .course-xp-notice, .user-dashboard-theme .lesson-part-finished { color: #8ae700; }
+.user-dashboard-theme .lesson-parts { border-color: #2a4168; background: #0e192c; color: #e6edf8; }
+.user-dashboard-theme .lesson-part { background: #101b2e; color: #e6edf8; }
+.user-dashboard-theme .lesson-part-copy strong { color: #f4f5fb; }
+.user-dashboard-theme .lesson-part-copy small { color: #aab9d0; }
+.user-dashboard-theme .lesson-part-number { background: #15233b; color: #b9c8dd; }
+.user-dashboard-theme .lesson-part.is-finished { background: #14271d; }
+.user-dashboard-theme .lesson-part.is-finished .lesson-part-number { background: #1d4429; color: #8ae700; }
 .user-dashboard-theme .product-card-art, .user-dashboard-theme .product-icon { border-color: #31496b; background: linear-gradient(145deg, #172640, #101b2e); }
 .user-dashboard-theme .role-profile-awards, .user-dashboard-theme .role-profile-edit { border-color: #2a4168; background: #0e192c; color: #e6edf8; }
 .user-dashboard-theme .role-profile-section-heading h2, .user-dashboard-theme .role-profile-edit h2 { color: #f4f5fb; }
