@@ -1,5 +1,5 @@
 "use server";
-import { and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
@@ -146,11 +146,8 @@ export async function recordCourseWatch(courseId: string, reportedPositionSecond
   const finalEnrollment = saved ? { watchedSeconds, progress, completedParts, xpAwarded } : (await db.select({ watchedSeconds: enrollments.watchedSeconds, progress: enrollments.progress, completedParts: enrollments.completedParts, xpAwarded: enrollments.xpAwarded }).from(enrollments).where(eq(enrollments.id, enrollment.id)).limit(1))[0];
   return { ...finalEnrollment, durationSeconds: videoDuration, lessonsCount: partCount, xpEarned: saved ? xpEarned : 0 };
 }
-export async function throwBottle(body: string) {
+export async function sendLantern(body: string) {
   const user = await requireRole("user"); z.string().trim().min(1).max(500).parse(body); const db = getDb();
-  const bottleItem = (await db.select().from(items).where(eq(items.name, "Empty Bottle")).limit(1))[0]; if (!bottleItem) throw new Error("Bottle inventory is not set up yet.");
-  const stock = (await db.select().from(userItems).where(and(eq(userItems.userId, user.id), eq(userItems.itemId, bottleItem.id))).limit(1))[0]; if (!stock || stock.quantity < 1) throw new Error("You need an empty bottle before sending a message.");
-  await db.update(userItems).set({ quantity: sql`${userItems.quantity} - 1` }).where(eq(userItems.id, stock.id));
   const created = (await db.insert(bottles).values({ senderId: user.id, body, status: "drifting" }).returning())[0];
   const recipient = (await db.select({ id: users.id }).from(users).where(and(eq(users.role, "user"), sql`${users.id} <> ${user.id}`, notInArray(sql`${users.id}::text`, created.passedTo))).orderBy(sql`random()`).limit(1))[0];
   if (recipient) await db.update(bottles).set({ recipientId: recipient.id, status: "delivered", deliveredAt: new Date() }).where(eq(bottles.id, created.id));
@@ -168,4 +165,15 @@ export async function receiveBottle(id: string, decision: "accept" | "release") 
   const passed = [...bottle.passedTo, user.id];
   const recipient = (await db.select({ id: users.id }).from(users).where(and(eq(users.role, "user"), sql`${users.id} <> ${bottle.senderId}`, notInArray(sql`${users.id}::text`, passed))).orderBy(sql`random()`).limit(1))[0];
   await db.update(bottles).set({ passedTo: passed, recipientId: recipient?.id ?? null, status: recipient ? "delivered" : "drifting", deliveredAt: recipient ? new Date() : null }).where(eq(bottles.id, bottleId)); revalidatePath("/app/dashboard/bottle"); return null;
+}
+
+export async function getPendingLanternNotifications() {
+  const user = await requireRole("user"); const db = getDb();
+  const rows = await db.select({ id: bottles.id, body: bottles.body }).from(bottles).where(and(eq(bottles.recipientId, user.id), eq(bottles.status, "delivered"), isNull(bottles.notificationSeenAt))).orderBy(desc(bottles.deliveredAt)).limit(10);
+  return rows;
+}
+
+export async function markLanternNotificationSeen(id: string) {
+  const user = await requireRole("user"); const lanternId = z.string().uuid().parse(id);
+  await getDb().update(bottles).set({ notificationSeenAt: new Date() }).where(and(eq(bottles.id, lanternId), eq(bottles.recipientId, user.id), eq(bottles.status, "delivered"), isNull(bottles.notificationSeenAt)));
 }

@@ -34,6 +34,7 @@ export function StreakClaimPrompt({ currentDays, longestDays, claimedToday, froz
         setSyncMessage("");
         setReady(true);
         setOpen(!next.claimedToday);
+        if (next.claimedToday) window.dispatchEvent(new Event("daily-streak-claimed"));
       } catch (error) {
         if (!active) return;
         setStreak({ currentDays, longestDays, claimedToday, frozen, timeZone });
@@ -53,6 +54,7 @@ export function StreakClaimPrompt({ currentDays, longestDays, claimedToday, froz
     if (state.claimed) {
       setStreak((value) => ({ ...value, currentDays: state.currentDays ?? value.currentDays, longestDays: state.longestDays ?? value.longestDays, claimedToday: true, frozen: false }));
       setOpen(false);
+      window.dispatchEvent(new Event("daily-streak-claimed"));
       router.refresh();
     }
   }, [state.claimed, state.currentDays, state.longestDays, router]);

@@ -40,7 +40,7 @@ export function ChatThread({ id, userId, openingMessage, initial }: { id: string
   }
 
   return <section className="stack chat-thread">
-    <header className="chat-thread-header"><p className="eyebrow">Bottle message</p><blockquote className="panel chat-opening">{openingMessage}</blockquote></header>
+      <header className="chat-thread-header"><p className="eyebrow">Lantern message</p><blockquote className="panel chat-opening">{openingMessage}</blockquote></header>
     <div className="panel chat-transcript" role="log" aria-live="polite" aria-label="Conversation messages">
       {messages.map((message) => <article key={message.id} className={`message${message.senderId === userId ? " own" : ""}`}>
         <p>{message.body}</p>
