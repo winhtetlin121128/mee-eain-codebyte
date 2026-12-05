@@ -1196,3 +1196,38 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .profile-overview-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .profile-border-manage-link { color: var(--green-dim); font-size: 12px; font-weight: 700; }
 @media (max-width: 600px) { .border-gallery-hero { min-height: 145px; padding: 17px; } .border-gallery-hero h1 { font-size: 17px; } .border-gallery-hero > div > p:last-child { max-width: 235px; font-size: 9px; } .border-gallery-section { padding: 12px; } .border-gallery-section-heading { align-items: flex-start; flex-direction: column; } .border-gallery-section-heading h2 { font-size: 12px; } .border-upload-row { grid-template-columns: 1fr; } .border-admin-heading { align-items: flex-start; flex-direction: column; } .profile-overview-header { align-items: flex-start; flex-direction: column; } }
+.user-dashboard-theme .achievement-page { gap: 18px; }
+.user-dashboard-theme .achievement-hero { position: relative; display: flex; min-height: 112px; align-items: center; justify-content: space-between; overflow: hidden; padding: 22px 24px; border: 1px solid #2b4160; border-radius: 7px; background: linear-gradient(110deg, #111d31, #0c1628 70%); }
+.user-dashboard-theme .achievement-hero > div:first-child { position: relative; z-index: 1; }
+.user-dashboard-theme .achievement-hero .page-title { margin: 0; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: clamp(28px, 4vw, 42px); font-weight: 400; letter-spacing: 0; }
+.user-dashboard-theme .achievement-hero > div > p:last-child { margin: 8px 0 0; color: #b6c4d8; font-family: var(--font-mono), monospace; font-size: 11px; }
+.achievement-hero-orbit { position: absolute; top: -130px; right: 11%; width: 270px; height: 270px; border: 18px solid #1c2d45; border-radius: 50%; opacity: .62; }
+.achievement-hero-orbit::after { position: absolute; inset: 0; border: 18px solid #1c2d45; border-radius: 50%; content: ""; transform: scale(1.32); }
+.user-dashboard-theme .achievement-records { gap: 10px; }
+.user-dashboard-theme .achievement-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.user-dashboard-theme .achievement-toolbar > span { color: #8ae700; font-family: var(--font-mono), monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.user-dashboard-theme .achievement-toolbar .button { padding: 9px 12px; border-color: #39c997; color: #a5ffd9; font-size: 10px; }
+.user-dashboard-theme .achievement-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.user-dashboard-theme .record-badge { display: flex; min-width: 0; min-height: 250px; flex-direction: column; align-items: center; padding: 14px 12px 11px; border: 1px solid #2a3d58; border-radius: 7px; background: linear-gradient(145deg, #101a2b, #0b1423); text-align: center; }
+.user-dashboard-theme .record-badge.is-earned { border-color: #355347; background: linear-gradient(145deg, #11251f, #0c1724 72%); }
+.user-dashboard-theme .record-badge.is-unavailable { opacity: .76; }
+.user-dashboard-theme .record-art { display: block; width: 124px; height: 116px; flex: 0 0 116px; margin: 0 auto 6px; object-fit: contain; image-rendering: pixelated; }
+.user-dashboard-theme .record-emoji { display: grid; width: 124px; height: 116px; flex: 0 0 116px; place-items: center; margin: 0 auto 6px; background: radial-gradient(ellipse, #24374b, transparent 70%); font-size: 46px; }
+.user-dashboard-theme .record-badge .card-title { margin: 0; color: #f0f4fb; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 12px; font-weight: 400; line-height: 1.5; }
+.user-dashboard-theme .record-state { margin-top: 3px; color: #a9c1d8; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .record-badge .muted { max-width: 230px; margin: 8px 0; color: #c0ccdc; font-family: var(--font-mono), monospace; font-size: 10px; line-height: 1.5; }
+.user-dashboard-theme .record-detail { width: 100%; margin-top: auto; padding-top: 8px; border-top: 1px solid #2a3d58; color: #6ef4b5; font-family: var(--font-mono), monospace; font-size: 9px; font-weight: 700; line-height: 1.4; text-transform: uppercase; }
+.user-dashboard-theme .achievement-originals { margin-top: 10px; }
+@media (max-width: 950px) {
+  .user-dashboard-theme .achievement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .user-dashboard-theme .achievement-hero { min-height: 100px; padding: 18px 15px; }
+  .achievement-hero-orbit { right: -20%; }
+  .user-dashboard-theme .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .user-dashboard-theme .record-badge { min-height: 238px; padding: 12px 8px 9px; }
+  .user-dashboard-theme .record-art, .user-dashboard-theme .record-emoji { width: 106px; height: 104px; flex-basis: 104px; }
+  .user-dashboard-theme .record-badge .card-title { font-size: 10px; }
+  .user-dashboard-theme .record-badge .muted { font-size: 9px; }
+  .user-dashboard-theme .achievement-toolbar .button { padding: 7px 8px; }
+}
