@@ -1277,3 +1277,56 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
   .user-dashboard-theme .rankings-row { grid-template-columns: 24px 34px minmax(0, 1fr) 56px; gap: 8px; }
   .user-dashboard-theme .rankings-xp { font-size: 10px; }
 }
+.user-dashboard-theme .dashboard-home { width: min(100%, 1080px); gap: 16px; margin: 0 auto; }
+.user-dashboard-theme .dashboard-welcome { position: relative; display: flex; min-height: 120px; align-items: center; overflow: hidden; padding: 20px; border: 1px solid #2b4160; border-radius: 7px; background: linear-gradient(110deg, #111d31, #0c1628 72%); }
+.user-dashboard-theme .dashboard-welcome > div:first-child { position: relative; z-index: 1; }
+.user-dashboard-theme .dashboard-welcome .eyebrow, .user-dashboard-theme .dashboard-section-heading .eyebrow { margin-bottom: 5px; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .dashboard-welcome h1 { margin: 0; color: #f2f5fc; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: clamp(20px, 3.2vw, 30px); font-weight: 400; line-height: 1.55; }
+.user-dashboard-theme .dashboard-welcome h1 span { color: #8ae700; }
+.user-dashboard-theme .dashboard-welcome > div > p:last-child { margin: 5px 0 0; color: #bdc9dc; font-family: var(--font-mono), monospace; font-size: 10px; }
+.user-dashboard-theme .dashboard-welcome-orbit { position: absolute; top: -116px; right: 11%; width: 245px; height: 245px; border: 17px solid #1d2e46; border-radius: 50%; opacity: .58; }
+.user-dashboard-theme .dashboard-welcome-orbit::after { position: absolute; inset: 0; border: 17px solid #1d2e46; border-radius: 50%; content: ""; transform: scale(1.35); }
+.user-dashboard-theme .dashboard-avatar { position: relative; z-index: 1; display: grid; width: 66px; height: 66px; flex: 0 0 66px; place-items: center; margin-left: auto; overflow: hidden; border: 3px solid #e8b948; outline: 1px solid #75ed41; background: #0b1423; color: #f2f5fb; font-family: var(--font-pixel), monospace; font-size: 16px; text-decoration: none; }
+.user-dashboard-theme .dashboard-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.user-dashboard-theme .dashboard-learning { display: grid; gap: 15px; padding: 17px; border: 1px solid #2a4160; border-radius: 6px; background: #0c1525; box-shadow: 0 4px 12px #0002; }
+.user-dashboard-theme .dashboard-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.user-dashboard-theme .dashboard-section-heading h2 { margin: 0; color: #f2f5fc; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 14px; font-weight: 400; }
+.user-dashboard-theme .dashboard-section-heading p:last-child { margin: 7px 0 0; color: #adbed6; font-family: var(--font-mono), monospace; font-size: 10px; }
+.user-dashboard-theme .dashboard-section-heading .button { flex: 0 0 auto; padding: 8px 10px; border-color: #42c89b; color: #8af2c2; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .dashboard-course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.user-dashboard-theme .dashboard-course-card { display: grid; min-height: 105px; grid-template-columns: 56px minmax(0, 1fr) 18px; align-items: center; gap: 13px; padding: 13px; border: 1px solid #344c6c; border-radius: 5px; background: #101c2f; color: inherit; text-decoration: none; transition: border-color .16s ease, transform .16s ease, background .16s ease; }
+.user-dashboard-theme .dashboard-course-card:hover { transform: translateY(-2px); border-color: #54d8ab; background: #11281f; }
+.user-dashboard-theme .dashboard-course-card.is-current { border-color: #50c897; background: linear-gradient(120deg, #10291f, #0e1a2a); }
+.user-dashboard-theme .dashboard-course-icon { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid #425a7c; border-radius: 8px; background: #0b1728; font-size: 34px; }
+.user-dashboard-theme .dashboard-course-icon img { width: 100%; height: 100%; border-radius: 7px; object-fit: cover; image-rendering: pixelated; }
+.user-dashboard-theme .dashboard-course-copy { display: grid; min-width: 0; gap: 6px; }
+.user-dashboard-theme .dashboard-course-copy small { color: #69eda7; font-family: var(--font-mono), monospace; font-size: 8px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.user-dashboard-theme .dashboard-course-copy strong { overflow: hidden; color: #f2f5fc; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 10px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.user-dashboard-theme .dashboard-course-copy > span { color: #9fb6d4; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .dashboard-course-arrow { color: #76efac; font-size: 18px; }
+.user-dashboard-theme .dashboard-course-empty { grid-column: 1 / -1; padding: 18px; border: 1px dashed #344c6c; color: #adbed6; font-family: var(--font-mono), monospace; font-size: 11px; text-align: center; }
+.user-dashboard-theme .dashboard-home .landing-explore-section { padding: 0; border: 0; background: transparent; }
+.user-dashboard-theme .dashboard-home .landing-explore-inner { max-width: none; }
+.user-dashboard-theme .dashboard-home .landing-explore-header { align-items: center; padding: 0 0 12px; border-bottom-color: #2a4160; }
+.user-dashboard-theme .dashboard-home .landing-explore-kicker { margin-bottom: 5px; font-size: 9px; }
+.user-dashboard-theme .dashboard-home .landing-explore-title { font-family: var(--font-pixel), var(--font-mono), monospace; font-size: clamp(17px, 2.4vw, 22px); font-weight: 400; letter-spacing: 0; }
+.user-dashboard-theme .dashboard-home .landing-explore-search { width: min(250px, 40%); }
+.user-dashboard-theme .dashboard-home .landing-explore-search-input { height: 36px; font-family: var(--font-mono), monospace; font-size: 10px; }
+.user-dashboard-theme .dashboard-home .landing-explore-filters { gap: 6px; margin: 13px 0 12px; }
+.user-dashboard-theme .dashboard-home .landing-explore-chip { min-height: 26px; padding: 3px 10px; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .dashboard-home .landing-explore-chip.active { border-color: #55c9a0; background: #12372d; color: #8df5c6; box-shadow: none; }
+.user-dashboard-theme .dashboard-home .landing-explore-grid { gap: 9px; }
+.user-dashboard-theme .dashboard-home .landing-opportunity-card { min-height: 170px; padding: 12px; border-color: #2a3f5d; border-radius: 5px; background: #0c1525; box-shadow: none; }
+.user-dashboard-theme .dashboard-home .landing-opportunity-category { font-family: var(--font-mono), monospace; }
+.user-dashboard-theme .dashboard-home .landing-opportunity-title { margin: 9px 0 5px; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 10px; font-weight: 400; }
+.user-dashboard-theme .dashboard-home .landing-opportunity-summary { margin-bottom: 10px; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .dashboard-home .landing-opportunity-footer { flex-wrap: wrap; padding-top: 8px; font-size: 8px; }
+.user-dashboard-theme .dashboard-home .landing-opportunity-link { font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 9px; }
+@media (max-width: 680px) {
+  .user-dashboard-theme .dashboard-course-grid { grid-template-columns: 1fr; }
+  .user-dashboard-theme .dashboard-welcome { min-height: 105px; padding: 15px; }
+  .user-dashboard-theme .dashboard-avatar { width: 52px; height: 52px; flex-basis: 52px; font-size: 12px; }
+  .user-dashboard-theme .dashboard-home .landing-explore-header { align-items: stretch; flex-direction: column; gap: 10px; }
+  .user-dashboard-theme .dashboard-home .landing-explore-search { width: 100%; }
+  .user-dashboard-theme .dashboard-home .landing-explore-grid { grid-template-columns: 1fr; }
+}
