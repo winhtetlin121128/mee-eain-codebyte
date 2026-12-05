@@ -1034,7 +1034,16 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .course-catalog-card:hover, .course-catalog-card:focus-visible { transform: translateY(-2px); border-color: #35527a; background: #101c31; outline: none; }
 .course-catalog-card-top { display: flex; min-height: 62px; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .course-catalog-icon { display: grid; width: 54px; height: 54px; flex: 0 0 54px; place-items: center; border: 1px solid #536783; border-radius: 9px; background: linear-gradient(145deg, #213654, #101a2d); color: #81d6ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 27px; font-weight: 900; line-height: 1; text-shadow: 2px 2px 0 #25345c; }
-.course-catalog-icon-image { object-fit: cover; image-rendering: pixelated; }
+.course-catalog-icon svg { width: 30px; height: 30px; display: block; }
+.course-catalog-icon img { width: 100%; height: 100%; padding: 5px; border-radius: 8px; object-fit: contain; image-rendering: auto; }
+.course-source-summary { display: inline-flex; min-width: 0; align-items: center; gap: 5px; }
+.course-source-badge { display: inline-flex; width: fit-content; flex: 0 0 auto; align-items: center; gap: 4px; color: #bdcde2; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.course-source-badge svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.course-source-video { color: #ff9292; }
+.course-source-resource { color: #87c8ff; }
+.course-source-path { color: #8af75d; }
+.course-source-badge.is-compact { gap: 3px; font-size: 9px; }
+.course-source-badge.is-compact svg { width: 12px; height: 12px; }
 .course-catalog-card-status { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .course-level-tag, .course-learning-tag { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 750; }
 .course-level-tag { background: #f3cd70; color: #30240d; }
@@ -1421,7 +1430,9 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .user-dashboard-theme .dashboard-course-card:hover { transform: translateY(-2px); border-color: #54d8ab; background: #11281f; }
 .user-dashboard-theme .dashboard-course-card.is-current { border-color: #50c897; background: linear-gradient(120deg, #10291f, #0e1a2a); }
 .user-dashboard-theme .dashboard-course-icon { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid #425a7c; border-radius: 8px; background: #0b1728; font-size: 34px; }
-.user-dashboard-theme .dashboard-course-icon img { width: 100%; height: 100%; border-radius: 7px; object-fit: cover; image-rendering: pixelated; }
+.user-dashboard-theme .dashboard-course-icon svg { width: 30px; height: 30px; display: block; }
+.user-dashboard-theme .dashboard-course-icon img { width: 100%; height: 100%; padding: 5px; border-radius: 7px; object-fit: contain; image-rendering: auto; }
+.user-dashboard-theme .dashboard-course-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 .user-dashboard-theme .dashboard-course-copy { display: grid; min-width: 0; gap: 6px; }
 .user-dashboard-theme .dashboard-course-copy small { color: #69eda7; font-family: var(--font-mono), monospace; font-size: 8px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .user-dashboard-theme .dashboard-course-copy strong { overflow: hidden; color: #f2f5fc; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 10px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }

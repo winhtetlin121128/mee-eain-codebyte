@@ -25,6 +25,20 @@ const paths = {
   spark: <><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2zM19 16l1 2.5 2 1-2 1-1 2.5-1-2.5-2-1 2-1z"/></>,
   code: <><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/></>,
   sailboat: <><path d="M12 3v11M12 4l6 9h-6M10.5 8 6 13h4.5"/><path d="m3 17 2 2h14l2-2-2 4H5z"/></>,
+  shield: <><path d="m12 2 9 3v6c0 5.7-3.8 9.6-9 11.5C6.8 20.6 3 16.7 3 11V5l9-3Z"/><path d="m8 12 2.5 2.5L16.5 9"/></>,
+  database: <><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3V5M3.5 12c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3"/></>,
+  chart: <><path d="M4 20V12h4v8M10 20V4h4v16M16 20V8h4v12M2 22h20"/></>,
+  terminal: <><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></>,
+  robot: <><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M12 3v5M8 13h.01M16 13h.01M9 17h6M2 12v5m20-5v5"/><circle cx="12" cy="3" r="1"/></>,
+  palette: <><path d="M12 3a9 9 0 0 0 0 18h1.5a2.5 2.5 0 0 0 1.8-4.2 1.5 1.5 0 0 1 1.1-2.6H19a3 3 0 0 0 3-3c0-4.5-4.5-8.2-10-8.2Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="11" cy="7.5" r=".8"/><circle cx="16" cy="8.5" r=".8"/></> ,
+  cloud: <><path d="M7 19h11a4 4 0 0 0 .2-8A6 6 0 0 0 6.5 9 5 5 0 0 0 7 19Z"/></>,
+  network: <><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="3"/><path d="m8 8 2.5 7m5-7-2.5 7M8.5 6h7"/></>,
+  globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M5 7h14m-14 10h14"/></>,
+  atom: <><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></>,
+  branch: <><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="16" r="2.5"/><path d="M6 7.5v9M8.5 7.5c0 6.5 7 1.5 7 6"/></>,
+  puzzle: <><path d="M4 4h6a2.5 2.5 0 1 1 5 0h5v6a2.5 2.5 0 1 0 0 5v5h-6a2.5 2.5 0 1 0-5 0H4v-6a2.5 2.5 0 1 0 0-5V4Z"/></>,
+  book: <><path d="M3 5h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H3V5Zm18 0h-6a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h6V5Z"/></>,
+  youtube: <><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="m10 9 5 3-5 3V9Z" fill="#fff" stroke="none"/></>,
 } satisfies Record<string, ReactNode>;
 
 export type AppIconName = keyof typeof paths;
