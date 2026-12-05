@@ -51,8 +51,10 @@ export async function submitQuiz(optionIds: string[]) {
 
 export async function saveCareerDiscoveryResult(rawAnswers: unknown) {
   const user = await requireRole("user");
-  const answers = z.array(z.union([z.string().length(1), z.array(z.string().length(1)).max(4)])).length(careerQuestions.length).parse(rawAnswers);
-  for (const [index, question] of careerQuestions.entries()) {
+  const answers = z.array(z.union([z.string().length(1), z.array(z.string().length(1)).max(4)]))
+    .refine((value) => [12, 24, careerQuestions.length].includes(value.length), "Results can be saved after 12, 24, or 30 answers.")
+    .parse(rawAnswers);
+  for (const [index, question] of careerQuestions.slice(0, answers.length).entries()) {
     const selected = Array.isArray(answers[index]) ? answers[index] : [answers[index]];
     if ((question.multiSelect && (selected.length < 1 || selected.length > question.maxSelections || (selected.includes("G") && selected.length > 1))) || (!question.multiSelect && selected.length !== 1) || new Set(selected).size !== selected.length || selected.some((letter) => !question.options.some((option) => option.letter === letter))) {
       throw new Error("Please answer every career question before saving your result.");
@@ -61,10 +63,16 @@ export async function saveCareerDiscoveryResult(rawAnswers: unknown) {
 
   const result = scoreCareerQuiz(answers);
   const db = getDb();
-  const [firstCompletion] = await db.update(users)
-    .set({ quizCompleted: true, careerResult: result.primaryRole.name, xp: sql`${users.xp} + 50` })
-    .where(and(eq(users.id, user.id), eq(users.quizCompleted, false)))
-    .returning({ id: users.id });
+  let firstCompletion = false;
+  if (answers.length === careerQuestions.length) {
+    const [completed] = await db.update(users)
+      .set({ quizCompleted: true, careerResult: result.primaryRole.name, xp: sql`${users.xp} + 50` })
+      .where(and(eq(users.id, user.id), eq(users.quizCompleted, false)))
+      .returning({ id: users.id });
+    firstCompletion = Boolean(completed);
+  } else {
+    await db.update(users).set({ careerResult: result.primaryRole.name }).where(eq(users.id, user.id));
+  }
 
   if (firstCompletion) {
     await db.insert(learningActivity).values({ userId: user.id, kind: "career_quiz", xpEarned: 50 });
@@ -74,13 +82,13 @@ export async function saveCareerDiscoveryResult(rawAnswers: unknown) {
       const bottle = (await db.select().from(items).where(eq(items.name, "Empty Bottle")).limit(1))[0];
       if (bottle) await db.insert(userItems).values({ userId: user.id, itemId: bottle.id, quantity: 1 }).onConflictDoUpdate({ target: [userItems.userId, userItems.itemId], set: { quantity: sql`${userItems.quantity} + 1` } });
     }
-  } else {
+  } else if (answers.length === careerQuestions.length) {
     await db.update(users).set({ careerResult: result.primaryRole.name }).where(eq(users.id, user.id));
   }
 
   revalidatePath("/app");
   revalidatePath("/app/dashboard");
-  return { ...result, profile: { id: user.id, name: user.name, email: user.email, role: user.role, isAuthenticated: true, careerResult: result.primaryRole.name } };
+  return { ...result, profile: { id: user.id, name: user.name, email: user.email, role: user.role, isAuthenticated: true, quizCompleted: user.quizCompleted || answers.length === careerQuestions.length, careerResult: result.primaryRole.name } };
 }
 export async function enroll(courseId: string) {
   const user = await requireRole("user"); const id = z.string().uuid().parse(courseId); const db = getDb();
