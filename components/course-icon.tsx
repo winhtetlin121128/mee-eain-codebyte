@@ -1,25 +1,19 @@
-"use client";
+import { OfficialBrandLogo } from "@/components/official-brand-logo";
+import { getCourseOfficialLogo, getPlatformLogoCandidates } from "@/lib/course-brand";
 
-import { useState } from "react";
-import { AppIcon } from "@/components/icons";
-import { getCourseIcon, getCourseLogoUrls, getCoursePlatform } from "@/lib/course-catalog";
-import type { CourseIconName } from "@/lib/course-catalog";
+function brandFallback(slug: string, label: string, title: string) {
+  const exact: Record<string, string> = { javascript: "JS", cplusplus: "C++", python: "Py", postgresql: "PG", pandas: "Pd", react: "R", linux: "Tux", github: "GH", git: "Git", amazonwebservices: "AWS", docker: "D", playwright: "PW", figma: "F", comptia: "CompTIA", tryhackme: "THM", hackthebox: "HTB", mitreattck: "ATT&CK", ycombinator: "Y", nasa: "NASA", google: "Google" };
+  if (exact[slug]) return exact[slug];
+  const initials = title.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+  return initials || label.slice(0, 3).toUpperCase();
+}
 
-const iconColors: Record<CourseIconName, string> = {
-  shield: "#78a9ff", database: "#83c8ff", code: "#8af75d", chart: "#ffd16a", terminal: "#82f0c1",
-  robot: "#ffb86b", palette: "#e5a7ff", cloud: "#83c8ff", network: "#a9c5ff", compass: "#ffd16a",
-  globe: "#6fe0b2", atom: "#c3a6ff", branch: "#ff9e9e", puzzle: "#8af75d", book: "#83c8ff",
-};
-
-export function CourseIcon({ title, description, imageUrl, sourceUrl, className }: { title: string; description: string; imageUrl?: string | null; sourceUrl?: string | null; className: string }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const [sourceLogoIndex, setSourceLogoIndex] = useState(0);
-  const icon = getCourseIcon(title, description);
-  const logoUrls = getCourseLogoUrls(sourceUrl);
-  const source = getCoursePlatform(title, sourceUrl);
-  const fallbackIcon = source.kind === "video" ? "youtube" : icon;
-  const markColor = source.kind === "video" ? "#ff4040" : iconColors[icon];
-  return <span className={className} data-course-icon={icon} data-course-source={source.kind} aria-hidden="true" style={{ color: markColor }}>
-    {sourceLogoIndex < logoUrls.length ? <img src={logoUrls[sourceLogoIndex]} alt="" loading="lazy" decoding="async" onError={() => setSourceLogoIndex((index) => index + 1)} /> : imageUrl && !imageFailed ? <img src={imageUrl} alt="" loading="lazy" decoding="async" onError={() => setImageFailed(true)} /> : <AppIcon name={fallbackIcon} className="icon" />}
+export function CourseIcon({ title, description, imageUrl, sourceUrl, courseLogoUrl, techSlug, platformLogoUrl, platformDomain, className }: { title: string; description: string; imageUrl?: string | null; sourceUrl?: string | null; courseLogoUrl?: string | null; techSlug?: string | null; platformLogoUrl?: string | null; platformDomain?: string | null; className: string }) {
+  const brand = getCourseOfficialLogo(title, description, sourceUrl);
+  const platformUrls = getPlatformLogoCandidates(title, sourceUrl);
+  const urls = [...new Set([courseLogoUrl, brand.url, platformLogoUrl, ...platformUrls, imageUrl].filter((url): url is string => Boolean(url)))];
+  const slug = techSlug || brand.slug;
+  return <span className={className} data-course-icon={slug || "provider"} data-platform-domain={platformDomain || undefined}>
+    <OfficialBrandLogo sources={urls} label={brand.label} fallbackText={brandFallback(slug, brand.label, title)} className="course-official-logo" />
   </span>;
 }

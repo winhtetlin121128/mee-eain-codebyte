@@ -1,9 +1,15 @@
-import { getCoursePlatform } from "@/lib/course-catalog";
+"use client";
 
-export function CourseSourceBadge({ title, url, compact = false }: { title: string; url?: string | null; compact?: boolean }) {
-  const source = getCoursePlatform(title, url);
-  return <span className={`course-source-badge course-source-${source.kind}${compact ? " is-compact" : ""}`} title={`Opens on ${source.label}`}>
-    {source.kind === "video" ? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2L12.5 8 5 3.4Z" /></svg> : source.kind === "resource" ? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.2 2.5h4.3v4.3M13.2 2.8 7 9M6.2 3.5H3.5v9h9V9.8" /></svg> : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v9H3zM5 6h6M5 8.5h6M5 11h3" /></svg>}
-    <span>{source.label}</span>
+import { OfficialBrandLogo } from "@/components/official-brand-logo";
+import { getPlatformLogoCandidates, getPlatformOfficialLogo } from "@/lib/course-brand";
+
+export function CourseSourceBadge({ title, url, compact = false, platformLogoUrl, platformDomain }: { title: string; url?: string | null; compact?: boolean; platformLogoUrl?: string | null; platformDomain?: string | null }) {
+  if (!url) return null;
+  const platform = getPlatformOfficialLogo(title, url);
+  const urls = [...new Set([platformLogoUrl, platform.logoUrl, ...getPlatformLogoCandidates(title, url)].filter((value): value is string => Boolean(value)))];
+  const kind = !url ? "path" : platform.domain === "youtube.com" ? "video" : "resource";
+  return <span className={`course-source-badge course-source-${kind}${compact ? " is-compact" : ""}`} title={`Course source: ${platform.label}`} data-platform-domain={platformDomain || platform.domain}>
+    <OfficialBrandLogo sources={urls} label={platform.label} fallbackText={platform.label.slice(0, 4)} className="course-source-logo" />
+    <span>{platform.label}</span>
   </span>;
 }

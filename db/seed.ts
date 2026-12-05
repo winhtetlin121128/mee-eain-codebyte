@@ -3,6 +3,7 @@ import { neon } from "@neondatabase/serverless";
 import { count, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
+import { getCourseBrandMetadata } from "../lib/course-brand";
 
 config({ path: ".env.local" });
 function requiredEnvironment(name: string): string {
@@ -55,7 +56,7 @@ const postData = [
 ] as const;
 for (const [category, title, summary, body, location, date] of postData) await db.insert(schema.posts).values({ category, title, summary, body, location, startsAt: new Date(`${date}T10:00:00+06:30`), link: "#" }).onConflictDoNothing();
 const courseData = [["Web Foundations", "Build accessible websites with HTML, CSS, and JavaScript.", "Beginner", 12], ["Python for Curious Minds", "Learn to solve everyday problems with Python.", "Beginner", 10], ["Product Design Basics", "Turn user needs into clear and thoughtful interfaces.", "Beginner", 8], ["Data Stories with Spreadsheets", "Clean and explain data with confidence.", "Intermediate", 9], ["Community Project Lab", "Plan and deliver a small project with a real team.", "All levels", 6]] as const;
-for (const [title, description, level, lessonsCount] of courseData) await db.insert(schema.courses).values({ title, description, level, lessonsCount }).onConflictDoNothing();
+for (const [title, description, level, lessonsCount] of courseData) { const brand = getCourseBrandMetadata(title, description); await db.insert(schema.courses).values({ title, description, level, lessonsCount, ...brand }).onConflictDoUpdate({ target: schema.courses.title, set: brand }); }
 const achievementData = [["first-quiz", "First Quiz", "Completed your career scan.", "🧭"], ["first-contact", "First Contact", "Started a conversation through a bottle.", "💌"], ["first-course", "First Steps", "Enrolled in your first course.", "📚"], ["curious-mind", "Curious Mind", "Visited community activities.", "🔎"], ["community-builder", "Community Builder", "Shared a kind message.", "🌱"], ["level-up", "Level Up", "Earned 100 XP.", "⭐"]] as const;
 for (const [key, title, description, emoji] of achievementData) await db.insert(schema.achievements).values({ key, title, description, emoji }).onConflictDoNothing();
 const [bottleItem] = await db.insert(schema.items).values({ name: "Empty Bottle", emoji: "🍾", description: "A little vessel for a kind message." }).onConflictDoNothing().returning();

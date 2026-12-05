@@ -9,7 +9,7 @@ type Row = Record<string, string | number | boolean | Date | null | unknown[]>;
 
 const fields: Record<Resource, Array<{ name: string; label: string; type?: string }>> = {
   post: [{ name: "title", label: "Title" }, { name: "category", label: "Category" }, { name: "summary", label: "Summary" }, { name: "body", label: "Body" }, { name: "location", label: "Location" }, { name: "link", label: "Link" }],
-  course: [{ name: "title", label: "Title" }, { name: "description", label: "Description" }, { name: "imageUrl", label: "Course icon" }, { name: "level", label: "Level" }, { name: "lessonsCount", label: "Lessons", type: "number" }],
+  course: [{ name: "title", label: "Title" }, { name: "description", label: "Description" }, { name: "videoUrl", label: "Course or platform URL", type: "url" }, { name: "imageUrl", label: "Course image (optional override)" }, { name: "level", label: "Level" }, { name: "lessonsCount", label: "Lessons", type: "number" }],
   job: [{ name: "title", label: "Title" }, { name: "company", label: "Company" }, { name: "location", label: "Location" }, { name: "type", label: "Type" }],
   game: [{ name: "title", label: "Title" }, { name: "description", label: "Description" }],
 };

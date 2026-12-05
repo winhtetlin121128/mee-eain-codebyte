@@ -5,6 +5,7 @@ import { getDb } from "@/db";
 import { communityAnswerVotes, communityAnswers, communityQuestionVotes, communityQuestions, courses, posts, type LessonChapter } from "@/db/schema";
 import { communityChannels } from "@/lib/community-channels";
 import { getSession } from "@/lib/session";
+import { getCourseBrandMetadata } from "@/lib/course-brand";
 
 function value(form: FormData, key: string, max = 4000) {
   const result = String(form.get(key) ?? "").trim();
@@ -86,19 +87,21 @@ export async function submitVolunteerCourse(_previousState: VolunteerCourseFormS
         return { error: "Upload a valid course icon or remove it before submitting." };
       }
     }
-    const videoUrl = value(form, "videoUrl", 500);
+    const submittedVideoUrl = value(form, "videoUrl", 500);
     let parsedUrl: URL;
-    try { parsedUrl = new URL(videoUrl); } catch { return { error: "Enter a valid YouTube video link." }; }
+    try { parsedUrl = new URL(submittedVideoUrl); } catch { return { error: "Enter a valid YouTube video link." }; }
     const allowedHosts = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"];
     if (!allowedHosts.includes(parsedUrl.hostname)) return { error: "Enter a valid YouTube video link." };
     const videoId = parsedUrl.hostname === "youtu.be" ? parsedUrl.pathname.split("/").filter(Boolean)[0] : parsedUrl.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? parsedUrl.searchParams.get("v");
     if (!videoId || !/^[\w-]{11}$/.test(videoId)) return { error: "Enter a valid YouTube video link." };
+    const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
+    const brand = getCourseBrandMetadata(title, description, videoUrl);
     const chapters = await fetchYouTubeChapters(videoId);
     const manualChapters = String(form.get("lessonChapters") ?? "").trim();
     const savedChapters = chapters.length ? chapters : manualChapters ? parseManualChapters(manualChapters) : [];
     if (!savedChapters.length) return { error: "No YouTube chapters were found. Add one timestamp and title per video part below." };
     try {
-      await getDb().insert(courses).values({ title, description, level, imageUrl, lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl: `https://www.youtube.com/watch?v=${videoId}`, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
+      await getDb().insert(courses).values({ title, description, level, imageUrl, ...brand, lessonsCount: savedChapters.length, lessonChapters: savedChapters, videoUrl, submittedById: user.id, isApproved: false, isRejected: false, isPublished: false });
     } catch (error) {
       if (isCourseTitleConflict(error)) return { error: "A course with this title already exists. Choose a different title and submit again." };
       console.error("Unable to save volunteer course submission", error);
