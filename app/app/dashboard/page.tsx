@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { courses, enrollments, posts } from "@/db/schema";
+import { courses, enrollments, learningActivity, posts } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 import { Explore } from "@/components/explore";
+import { getRankings, localDateInTimeZone, mondayStartMyanmar } from "@/lib/records";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,9 @@ function courseIcon(title: string, description: string) {
 export default async function DashboardPage() {
   const user = await requireRole("user");
   const db = getDb();
-  const [learning, catalog, opportunities] = await Promise.all([
+  const weekStart = mondayStartMyanmar();
+  const activityStart = new Date(weekStart.getTime() - 77 * 24 * 60 * 60 * 1000);
+  const [learning, catalog, opportunities, activity, rankings, activeCourseCount] = await Promise.all([
     db.select({ id: courses.id, title: courses.title, description: courses.description, level: courses.level, imageUrl: courses.imageUrl, progress: enrollments.progress, lastWatchedAt: enrollments.lastWatchedAt })
       .from(enrollments).innerJoin(courses, eq(enrollments.courseId, courses.id))
       .where(and(eq(enrollments.userId, user.id), eq(courses.isPublished, true), eq(courses.isApproved, true)))
@@ -31,6 +34,9 @@ export default async function DashboardPage() {
       .from(courses).where(and(eq(courses.isPublished, true), eq(courses.isApproved, true)))
       .orderBy(desc(courses.createdAt)).limit(12),
     db.select().from(posts).where(eq(posts.isPublished, true)).orderBy(desc(posts.startsAt)).limit(12),
+    db.select({ createdAt: learningActivity.createdAt, studySeconds: learningActivity.studySeconds }).from(learningActivity).where(and(eq(learningActivity.userId, user.id), gte(learningActivity.createdAt, activityStart))),
+    getRankings(),
+    db.select({ count: sql<number>`count(*)::int` }).from(enrollments).innerJoin(courses, eq(enrollments.courseId, courses.id)).where(and(eq(enrollments.userId, user.id), eq(courses.isPublished, true), eq(courses.isApproved, true))),
   ]);
   const coursesToShow = [...learning];
   for (const course of catalog) {
@@ -38,12 +44,53 @@ export default async function DashboardPage() {
     if (!coursesToShow.some((item) => item.id === course.id)) coursesToShow.push({ ...course, progress: 0, lastWatchedAt: null });
   }
   const initials = user.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "ME";
+  const weeklyStudySeconds = activity.filter((entry) => entry.createdAt >= weekStart).reduce((total, entry) => total + entry.studySeconds, 0);
+  const weekHours = weeklyStudySeconds / 3600;
+  const rankIndex = rankings.people.findIndex((person) => person.id === user.id);
+  const weeklyRank = rankIndex >= 0 ? rankIndex + 1 : null;
+  const contributions = new Map<string, number>();
+  for (const entry of activity) {
+    const day = localDateInTimeZone(user.timeZone, entry.createdAt);
+    contributions.set(day, (contributions.get(day) ?? 0) + entry.studySeconds);
+  }
+  const activityCells = Array.from({ length: 84 }, (_, index) => {
+    const date = new Date(activityStart.getTime() + index * 24 * 60 * 60 * 1000);
+    const key = localDateInTimeZone(user.timeZone, date);
+    return { key, seconds: contributions.get(key) ?? 0, future: date > new Date() };
+  });
+  const contributionDays = activityCells.filter((day) => day.seconds > 0 && !day.future).length;
+  const displayHandle = user.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "learner";
 
   return <div className="stack dashboard-home">
-    <header className="dashboard-welcome">
-      <div><p className="eyebrow">Your learning space</p><h1>Welcome back, <span>{user.name}</span></h1><p>Your learning journey is taking shape. Keep going at your own pace.</p></div>
+    <header className="dashboard-welcome dashboard-welcome-active">
+      <div className="dashboard-welcome-main">
+        <p className="dashboard-active-label"><i aria-hidden="true" /> Your learning space <span>// active session</span></p>
+        <h1>Welcome back, <span>{user.name.split(/\s+/)[0]}</span></h1>
+        <p className="dashboard-session-copy">{learning[0] ? <>You’re {Math.max(0, Math.min(100, learning[0].progress))}% through <strong>{learning[0].title}</strong>. Pick up where you left off.</> : "Your learning journey is ready when you are. Choose a course and start building momentum."}</p>
+        <div className="dashboard-session-stats">
+          <div><span className="dashboard-session-stat-icon">◷</span><span><strong>{weekHours.toFixed(1)} hrs</strong><small>Logged this week</small></span></div>
+          <div><span className="dashboard-session-stat-icon blue">▱</span><span><strong>{activeCourseCount[0]?.count ?? 0} active</strong><small>Learning paths</small></span></div>
+          <div><span className="dashboard-session-stat-icon gold">♙</span><span><strong>{weeklyRank ? `#${weeklyRank}` : "Ready"}</strong><small>{weeklyRank ? "Weekly rank" : "Your first rank"}</small></span></div>
+        </div>
+        <div className="dashboard-session-actions">
+          <Link className="dashboard-resume-button" href={learning[0] ? `/app/dashboard/courses/${learning[0].id}` : "/app/dashboard/courses"}>▶ <span>{learning[0] ? "Resume learning" : "Explore courses"}</span> →</Link>
+          <Link className="dashboard-customize-button" href="/app/dashboard/profile">Customize profile</Link>
+        </div>
+      </div>
       <div className="dashboard-welcome-orbit" aria-hidden="true" />
-      <Link className="dashboard-avatar" href="/app/dashboard/profile" aria-label="Open your profile">{user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : initials}</Link>
+      <aside className="dashboard-profile-card">
+        <div className="dashboard-profile-top">
+          <Link className="dashboard-avatar" href="/app/dashboard/profile" aria-label="Open your profile">{user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : initials}{user.avatarBorderUrl && <img className="dashboard-avatar-frame" src={user.avatarBorderUrl} alt="" />}</Link>
+          <div><strong>@{displayHandle}</strong><span className="dashboard-profile-badge">{user.careerResult || "LEARNER"}</span><p>{user.profileProjects.length} profile projects · Mee-Eain</p></div>
+          <Link className="dashboard-edit-profile" href="/app/dashboard/profile" aria-label="Edit profile">↗</Link>
+        </div>
+        <div className="dashboard-stack-heading"><span>YOUR SKILL STACK</span><small>{user.profileSkills.length} skills</small></div>
+        <div className="dashboard-skill-chips">{(user.profileSkills.length ? user.profileSkills.slice(0, 5) : ["Add your skills"]).map((skill) => <span key={skill}><i />{skill}</span>)}</div>
+        <div className="dashboard-activity-heading"><span>12-WEEK LEARNING ACTIVITY</span><strong>{contributionDays} active days</strong></div>
+        <div className="dashboard-activity-grid" role="img" aria-label={`Learning activity over twelve weeks: ${contributionDays} active days`}>
+          {activityCells.map((day) => <i key={day.key} className={`activity-${day.seconds === 0 ? 0 : day.seconds < 600 ? 1 : day.seconds < 1800 ? 2 : day.seconds < 3600 ? 3 : 4}${day.future ? " is-future" : ""}`} title={`${day.key}: ${Math.round(day.seconds / 60)} minutes studied`} />)}
+        </div>
+      </aside>
     </header>
 
     <section className="dashboard-learning panel">
