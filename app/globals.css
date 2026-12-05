@@ -1046,6 +1046,8 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 /* Discord-style community navigation and three-column workspace. */
 .community-workspace { grid-template-columns: minmax(142px, 164px) minmax(0, 1fr) minmax(190px, 214px); align-items: start; gap: 16px; }
 .community-channel-sidebar { position: sticky; top: 82px; display: flex; min-width: 0; max-height: calc(100vh - 100px); flex-direction: column; gap: 22px; overflow-y: auto; padding: 9px 10px 12px 0; border-right: 1px solid var(--line); }
+.community-channel-sidebar { scrollbar-width: none; -ms-overflow-style: none; }
+.community-channel-sidebar::-webkit-scrollbar { width: 0; height: 0; }
 .community-sidebar-group { display: grid; gap: 3px; }
 .community-sidebar-group > p { margin: 0 8px 6px; color: var(--muted); font-family: var(--font-mono), ui-monospace, monospace; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .community-side-link { display: flex; min-height: 32px; align-items: center; gap: 9px; padding: 6px 9px; border: 1px solid transparent; border-radius: 3px; background: transparent; color: var(--muted); font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; text-align: left; text-decoration: none; cursor: pointer; }
