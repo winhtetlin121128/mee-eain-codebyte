@@ -1334,3 +1334,16 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
   .user-dashboard-theme .dashboard-home .landing-explore-search { width: 100%; }
   .user-dashboard-theme .dashboard-home .landing-explore-grid { grid-template-columns: 1fr; }
 }
+.user-dashboard-theme .profile-reference-page { width: 100%; min-width: 0; box-sizing: border-box; }
+.user-dashboard-theme .profile-reference-cover { width: 100%; min-width: 0; box-sizing: border-box; }
+.user-dashboard-theme .profile-reference-layout { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(250px, 278px); box-sizing: border-box; }
+.user-dashboard-theme .profile-reference-main, .user-dashboard-theme .profile-reference-sidebar { min-width: 0; }
+.user-dashboard-theme .profile-cover-avatar.has-profile-border { aspect-ratio: 1; }
+.user-dashboard-theme .profile-cover-avatar.has-profile-border .profile-cover-avatar-photo { width: 88%; height: 88%; border-radius: 0; object-fit: cover; }
+.user-dashboard-theme .profile-cover-avatar.has-profile-border .profile-cover-avatar-frame { inset: -8%; width: 116% !important; height: 116% !important; object-fit: contain !important; }
+@media (max-width: 860px) {
+  .user-dashboard-theme .profile-reference-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, 250px); }
+}
+@media (max-width: 680px) {
+  .user-dashboard-theme .profile-reference-layout { grid-template-columns: minmax(0, 1fr); }
+}
