@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { communityAnswerVotes, communityAnswers, communityQuestionVotes, communityQuestions, courses, posts, type LessonChapter } from "@/db/schema";
+import { communityChannels } from "@/lib/community-channels";
 import { getSession } from "@/lib/session";
 
 function value(form: FormData, key: string, max = 4000) {
@@ -123,7 +124,9 @@ export async function askCommunityQuestion(form: FormData) {
   const user = await signedIn();
   const rawTags = String(form.get("tags") ?? "").trim();
   if (rawTags.length > 160) throw new Error("Tags must be under 160 characters.");
-  const tags = rawTags.split(",").map((tag) => tag.trim().toLowerCase()).filter(Boolean).slice(0, 5);
+  const requestedChannel = String(form.get("channel") ?? "general");
+  const channel = communityChannels.find((item) => item.id === requestedChannel) ?? communityChannels[0];
+  const tags = [`channel:${channel.id}`, ...rawTags.split(",").map((tag) => tag.trim().toLowerCase()).filter(Boolean).slice(0, 5)];
   await getDb().insert(communityQuestions).values({ authorId: user.id, title: value(form, "title", 180), body: value(form, "body"), tags });
   revalidatePath("/app/dashboard/community"); revalidatePath("/admin/community"); revalidatePath("/volunteer/community");
 }
