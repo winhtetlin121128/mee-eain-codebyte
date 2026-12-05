@@ -1231,3 +1231,49 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
   .user-dashboard-theme .record-badge .muted { font-size: 9px; }
   .user-dashboard-theme .achievement-toolbar .button { padding: 7px 8px; }
 }
+.user-dashboard-theme .rankings-page { width: min(100%, 1220px); gap: 24px; margin: 0 auto; }
+.user-dashboard-theme .rankings-heading { display: flex; align-items: center; gap: 16px; padding: 4px 0 0; }
+.user-dashboard-theme .rankings-trophy { display: grid; width: 74px; height: 74px; flex: 0 0 74px; place-items: center; border: 3px solid #297a40; border-radius: 50%; background: #8fe928; font-size: 31px; box-shadow: 0 0 22px #84ed3722; }
+.user-dashboard-theme .rankings-heading .page-title { margin: 0; color: #f4f6fd; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: clamp(29px, 4.4vw, 46px); font-weight: 400; letter-spacing: 0; }
+.user-dashboard-theme .rankings-heading p { margin: 8px 0 0; color: #c0cbe0; font-family: var(--font-mono), monospace; font-size: 12px; }
+.user-dashboard-theme .rankings-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(290px, .8fr); align-items: start; gap: clamp(34px, 7vw, 96px); }
+.user-dashboard-theme .rankings-list-section { min-width: 0; padding: 0 3px; }
+.user-dashboard-theme .rankings-tabs { display: flex; gap: 4px; border-bottom: 1px solid #34445d; }
+.user-dashboard-theme .rankings-tabs a { min-width: 84px; padding: 11px 12px 10px; border-bottom: 2px solid transparent; color: #c0cbe0; font-family: var(--font-mono), monospace; font-size: 11px; text-align: center; }
+.user-dashboard-theme .rankings-tabs a.is-active { border-bottom-color: #39c9ff; color: #f4f7fc; }
+.user-dashboard-theme .rankings-rows { display: grid; }
+.user-dashboard-theme .rankings-row { display: grid; grid-template-columns: 34px 40px minmax(0, 1fr) 74px; align-items: center; gap: 12px; min-height: 59px; padding: 8px 0; }
+.user-dashboard-theme .rankings-position { color: #c5d6ef; font-family: var(--font-mono), monospace; font-size: 13px; text-align: center; }
+.user-dashboard-theme .rankings-avatar { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #1a2b43; color: #d7e3f5; font-family: var(--font-mono), monospace; font-size: 9px; font-weight: 700; }
+.user-dashboard-theme .rankings-person { display: grid; min-width: 0; gap: 4px; }
+.user-dashboard-theme .rankings-person strong { overflow: hidden; color: #f0f5fd; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 10px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.user-dashboard-theme .rankings-person strong i { color: #35d8fa; font-size: 13px; font-style: normal; }
+.user-dashboard-theme .rankings-person small { overflow: hidden; color: #8dbaf3; font-family: var(--font-mono), monospace; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.user-dashboard-theme .rankings-person .rankings-role { color: #8b9bb2; font-size: 8px; }
+.user-dashboard-theme .rankings-xp { color: #d1e4ff; font-family: var(--font-mono), monospace; font-size: 12px; text-align: right; white-space: nowrap; }
+.user-dashboard-theme .rankings-row.is-self .rankings-person strong { color: #8bfa60; }
+.user-dashboard-theme .rankings-row.is-self .rankings-avatar { outline: 1px solid #74e73c; }
+.user-dashboard-theme .rankings-empty { padding: 14px 0; }
+.user-dashboard-theme .rankings-aside { display: grid; gap: 10px; padding-top: 0; }
+.user-dashboard-theme .rankings-xp-card { padding: 19px 16px 16px; border: 1px solid #35445c; border-radius: 7px; background: #080f1e; }
+.user-dashboard-theme .rankings-spark { color: #ffe33f; font-size: 23px; }
+.user-dashboard-theme .rankings-xp-card h2 { margin: 16px 0 8px; color: #f3f6fc; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 13px; font-weight: 400; }
+.user-dashboard-theme .rankings-xp-card p { margin: 0 0 15px; color: #bac8dd; font-family: var(--font-mono), monospace; font-size: 11px; line-height: 1.55; }
+.user-dashboard-theme .rankings-xp-card > a { display: block; padding: 10px 12px; border: 1px solid #53647d; border-radius: 4px; background: #111e33; color: #f5f7fb; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 10px; text-align: center; }
+.user-dashboard-theme .rankings-guide { display: grid; grid-template-columns: 38px 1fr 14px; align-items: center; gap: 10px; padding: 11px; border: 1px solid #35445c; border-radius: 7px; background: #0b1322; color: #edf4ff; }
+.user-dashboard-theme .rankings-guide > span:first-child { display: grid; min-height: 36px; place-content: center; border-radius: 5px; background: #3926a2; font-size: 14px; line-height: 1.2; text-align: center; }
+.user-dashboard-theme .rankings-guide > span:nth-child(2) { display: grid; gap: 4px; }
+.user-dashboard-theme .rankings-guide strong { font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 10px; font-weight: 400; }
+.user-dashboard-theme .rankings-guide small, .user-dashboard-theme .rankings-footer { color: #9fb2ce; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .rankings-guide b { color: #b9d8ff; font-size: 20px; font-weight: 400; }
+.user-dashboard-theme .rankings-footer { margin: 4px 8px; }
+@media (max-width: 760px) {
+  .user-dashboard-theme .rankings-layout { grid-template-columns: 1fr; gap: 24px; }
+  .user-dashboard-theme .rankings-aside { grid-row: 2; }
+}
+@media (max-width: 520px) {
+  .user-dashboard-theme .rankings-heading { gap: 12px; }
+  .user-dashboard-theme .rankings-trophy { width: 56px; height: 56px; flex-basis: 56px; font-size: 24px; }
+  .user-dashboard-theme .rankings-row { grid-template-columns: 24px 34px minmax(0, 1fr) 56px; gap: 8px; }
+  .user-dashboard-theme .rankings-xp { font-size: 10px; }
+}
