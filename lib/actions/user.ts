@@ -3,7 +3,7 @@ import { and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { achievements, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
+import { achievements, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users, type ProfileProject } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 import { getSession } from "@/lib/session";
 import { getYouTubeVideoId } from "@/lib/course-resource";
@@ -14,6 +14,19 @@ export async function saveProfile(input: { name: string; bio: string; avatarUrl?
   const imageUrl = z.string().url().max(2048).refine((value) => { try { return new URL(value).protocol === "https:"; } catch { return false; } });
   const data = z.object({ name: z.string().trim().min(2).max(80), bio: z.string().max(500), avatarUrl: imageUrl.nullable().optional(), backgroundUrl: imageUrl.nullable().optional() }).parse(input);
   await getDb().update(users).set(data).where(eq(users.id, user.id)); revalidatePath("/app/dashboard/profile"); revalidatePath("/volunteer/profile"); revalidatePath("/admin/profile");
+}
+export async function saveProfileProjects(input: unknown) {
+  const session = await getSession(); if (!session) throw new Error("Please sign in first.");
+  const url = z.string().trim().max(500).refine((value) => { if (!value) return true; try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; } });
+  const projects = z.array(z.object({ id: z.string().min(1).max(80), title: z.string().trim().min(1).max(80), description: z.string().trim().max(500), url, skills: z.array(z.string().trim().min(1).max(32)).max(12) })).max(12).parse(input) as ProfileProject[];
+  await getDb().update(users).set({ profileProjects: projects }).where(eq(users.id, session.user.id));
+  revalidatePath("/app/dashboard/profile"); revalidatePath("/volunteer/profile"); revalidatePath("/admin/profile");
+}
+export async function saveProfileSkills(input: unknown) {
+  const session = await getSession(); if (!session) throw new Error("Please sign in first.");
+  const skills = [...new Set(z.array(z.string().trim().min(1).max(32)).max(20).parse(input).map((skill) => skill.replace(/\s+/g, " ")))];
+  await getDb().update(users).set({ profileSkills: skills }).where(eq(users.id, session.user.id));
+  revalidatePath("/app/dashboard/profile"); revalidatePath("/volunteer/profile"); revalidatePath("/admin/profile");
 }
 export async function submitQuiz(optionIds: string[]) {
   const user = await requireRole("user"); if (user.quizCompleted) throw new Error("This quiz has already been completed."); const ids = z.array(z.string().uuid()).length(3).parse(optionIds); const db = getDb();
