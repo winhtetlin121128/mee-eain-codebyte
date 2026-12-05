@@ -9,6 +9,7 @@
     "lint": "eslint",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx db/seed.ts",
+    "db:seed-career-courses": "tsx db/seed-career-courses.ts",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {

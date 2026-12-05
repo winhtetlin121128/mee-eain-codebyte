@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import { achievements, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 import { getSession } from "@/lib/session";
+import { getYouTubeVideoId } from "@/lib/course-resource";
 import { questions as careerQuestions, scoreCareerQuiz } from "@/data/quizData";
 
 export async function saveProfile(input: { name: string; bio: string; avatarUrl?: string | null; backgroundUrl?: string | null }) {
@@ -81,7 +82,7 @@ export async function recordCourseWatch(courseId: string, reportedPositionSecond
   const duration = z.number().int().min(1).max(86400).parse(reportedDurationSeconds);
   const db = getDb();
   const course = (await db.select({ id: courses.id, videoUrl: courses.videoUrl, videoDurationSeconds: courses.videoDurationSeconds, lessonsCount: courses.lessonsCount, lessonChapters: courses.lessonChapters }).from(courses).where(and(eq(courses.id, id), eq(courses.isPublished, true), eq(courses.isApproved, true))).limit(1))[0];
-  if (!course?.videoUrl) throw new Error("This course has no available video.");
+  if (!getYouTubeVideoId(course?.videoUrl ?? null)) throw new Error("This course has no available video.");
   const enrollment = (await db.select().from(enrollments).where(and(eq(enrollments.userId, user.id), eq(enrollments.courseId, id))).limit(1))[0];
   if (!enrollment) throw new Error("Enroll in this course before tracking progress.");
   const videoDuration = course.videoDurationSeconds ?? duration;
