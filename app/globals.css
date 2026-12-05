@@ -856,6 +856,12 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
   .profile-project-grid { grid-template-columns: 1fr; }
   .profile-skills-card .profile-border-link { margin: 8px 0 0; }
 }
+
+/* Let the profile portrait overlap the cover edge instead of clipping it. */
+.profile-reference-cover { z-index: 2; overflow: visible; }
+.profile-reference-cover::after { clip-path: inset(0 round 6px); pointer-events: none; }
+.profile-reference-cover .profile-cover-avatar { z-index: 3; }
+.profile-reference-layout { z-index: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 @media (prefers-reduced-motion: reduce) { .home-hero-cat-frame { animation: none !important; opacity: 0; } .home-hero-cat-frame:first-child { opacity: 1; } }
