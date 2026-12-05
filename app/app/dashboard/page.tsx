@@ -4,21 +4,11 @@ import { getDb } from "@/db";
 import { courses, enrollments, learningActivity, posts } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 import { Explore } from "@/components/explore";
+import { CourseIcon } from "@/components/course-icon";
+import { CourseSourceBadge } from "@/components/course-source-badge";
 import { getRankings, localDateInTimeZone, mondayStartMyanmar } from "@/lib/records";
 
 export const dynamic = "force-dynamic";
-
-function courseIcon(title: string, description: string) {
-  const value = `${title} ${description}`.toLowerCase();
-  if (/python|numpy/.test(value)) return "🐍";
-  if (/javascript|node\.js/.test(value)) return "🟨";
-  if (/cyber|security|hacking/.test(value)) return "🛡️";
-  if (/machine learning|ai|data science/.test(value)) return "🤖";
-  if (/sql|database/.test(value)) return "🗄️";
-  if (/design|figma|ui.?ux/.test(value)) return "🎨";
-  if (/cloud|aws|azure/.test(value)) return "☁️";
-  return "💻";
-}
 
 export default async function DashboardPage() {
   const user = await requireRole("user");
@@ -26,11 +16,11 @@ export default async function DashboardPage() {
   const weekStart = mondayStartMyanmar();
   const activityStart = new Date(weekStart.getTime() - 77 * 24 * 60 * 60 * 1000);
   const [learning, catalog, opportunities, activity, rankings, activeCourseCount] = await Promise.all([
-    db.select({ id: courses.id, title: courses.title, description: courses.description, level: courses.level, imageUrl: courses.imageUrl, progress: enrollments.progress, lastWatchedAt: enrollments.lastWatchedAt })
+    db.select({ id: courses.id, title: courses.title, description: courses.description, level: courses.level, imageUrl: courses.imageUrl, videoUrl: courses.videoUrl, progress: enrollments.progress, lastWatchedAt: enrollments.lastWatchedAt })
       .from(enrollments).innerJoin(courses, eq(enrollments.courseId, courses.id))
       .where(and(eq(enrollments.userId, user.id), eq(courses.isPublished, true), eq(courses.isApproved, true)))
       .orderBy(desc(enrollments.lastWatchedAt)).limit(4),
-    db.select({ id: courses.id, title: courses.title, description: courses.description, level: courses.level, imageUrl: courses.imageUrl })
+    db.select({ id: courses.id, title: courses.title, description: courses.description, level: courses.level, imageUrl: courses.imageUrl, videoUrl: courses.videoUrl })
       .from(courses).where(and(eq(courses.isPublished, true), eq(courses.isApproved, true)))
       .orderBy(desc(courses.createdAt)).limit(12),
     db.select().from(posts).where(eq(posts.isPublished, true)).orderBy(desc(posts.startsAt)).limit(12),
@@ -99,8 +89,8 @@ export default async function DashboardPage() {
         const isLearning = learning.some((item) => item.id === course.id);
         const progress = Math.max(0, Math.min(100, course.progress));
         return <Link className={`dashboard-course-card${isLearning ? " is-current" : ""}`} href={`/app/dashboard/courses/${course.id}`} key={course.id}>
-          <span className="dashboard-course-icon">{course.imageUrl ? <img src={course.imageUrl} alt="" /> : courseIcon(course.title, course.description)}</span>
-          <span className="dashboard-course-copy"><small>{isLearning ? "Currently learning" : index === 0 ? "Recommended course" : "Explore this course"}</small><strong>{course.title}</strong><span className="dashboard-course-description">{course.description}</span><span>{isLearning ? `${progress}% complete · Continue learning` : `${course.level} · Start learning`}</span>{isLearning && <span className="dashboard-course-progress" role="progressbar" aria-label={`${course.title} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{ width: `${progress}%` }} /></span>}</span>
+          <CourseIcon title={course.title} description={course.description} imageUrl={course.imageUrl} sourceUrl={course.videoUrl} className="dashboard-course-icon" />
+          <span className="dashboard-course-copy"><small>{isLearning ? "Currently learning" : index === 0 ? "Recommended course" : "Explore this course"}</small><strong>{course.title}</strong><span className="dashboard-course-description">{course.description}</span><span className="dashboard-course-footer">{isLearning ? `${progress}% complete · Continue learning` : `${course.level} · Start learning`} <CourseSourceBadge title={course.title} url={course.videoUrl} compact /></span>{isLearning && <span className="dashboard-course-progress" role="progressbar" aria-label={`${course.title} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{ width: `${progress}%` }} /></span>}</span>
           <span className="dashboard-course-arrow" aria-hidden="true">→</span>
         </Link>;
       })}{!coursesToShow.length && <div className="dashboard-course-empty">No courses are available yet. Check back soon for a new learning path.</div>}</div>
