@@ -32,7 +32,7 @@ export default async function DashboardPage() {
       .orderBy(desc(courses.createdAt)).limit(12),
     db.select().from(posts).where(eq(posts.isPublished, true)).orderBy(desc(posts.startsAt)).limit(12),
   ]);
-  const coursesToShow = [...learning.slice(0, 2)];
+  const coursesToShow = [...learning];
   for (const course of catalog) {
     if (coursesToShow.length >= 2) break;
     if (!coursesToShow.some((item) => item.id === course.id)) coursesToShow.push({ ...course, progress: 0, lastWatchedAt: null });
@@ -47,13 +47,13 @@ export default async function DashboardPage() {
     </header>
 
     <section className="dashboard-learning panel">
-      <header className="dashboard-section-heading"><div><p className="eyebrow">Your learning</p><h2>Pick up where you left off</h2><p>Your current and favorite courses stay close.</p></div><Link className="button" href="/app/dashboard/courses">All courses <span aria-hidden="true">→</span></Link></header>
+      <header className="dashboard-section-heading"><div><p className="eyebrow">Your learning</p><h2>What you’re learning</h2><p>See your active courses and how far you’ve progressed.</p></div><Link className="button" href="/app/dashboard/courses">All courses <span aria-hidden="true">→</span></Link></header>
       <div className="dashboard-course-grid">{coursesToShow.map((course, index) => {
         const isLearning = learning.some((item) => item.id === course.id);
         const progress = Math.max(0, Math.min(100, course.progress));
         return <Link className={`dashboard-course-card${isLearning ? " is-current" : ""}`} href={`/app/dashboard/courses/${course.id}`} key={course.id}>
           <span className="dashboard-course-icon">{course.imageUrl ? <img src={course.imageUrl} alt="" /> : courseIcon(course.title, course.description)}</span>
-          <span className="dashboard-course-copy"><small>{isLearning ? "Currently learning" : index === 0 ? "Recommended course" : "Explore this course"}</small><strong>{course.title}</strong><span>{isLearning ? `${progress}% complete · Continue learning` : `${course.level} · Start learning`}</span></span>
+          <span className="dashboard-course-copy"><small>{isLearning ? "Currently learning" : index === 0 ? "Recommended course" : "Explore this course"}</small><strong>{course.title}</strong><span className="dashboard-course-description">{course.description}</span><span>{isLearning ? `${progress}% complete · Continue learning` : `${course.level} · Start learning`}</span>{isLearning && <span className="dashboard-course-progress" role="progressbar" aria-label={`${course.title} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{ width: `${progress}%` }} /></span>}</span>
           <span className="dashboard-course-arrow" aria-hidden="true">→</span>
         </Link>;
       })}{!coursesToShow.length && <div className="dashboard-course-empty">No courses are available yet. Check back soon for a new learning path.</div>}</div>

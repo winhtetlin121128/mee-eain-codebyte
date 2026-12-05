@@ -1138,6 +1138,7 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .user-dashboard-theme .role-profile-page { max-width: 1240px; gap: 22px; }
 .user-dashboard-theme .profile-cover { min-height: 215px; padding: 32px 38px; border: 1px solid #2d425b; border-radius: 5px; background-color: #172235; background-image: linear-gradient(90deg, #091321d9, #0b142080), repeating-linear-gradient(0deg, transparent 0 31px, #94b4d112 32px), repeating-linear-gradient(90deg, transparent 0 31px, #94b4d112 32px), radial-gradient(ellipse at 82% 40%, #29524b, transparent 44%), linear-gradient(125deg, #152139, #263345); color: #f3f6fb; }
 .user-dashboard-theme .profile-cover::after { right: 14%; bottom: -160px; border-color: #78dda733; box-shadow: 0 0 0 28px #78dda70c, 0 0 0 58px #78dda70c; }
+.user-dashboard-theme .profile-reference-cover::after { display: none; }
 .user-dashboard-theme .profile-cover-tools { top: 12px; right: 12px; }
 .user-dashboard-theme .profile-share-button, .user-dashboard-theme .profile-settings-button { width: auto; min-width: 96px; height: 34px; padding: 0 12px; border: 1px solid #4d7880; border-radius: 3px; background: #0b1722e8; color: #dce9f4; font-size: 12px; }
 .user-dashboard-theme .profile-cover-copy { max-width: 62%; padding-top: 12px; padding-bottom: 0; }
@@ -1303,6 +1304,9 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .user-dashboard-theme .dashboard-course-copy small { color: #69eda7; font-family: var(--font-mono), monospace; font-size: 8px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .user-dashboard-theme .dashboard-course-copy strong { overflow: hidden; color: #f2f5fc; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: 10px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
 .user-dashboard-theme .dashboard-course-copy > span { color: #9fb6d4; font-family: var(--font-mono), monospace; font-size: 9px; }
+.user-dashboard-theme .dashboard-course-copy .dashboard-course-description { display: -webkit-box; overflow: hidden; color: #b7c5d9; font-size: 9px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.user-dashboard-theme .dashboard-course-progress { display: block; height: 4px; overflow: hidden; border-radius: 9px; background: #263950; }
+.user-dashboard-theme .dashboard-course-progress i { display: block; height: 100%; border-radius: inherit; background: #42d8a1; }
 .user-dashboard-theme .dashboard-course-arrow { color: #76efac; font-size: 18px; }
 .user-dashboard-theme .dashboard-course-empty { grid-column: 1 / -1; padding: 18px; border: 1px dashed #344c6c; color: #adbed6; font-family: var(--font-mono), monospace; font-size: 11px; text-align: center; }
 .user-dashboard-theme .dashboard-home .landing-explore-section { padding: 0; border: 0; background: transparent; }
