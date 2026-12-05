@@ -53,7 +53,7 @@ export function ProfileForm({ name, bio, email, role, avatarUrl: initialAvatarUr
     }
   }
 
-  return <form className="panel stack" style={{ maxWidth: 650 }} onSubmit={submit}>
+  return <form className="profile-edit-form" onSubmit={submit}>
     <label><span className="label">Display name</span><input className="input" name="name" required minLength={2} maxLength={80} defaultValue={name} /></label>
     <label><span className="label">Bio</span><textarea className="textarea" name="bio" maxLength={500} defaultValue={bio} /></label>
     <div className="profile-image-settings">
