@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { achievements, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users, type ProfileProject } from "@/db/schema";
+import { achievements, bookProgress, bottles, conversations, courses, enrollments, items, learningActivity, quizAnswers, quizOptions, quizQuestions, userAchievements, userItems, users, type ProfileProject } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 import { getSession } from "@/lib/session";
 import { getYouTubeVideoId } from "@/lib/course-resource";
@@ -146,6 +146,42 @@ export async function recordCourseWatch(courseId: string, reportedPositionSecond
   const finalEnrollment = saved ? { watchedSeconds, progress, completedParts, xpAwarded } : (await db.select({ watchedSeconds: enrollments.watchedSeconds, progress: enrollments.progress, completedParts: enrollments.completedParts, xpAwarded: enrollments.xpAwarded }).from(enrollments).where(eq(enrollments.id, enrollment.id)).limit(1))[0];
   return { ...finalEnrollment, durationSeconds: videoDuration, lessonsCount: partCount, xpEarned: saved ? xpEarned : 0 };
 }
+
+export async function recordBookReading(bookId: string, isActive: boolean) {
+  const user = await requireRole("user");
+  const id = z.string().min(1).max(80).regex(/^[a-z0-9-]+$/).parse(bookId);
+  const active = z.boolean().parse(isActive);
+  const db = getDb();
+  const previous = (await db.select().from(bookProgress).where(and(eq(bookProgress.userId, user.id), eq(bookProgress.bookId, id))).limit(1))[0];
+  const now = new Date();
+  const elapsed = previous?.lastPulseAt ? Math.floor((now.getTime() - previous.lastPulseAt.getTime()) / 1000) : 0;
+  const creditedSeconds = active && previous?.lastPulseAt && elapsed >= 0 && elapsed <= 45 ? Math.min(25, elapsed) : 0;
+  const readSeconds = (previous?.readSeconds ?? 0) + creditedSeconds;
+  const xpAwarded = Math.min(100, Math.floor(readSeconds / 60));
+  const xpEarned = Math.max(0, xpAwarded - (previous?.xpAwarded ?? 0));
+  let saved = false;
+
+  if (previous) {
+    const result = await db.update(bookProgress).set({ readSeconds, xpAwarded, lastPulseAt: active ? now : null, updatedAt: now })
+      .where(and(eq(bookProgress.userId, user.id), eq(bookProgress.bookId, id), eq(bookProgress.readSeconds, previous.readSeconds), sql`${bookProgress.lastPulseAt} IS NOT DISTINCT FROM ${previous.lastPulseAt}`))
+      .returning({ userId: bookProgress.userId });
+    saved = result.length > 0;
+  } else {
+    const result = await db.insert(bookProgress).values({ userId: user.id, bookId: id, readSeconds: 0, xpAwarded: 0, lastPulseAt: active ? now : null, updatedAt: now }).onConflictDoNothing().returning({ userId: bookProgress.userId });
+    saved = result.length > 0;
+  }
+
+  if (saved && xpEarned > 0) {
+    await db.update(users).set({ xp: sql`${users.xp} + ${xpEarned}` }).where(eq(users.id, user.id));
+  }
+  if (saved && (creditedSeconds > 0 || xpEarned > 0)) {
+    await db.insert(learningActivity).values({ userId: user.id, kind: "book_reading", studySeconds: creditedSeconds, xpEarned });
+  }
+  if (saved) { revalidatePath("/app/dashboard/courses"); revalidatePath("/app/dashboard"); }
+  const current = saved ? { readSeconds, xpAwarded } : (await db.select({ readSeconds: bookProgress.readSeconds, xpAwarded: bookProgress.xpAwarded }).from(bookProgress).where(and(eq(bookProgress.userId, user.id), eq(bookProgress.bookId, id))).limit(1))[0];
+  return { readSeconds: current?.readSeconds ?? 0, xpAwarded: current?.xpAwarded ?? 0, xpEarned: saved ? xpEarned : 0 };
+}
+
 export async function sendLantern(body: string) {
   const user = await requireRole("user"); z.string().trim().min(1).max(500).parse(body); const db = getDb();
   const created = (await db.insert(bottles).values({ senderId: user.id, body, status: "drifting" }).returning())[0];
