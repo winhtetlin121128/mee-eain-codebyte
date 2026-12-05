@@ -1,4 +1,23 @@
-const q = (number, text, options, extra = {}) => ({ number, text, options: options.map(([letter, text, weights = {}, roles = []]) => ({ letter, text, weights, roles })), ...extra });
+/**
+ * @typedef {{ letter: string, text: string, weights: Record<string, number>, roles: string[] }} QuizOption
+ * @typedef {{ number: number, text: string, options: QuizOption[], multiSelect: boolean, maxSelections: number }} CareerQuestion
+ */
+
+/**
+ * @param {number} number
+ * @param {string} text
+ * @param {Array<[string, string, Record<string, number>?, string[]?]>} options
+ * @param {{ multiSelect?: boolean, maxSelections?: number }} [extra]
+ * @returns {CareerQuestion}
+ */
+const q = (number, text, options, extra = {}) => ({
+  number,
+  text,
+  options: options.map(([letter, text, weights = {}, roles = []]) => ({ letter, text, weights, roles })),
+  multiSelect: false,
+  maxSelections: 1,
+  ...extra,
+});
 
 export const quizParts = [
   { number: 1, title: "Core Interests & Natural Instincts", questions: [
