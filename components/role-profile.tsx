@@ -9,11 +9,13 @@ import type { AppUser } from "@/lib/session";
 
 function initials(name: string) { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "M"; }
 function toIsoDate(date: Date) { return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`; }
+async function withFallback<T>(query: PromiseLike<T>, fallback: T): Promise<T> {
+  try { return await query; } catch (error) { console.error("Profile supplementary data query failed", error); return fallback; }
+}
 
 export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankingHref: string }) {
   const db = getDb();
   const activityStart = new Date(Date.now() - 370 * 86400000);
-  const dayExpression = sql<string>`to_char(${learningActivity.createdAt} AT TIME ZONE ${user.timeZone}, 'YYYY-MM-DD')`;
   const [data, courseCount, activity, projects, recentPosts] = await Promise.all([
     getPersonalRecords(user.id, user.timeZone),
     user.role === "user"
@@ -21,11 +23,11 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
       : user.role === "volunteer"
         ? db.select({ value: sql<number>`count(*)::int` }).from(courses).where(eq(courses.submittedById, user.id))
         : db.select({ value: sql<number>`count(*)::int` }).from(courses),
-    db.select({ day: dayExpression, xp: sql<number>`sum(${learningActivity.xpEarned})::int` }).from(learningActivity).where(and(eq(learningActivity.userId, user.id), gte(learningActivity.createdAt, activityStart))).groupBy(dayExpression),
+    withFallback(db.select({ createdAt: learningActivity.createdAt, xp: learningActivity.xpEarned }).from(learningActivity).where(and(eq(learningActivity.userId, user.id), gte(learningActivity.createdAt, activityStart))), [] as { createdAt: Date; xp: number }[]),
     user.role === "user"
-      ? db.select({ id: courses.id, title: courses.title, level: courses.level, progress: enrollments.progress }).from(enrollments).innerJoin(courses, eq(enrollments.courseId, courses.id)).where(eq(enrollments.userId, user.id)).orderBy(desc(enrollments.lastWatchedAt)).limit(4)
-      : db.select({ id: courses.id, title: courses.title, level: courses.level, progress: sql<number>`0` }).from(courses).where(eq(courses.submittedById, user.id)).orderBy(desc(courses.createdAt)).limit(4),
-    db.select({ id: posts.id, title: posts.title, summary: posts.summary, createdAt: posts.createdAt }).from(posts).where(and(eq(posts.authorId, user.id), eq(posts.isPublished, true))).orderBy(desc(posts.createdAt)).limit(3),
+      ? withFallback(db.select({ id: courses.id, title: courses.title, level: courses.level, progress: enrollments.progress }).from(enrollments).innerJoin(courses, eq(enrollments.courseId, courses.id)).where(eq(enrollments.userId, user.id)).orderBy(desc(enrollments.lastWatchedAt)).limit(4), [] as { id: string; title: string; level: string; progress: number }[])
+      : withFallback(db.select({ id: courses.id, title: courses.title, level: courses.level, progress: sql<number>`0` }).from(courses).where(eq(courses.submittedById, user.id)).orderBy(desc(courses.createdAt)).limit(4), [] as { id: string; title: string; level: string; progress: number }[]),
+    withFallback(db.select({ id: posts.id, title: posts.title, summary: posts.summary, createdAt: posts.createdAt }).from(posts).where(and(eq(posts.authorId, user.id), eq(posts.isPublished, true))).orderBy(desc(posts.createdAt)).limit(3), [] as { id: string; title: string; summary: string; createdAt: Date }[]),
   ]);
   const badgesEarned = data.badges.filter((badge) => badge.earned).length;
   const dateFormatter = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -34,7 +36,13 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
   const weekday = (todayDate.getUTCDay() + 6) % 7;
   const gridStart = new Date(todayDate);
   gridStart.setUTCDate(gridStart.getUTCDate() - weekday - 52 * 7);
-  const activityByDate = new Map(activity.map((item) => [item.day, Number(item.xp ?? 0)]));
+  const activityByDate = new Map<string, number>();
+  const activityDateFormatter = new Intl.DateTimeFormat("en", { timeZone: user.timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+  for (const item of activity) {
+    const parts = Object.fromEntries(activityDateFormatter.formatToParts(item.createdAt).map(({ type, value }) => [type, value]));
+    const day = `${parts.year}-${parts.month}-${parts.day}`;
+    activityByDate.set(day, (activityByDate.get(day) ?? 0) + Number(item.xp ?? 0));
+  }
   const heatmap = Array.from({ length: 53 * 7 }, (_, index) => {
     const date = new Date(gridStart);
     date.setUTCDate(gridStart.getUTCDate() + index);
@@ -43,7 +51,7 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
     return { key, xp, date, future: key > today };
   });
   const yearStart = `${today.slice(0, 4)}-01-01`;
-  const activeDaysThisYear = activity.filter(({ day }) => day >= yearStart && day <= today && Number(activityByDate.get(day) ?? 0) > 0).length;
+  const activeDaysThisYear = [...activityByDate].filter(([day, xp]) => day >= yearStart && day <= today && xp > 0).length;
   const joinedDate = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(user.createdAt);
   const roleTitle = user.careerResult || "Not set";
   const profileRoot = user.role === "user" ? "/app/dashboard" : user.role === "volunteer" ? "/volunteer" : "/admin";
