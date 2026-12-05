@@ -1347,6 +1347,51 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 @media (max-width: 680px) {
   .user-dashboard-theme .profile-reference-layout { grid-template-columns: minmax(0, 1fr); }
 }
+.user-dashboard-theme .profile-reference-page :is(.profile-log-link, .profile-achievements-button, .profile-add-project, .profile-add-skill, .profile-project-form-actions button[type="submit"], .profile-skill-form button[type="submit"]) {
+  border: 1px solid #6de5aa;
+  border-radius: 2px;
+  background: #43cd8f;
+  color: #071b13;
+  box-shadow: 0 3px 0 #18805c;
+  font-family: var(--font-pixel), var(--font-mono), monospace;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: none;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+.user-dashboard-theme .profile-reference-page :is(.profile-outline-link, .profile-border-link, .profile-project-form-actions button:not([type="submit"]), .profile-skill-form button:not([type="submit"])) {
+  border: 1px solid #42c990;
+  border-radius: 2px;
+  background: #0e211d;
+  color: #9af0c4;
+  box-shadow: 0 3px 0 #174d3b;
+  font-family: var(--font-pixel), var(--font-mono), monospace;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+.user-dashboard-theme .profile-reference-page .profile-reference-cover :is(.profile-share-button, .profile-settings-button) {
+  border: 1px solid #48d59a !important;
+  border-radius: 2px !important;
+  background: #0e211d !important;
+  color: #a5f6ce !important;
+  box-shadow: 0 3px 0 #174d3b !important;
+  font-family: var(--font-pixel), var(--font-mono), monospace !important;
+  font-size: 10px !important;
+}
+.user-dashboard-theme .profile-reference-page :is(.profile-skill-chip button, .profile-project-remove) {
+  border: 1px solid #42c990;
+  border-radius: 2px;
+  background: #0e211d;
+  color: #9af0c4;
+  box-shadow: 0 2px 0 #174d3b;
+  font-family: var(--font-pixel), var(--font-mono), monospace;
+}
+.user-dashboard-theme .profile-reference-page :is(.profile-log-link, .profile-achievements-button, .profile-add-project, .profile-add-skill, .profile-outline-link, .profile-border-link, .profile-reference-cover .profile-share-button, .profile-reference-cover .profile-settings-button, .profile-project-form-actions button, .profile-skill-form button):hover { filter: brightness(1.12); transform: translateY(-1px); }
+.user-dashboard-theme .profile-reference-page :is(.profile-log-link, .profile-achievements-button, .profile-add-project, .profile-add-skill, .profile-outline-link, .profile-border-link, .profile-reference-cover .profile-share-button, .profile-reference-cover .profile-settings-button, .profile-project-form-actions button, .profile-skill-form button):active { transform: translateY(2px); box-shadow: 0 1px 0 #174d3b; }
+.user-dashboard-theme .profile-reference-page :is(.profile-project-form-actions button, .profile-skill-form button):disabled { cursor: wait; filter: grayscale(.35); opacity: .7; }
 .user-dashboard-theme .chat-thread { width: min(100%, 1180px); min-width: 0; gap: 14px; margin: 0 auto; }
 .user-dashboard-theme .chat-thread-header .eyebrow { margin: 0 0 7px; }
 .user-dashboard-theme .chat-opening { margin: 0; padding: 14px 18px; border-color: #304969; border-radius: 6px; background: #101c30; color: #edf4ff; font-size: 14px; line-height: 1.55; }
