@@ -93,11 +93,13 @@ const roleSkills = {
 const roleReasons = { analytics: "Your answers show you enjoy turning evidence and data into useful conclusions.", design: "Your answers point to a strong interest in people, usability, and thoughtful experiences.", frontend: "You’re drawn to visible, interactive products and making them work well for users.", software: "You seem energized by building, debugging, and shipping working software.", backend: "You show interest in the systems, APIs, and data that make products run.", security: "Your answers suggest curiosity about risks, investigation, and protecting systems.", cloud: "You value reliable services, automation, and the infrastructure behind products.", leadership: "You enjoy aligning people and goals to deliver useful technology.", consulting: "You appear comfortable connecting user or business needs with technical solutions.", support: "You’re motivated by diagnosing problems and helping people get unstuck.", communication: "You value explaining ideas and helping people understand or adopt technology.", qa: "You notice edge cases and care about dependable, high-quality software.", ai: "You’re curious about models, intelligent tools, and using data to build new capabilities.", hardware: "You’re interested in technology that connects software to devices and networks.", environment: "You want technology to help understand or improve the natural and built environment.", health: "You’re interested in technology that supports people’s health and inclusive access.", education: "You’re interested in helping people learn through clear content and useful technology." };
 
 export function scoreCareerQuiz(answers) {
+  const activeQuestions = questions.slice(0, Math.min(answers.length, questions.length));
+  const completionCount = activeQuestions.length;
   const categoryScores = Object.fromEntries(Object.keys(clusterLabels).map((cluster) => [cluster, 0]));
   const categoryPossible = Object.fromEntries(Object.keys(clusterLabels).map((cluster) => [cluster, 0]));
   const rolePoints = Object.fromEntries(careerRoles.map(({ name }) => [name, 0]));
   const rolePossible = Object.fromEntries(careerRoles.map(({ name }) => [name, 0]));
-  questions.forEach((question, index) => {
+  activeQuestions.forEach((question, index) => {
     const selectedLetters = Array.isArray(answers[index]) ? answers[index] : [answers[index]];
     const selected = question.options.filter((option) => selectedLetters.includes(option.letter));
     for (const cluster of Object.keys(clusterLabels)) {
@@ -125,7 +127,8 @@ export function scoreCareerQuiz(answers) {
   const goal = answers[26];
   const hours = answers[27];
   const existingSkillLabels = { A: "HTML, CSS, JavaScript, or React", B: "Python, SQL, Excel, or data analysis", C: "UI/UX design tools and wireframing", D: "Backend, APIs, databases, Git, or deployment", E: "Networking, Linux, cloud, or security basics", F: "Planning, documentation, research, presentation, or coordination" };
-  return { primaryRole: rankedRoles[0], alternatives: rankedRoles.slice(1, 5), categoryScores, strengths: topClusters, existingSkills: (Array.isArray(answers[2]) ? answers[2] : []).filter((letter) => letter !== "G").map((letter) => existingSkillLabels[letter]).filter(Boolean), goal, weeklyHours: hours, identity: answers[29], answers: Object.fromEntries(questions.map((question, index) => [question.number, answers[index]])) };
+  const depthLabel = completionCount === 12 ? "Quick Discovery" : completionCount === 24 ? "Deep Discovery" : "Complete Discovery";
+  return { primaryRole: rankedRoles[0], alternatives: rankedRoles.slice(1, 5), categoryScores, strengths: topClusters, existingSkills: (Array.isArray(answers[2]) ? answers[2] : []).filter((letter) => letter !== "G").map((letter) => existingSkillLabels[letter]).filter(Boolean), goal, weeklyHours: hours, identity: answers[29], completionCount, depthLabel, answers: Object.fromEntries(activeQuestions.map((question, index) => [question.number, answers[index]])) };
 }
 
 export function buildThreeMonthPlan(result) {

@@ -6,6 +6,7 @@ import { ShareProfileButton } from "@/components/share-profile-button";
 import { ProfileEditModal } from "@/components/profile-edit-modal";
 import { ProfileProjectManager } from "@/components/profile-project-manager";
 import { ProfileSkillManager } from "@/components/profile-skill-manager";
+import { QuizResumeProfileCard } from "@/components/quiz-resume-profile-card";
 import { getPersonalRecords, localDateInTimeZone, records } from "@/lib/records";
 import type { AppUser } from "@/lib/session";
 
@@ -88,6 +89,7 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
       </main>
 
       <aside className="profile-reference-sidebar">
+        {user.role === "user" && <QuizResumeProfileCard />}
         <section className="profile-sidebar-card profile-stats-card"><div className="profile-sidebar-user"><strong>{initials(user.name)}</strong><span>{user.name}</span><small>{roleTitle} · {user.role.toUpperCase()}</small></div><div className="profile-sidebar-stat"><span>✦ &nbsp;Total XP</span><strong>{user.xp.toLocaleString()} XP</strong></div><div className="profile-sidebar-stat"><span>⌖ &nbsp;Career role</span><strong>{roleTitle}</strong></div><div className="profile-sidebar-stat"><span>🔥 &nbsp;Day streak</span><strong>{data.currentDays} days</strong></div><div className="profile-earned-badges"><div><span>🏅 &nbsp;Earned badges</span><strong>{badgesEarned}</strong></div>{earnedBadges.length ? <div className="profile-earned-medals">{earnedBadges.map(({ record }) => <span key={record[0]} title={record[1]}>{record[3]}</span>)}</div> : <p>Keep learning to earn your first badge.</p>}</div><Link className="profile-achievements-button" href={user.role === "user" ? "/app/dashboard/achievements" : rankingHref}>View achievements →</Link></section>
         <section className="profile-sidebar-card profile-skills-card"><span className="profile-section-kicker">SKILLS</span><h2>Your toolkit</h2><p>Choose skills you’re practicing and show them on your profile.</p><ProfileSkillManager initialSkills={user.profileSkills ?? []} /><ProfileEditModal name={user.name} bio={user.bio} email={user.email} role={user.role} avatarUrl={user.avatarUrl} backgroundUrl={user.backgroundUrl} triggerLabel="Edit profile →" />{user.role === "user" && <Link className="profile-border-link" href="/app/dashboard/products">Customize profile look →</Link>}</section>
       </aside>
