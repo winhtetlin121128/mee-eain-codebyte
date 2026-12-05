@@ -1392,6 +1392,48 @@ dialog.admin-resource-modal { position: fixed; inset: 0; margin: auto; width: mi
 .user-dashboard-theme .profile-reference-page :is(.profile-log-link, .profile-achievements-button, .profile-add-project, .profile-add-skill, .profile-outline-link, .profile-border-link, .profile-reference-cover .profile-share-button, .profile-reference-cover .profile-settings-button, .profile-project-form-actions button, .profile-skill-form button):hover { filter: brightness(1.12); transform: translateY(-1px); }
 .user-dashboard-theme .profile-reference-page :is(.profile-log-link, .profile-achievements-button, .profile-add-project, .profile-add-skill, .profile-outline-link, .profile-border-link, .profile-reference-cover .profile-share-button, .profile-reference-cover .profile-settings-button, .profile-project-form-actions button, .profile-skill-form button):active { transform: translateY(2px); box-shadow: 0 1px 0 #174d3b; }
 .user-dashboard-theme .profile-reference-page :is(.profile-project-form-actions button, .profile-skill-form button):disabled { cursor: wait; filter: grayscale(.35); opacity: .7; }
+.user-dashboard-theme .profile-reference-page .profile-identity-card { background-color: #191419; border-bottom-color: #654a39; color: #f1e5d5; }
+.user-dashboard-theme .profile-reference-page .profile-identity-card h1 { color: #fff0d7; }
+.user-dashboard-theme .profile-reference-page :is(.profile-identity-actions, .profile-social-stats) { color: #d4b99d; }
+.user-dashboard-theme .profile-reference-page .profile-social-stats strong { color: #ffe2ac; }
+.user-dashboard-theme .profile-reference-page .profile-handle { color: #e6ad73; }
+.user-dashboard-theme .profile-reference-page .profile-bio { color: #e6d6c4; }
+.user-dashboard-theme .profile-reference-page .profile-social-stats .profile-joined { color: #b79b80; }
+.user-dashboard-theme .profile-reference-page .profile-section-tabs { border-bottom-color: #5e4738; color: #d5bea7; }
+.user-dashboard-theme .profile-reference-page .profile-section-tabs a:hover, .user-dashboard-theme .profile-reference-page .profile-section-tabs a.active { border-bottom-color: #f4b64f; color: #fff0d8; }
+.user-dashboard-theme .profile-reference-page :is(.profile-activity-card, .profile-content-section, .profile-sidebar-card) { border-color: #594537; background-color: #171419; color: #f0e3d1; box-shadow: 0 9px 25px #0003; }
+.user-dashboard-theme .profile-reference-page :is(.profile-section-heading h2, .profile-skills-card h2) { color: #fff0d8; }
+.user-dashboard-theme .profile-reference-page .profile-section-kicker { color: #ffc66a; }
+.user-dashboard-theme .profile-reference-page .profile-section-heading p { color: #d3bda4; }
+.user-dashboard-theme .profile-reference-page .profile-section-heading p strong { color: #ffd06f; }
+.user-dashboard-theme .profile-reference-page :is(.profile-sidebar-user, .profile-sidebar-stat) { color: #ead7bf; }
+.user-dashboard-theme .profile-reference-page :is(.profile-sidebar-user small, .profile-sidebar-stat span) { color: #c1a78e; }
+.user-dashboard-theme .profile-reference-page .profile-sidebar-stat { border-top-color: #523f34; }
+.user-dashboard-theme .profile-reference-page .profile-sidebar-stat strong, .user-dashboard-theme .profile-reference-page .profile-earned-badges > div:first-child strong { color: #ffd06f; }
+.user-dashboard-theme .profile-reference-page .profile-earned-badges { border-color: #805a35; background: linear-gradient(135deg, #302017, #1b1718); }
+.user-dashboard-theme .profile-reference-page .profile-earned-badges > div:first-child { color: #ead7bf; }
+.user-dashboard-theme .profile-reference-page .profile-earned-medals span { border-color: #936d3b; background: radial-gradient(circle, #72512a, #241b18 68%); }
+.user-dashboard-theme .profile-reference-page .profile-earned-badges p { color: #c6ad92; }
+.user-dashboard-theme .profile-reference-page .profile-heatmap-day { border-color: #493b34; background: #241b1a; }
+.user-dashboard-theme .profile-reference-page .profile-heatmap-day.level-1, .user-dashboard-theme .profile-reference-page .profile-heatmap-legend .level-1 { border-color: #895228; background: #9a5c2d; }
+.user-dashboard-theme .profile-reference-page .profile-heatmap-day.level-2, .user-dashboard-theme .profile-reference-page .profile-heatmap-legend .level-2 { border-color: #b66b32; background: #c87836; }
+.user-dashboard-theme .profile-reference-page .profile-heatmap-day.level-3, .user-dashboard-theme .profile-reference-page .profile-heatmap-legend .level-3 { border-color: #d79538; background: #e6a83c; }
+.user-dashboard-theme .profile-reference-page .profile-heatmap-day.level-4, .user-dashboard-theme .profile-reference-page .profile-heatmap-legend .level-4 { border-color: #ffe078; background: #ffd15a; }
+.user-dashboard-theme .profile-reference-page .profile-heatmap-legend { color: #c5ad93; }
+.user-dashboard-theme .profile-reference-page :is(.profile-project-card, .profile-post-card) { border-color: #604a3a; background: #19161a; }
+.user-dashboard-theme .profile-reference-page .profile-project-card:hover { border-color: #e3a342; }
+.user-dashboard-theme .profile-reference-page .profile-project-icon { border-color: #9a6e3b; color: #ffc15d; }
+.user-dashboard-theme .profile-reference-page .profile-project-card strong, .user-dashboard-theme .profile-reference-page .profile-post-card h3 { color: #fff0d8; }
+.user-dashboard-theme .profile-reference-page :is(.profile-project-card small, .profile-post-card p, .profile-empty-note) { color: #c3ad95; }
+.user-dashboard-theme .profile-reference-page .profile-project-progress { background: #49372d; }
+.user-dashboard-theme .profile-reference-page .profile-project-progress i { background: #e9a744; }
+.user-dashboard-theme .profile-reference-page .profile-post-card > span { color: #ffc66b; }
+.user-dashboard-theme .profile-reference-page :is(.profile-skills-card p, .profile-skill-chip) { color: #ead7bf; }
+.user-dashboard-theme .profile-reference-page .profile-skill-chip { border-color: #77583c; background: #241b19; }
+.user-dashboard-theme .profile-reference-page :is(.profile-log-link, .profile-achievements-button, .profile-add-project, .profile-add-skill, .profile-project-form-actions button[type="submit"], .profile-skill-form button[type="submit"]) { border-color: #ffd27c; background: #e9a744; color: #28180b; box-shadow: 0 3px 0 #96571e; }
+.user-dashboard-theme .profile-reference-page :is(.profile-outline-link, .profile-border-link, .profile-project-form-actions button:not([type="submit"]), .profile-skill-form button:not([type="submit"])) { border-color: #c88743; background: #2a1e1a; color: #ffdda9; box-shadow: 0 3px 0 #68401e; }
+.user-dashboard-theme .profile-reference-page .profile-reference-cover :is(.profile-share-button, .profile-settings-button) { border-color: #ffd27c !important; background: #2a1e1a !important; color: #ffe1ad !important; box-shadow: 0 3px 0 #68401e !important; }
+.user-dashboard-theme .profile-reference-page :is(.profile-skill-chip button, .profile-project-remove) { border-color: #bd7e3d; background: #2a1e1a; color: #ffdda9; box-shadow: 0 2px 0 #68401e; }
 .user-dashboard-theme .chat-thread { width: min(100%, 1180px); min-width: 0; gap: 14px; margin: 0 auto; }
 .user-dashboard-theme .chat-thread-header .eyebrow { margin: 0 0 7px; }
 .user-dashboard-theme .chat-opening { margin: 0; padding: 14px 18px; border-color: #304969; border-radius: 6px; background: #101c30; color: #edf4ff; font-size: 14px; line-height: 1.55; }
