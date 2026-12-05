@@ -1,10 +1,20 @@
 "use client";
 
+import { authClient } from "@/lib/auth/client";
+
 type AppSessionResponse = { redirectTo?: string; error?: string };
 
 let pendingSessionHandoff: Promise<string> | null = null;
 
 async function createAppSession() {
+  // On OAuth callbacks Neon puts a one-time verifier in the URL. The browser
+  // SDK exchanges it for a session cookie; the server handoff below depends on
+  // that cookie being established first.
+  const { data: neonSession, error: neonSessionError } = await authClient.getSession();
+  if (neonSessionError || !neonSession?.user) {
+    throw new Error(neonSessionError?.message || "No active Neon Auth session was found. Please try signing in again.");
+  }
+
   let response: Response;
   try {
     response = await fetch("/api/auth/session", {
