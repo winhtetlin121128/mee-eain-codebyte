@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buildThreeMonthPlan, questions, scoreCareerQuiz } from "../data/quizData";
 import { saveCareerDiscoveryResult } from "@/lib/actions/user";
+import { CareerRoadmapView } from "@/components/career-roadmap-view";
 
 const PROGRESS_KEY = "mee_eain_quiz_progress";
 const AUTH_KEY = "mee_eain_auth_user";
@@ -22,7 +23,8 @@ function HomeMascot() {
   return <div className="home-hero-cat cd-mascot" role="img" aria-label="Mee-Eain’s flying lantern cat mascot">{Array.from({ length: 9 }, (_, index) => <img className="home-hero-cat-frame" key={index} src={`/lantern-cat/lantern-cat-frame-${String(index + 1).padStart(2, "0")}.png`} alt="" aria-hidden="true" style={{ animationDelay: `${index * -0.11}s` }} />)}</div>;
 }
 
-export default function CareerQuiz() {
+/** @param {{ courses?: import("@/lib/matchStepResources").RoadmapCourse[], books?: import("@/lib/matchStepResources").RoadmapBook[], completedCourseIds?: string[] }} [props] */
+export default function CareerQuiz({ courses = [], books = [], completedCourseIds = [] } = {}) {
   const router = useRouter();
   const [answers, setAnswers] = useState(emptyAnswers);
   const [step, setStep] = useState(0);
@@ -34,6 +36,14 @@ export default function CareerQuiz() {
   const [message, setMessage] = useState("");
   const current = questions[step];
   const plan = result ? buildThreeMonthPlan(result) : null;
+
+  useEffect(() => {
+    if (!result) return;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(PROFILE_KEY) || "{}");
+      window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...saved, careerResult: result.primaryRole.name, topCareer: result.primaryRole.name, selectedCareer: result.primaryRole.name, quizResult: result, answers: result.answers, completionCount: result.completionCount, updatedAt: new Date().toISOString() }));
+    } catch { /* The roadmap remains usable in this session without persistence. */ }
+  }, [result]);
 
   useEffect(() => {
     try {
@@ -236,11 +246,12 @@ export default function CareerQuiz() {
 
   if (result) return <main className="career-discovery">{styles}<section className="cd-shell" aria-labelledby="cd-result-heading"><p className="cd-kicker">Career Discovery · Your report</p><h1 className="cd-heading" id="cd-result-heading">Your best-fit path</h1><span className="cd-depth-badge">Based on <strong>{result.completionCount}/30 {result.depthLabel}</strong></span><h2 className="cd-role-title">{result.primaryRole.name}</h2><span className="cd-match">{result.primaryRole.matchPercent}% match</span><p className="cd-result-reason">{result.primaryRole.reason}{result.goal ? ` Your goal of ${result.goal === "A" ? "landing a role" : result.goal === "B" ? "building practical skills" : result.goal === "C" ? "pursuing specialized training" : "exploring career options"} shaped this recommendation.` : " Answer the remaining questions to personalize your career plan further."}</p>
     <section className="cd-section"><h2>Core skills to master</h2><div className="cd-chips">{result.primaryRole.skills.map((skill) => <span className="cd-chip" key={skill}>{skill}</span>)}</div></section>
+    <section className="cd-section" aria-label="Your interactive career roadmap"><h2>Your job-ready roadmap</h2><p className="cd-note">Your result has been saved on this device. Mark quests complete as you build your skills; this path will also appear on your profile.</p><CareerRoadmapView careerName={result.primaryRole.name} quizResult={result} alternatives={result.alternatives.map((role) => role.name)} courses={courses} books={books} completedCourseIds={completedCourseIds}/></section>
     <section className="cd-section"><h2>Top 4 alternative career roles</h2><div className="cd-role-grid">{result.alternatives.map((role) => <article className="cd-role-card" key={role.name}><strong>{role.name}<small>{role.matchPercent}%</small></strong><p>{role.reason}</p></article>)}</div></section>
     <section className="cd-section"><h2>Identified strengths</h2><ul className="cd-list">{result.strengths.map((strength) => <li key={strength}>{strength}</li>)}</ul><h2 style={{ marginTop: 18 }}>Skills you already have</h2>{result.existingSkills.length ? <ul className="cd-list">{result.existingSkills.map((skill) => <li key={skill}>{skill}</li>)}</ul> : <p className="cd-note">You marked that you’re still learning. Your next skills are a good place to start.</p>}<h2 style={{ marginTop: 18 }}>Recommended next skills to learn</h2><ul className="cd-list">{result.primaryRole.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></section>
     {result.completionCount === questions.length ? <><section className="cd-section"><h2>Your 3-month plan · about {plan.weeklyHours} hours each week</h2><div className="cd-plan-grid">{plan.months.map((month) => <article className="cd-plan-card" key={month.month}><h3>Month {month.month}</h3><p>{month.focus}</p><p><b>Deliverable:</b> {month.deliverable}</p></article>)}</div></section><p className="cd-note">Your plan is shaped around your goal: {plan.goal}. Adjust the weekly pace as needed.</p></> : <p className="cd-note">Complete the remaining questions to unlock a study plan tailored to your goal and weekly learning time.</p>}
     {result.completionCount < questions.length && <section className="cd-section cd-finish-later"><h2>Want to answer the rest later?</h2><p className="cd-note">Your discovery is ready to save now. Your progress is kept on this device, so you can return and finish the unanswered questions whenever you’re ready.</p><button className="cd-button" onClick={resumeRemaining} disabled={saving}>Continue unanswered questions →</button></section>}
-    <div className="cd-result-actions"><button className="cd-button cd-primary" onClick={saveAndContinue} disabled={saving || saved}>{saving ? "Saving profile…" : saved ? "Saved" : "Save & Continue to Profile"}</button><button className="cd-button" onClick={retake} disabled={saving}>Retake Quiz</button></div>{message && <p className="cd-status" role="status">{message}</p>}</section></main>;
+    <div className="cd-result-actions"><button className="cd-button cd-primary" onClick={saveAndContinue} disabled={saving || saved}>{saving ? "Saving profile…" : saved ? "Saved" : "Save & Open in Profile →"}</button><button className="cd-button" onClick={retake} disabled={saving}>Retake Quiz</button></div>{message && <p className="cd-status" role="status">{message}</p>}</section></main>;
 
   return <main className="career-discovery">{styles}<section className="cd-shell" aria-labelledby="cd-heading"><QuizProgress count={step + 1} /><button className="cd-button cd-dev" type="button" onClick={demoFill} hidden={!isDevelopment}>Demo Auto-Fill (Dev Only)</button><p className="cd-kicker">Mee-Eain · Career discovery</p><h1 className="cd-heading" id="cd-heading">Find a tech career that fits you</h1><p className="cd-copy">Answer 30 questions to explore your strengths, career matches, and a practical three-month learning plan.</p><h2 className="cd-question">{current.text}</h2>{current.multiSelect && <p className="cd-multi-note">Choose up to {current.maxSelections} options.</p>}<div className="cd-options" role={current.multiSelect ? "group" : "radiogroup"} aria-label={`Question ${current.number} options`}>{current.options.map((option) => { const checked = current.multiSelect ? answers[step].includes(option.letter) : answers[step] === option.letter; return <label className="cd-option" data-selected={checked} key={option.letter}><input type={current.multiSelect ? "checkbox" : "radio"} name={`career-question-${current.number}`} value={option.letter} checked={checked} onChange={() => chooseAnswer(option.letter)} /><span className="cd-letter">{option.letter}</span><span className="cd-option-text">{option.text}</span></label>; })}</div><div className="cd-actions"><div className="cd-action-group"><button className="cd-button" onClick={() => { const previous = Math.max(0, step - 1); setStep(previous); persistProgress(answers, previous); }} disabled={step === 0}>← Back</button><button className="cd-button" onClick={jumpToUnanswered}>Jump to unanswered</button></div><div className="cd-action-group"><button className="cd-button cd-primary" onClick={next}>{step === 29 ? "See my results →" : "Next →"}</button></div></div>{message && <p className="cd-status" role="status">{message}</p>}<p className="cd-note">Your answers save automatically on this device. You can return to this quiz later.</p></section></main>;
 }

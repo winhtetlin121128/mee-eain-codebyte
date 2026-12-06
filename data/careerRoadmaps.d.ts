@@ -1,0 +1,20 @@
+export type RoadmapFallbackResource = { id: string; type: "practice" | "documentation" | "video"; title: string; description?: string; url?: string };
+export type RoadmapStep = {
+  id: string;
+  stepNumber: number;
+  stageNumber: number;
+  stageTitle: string;
+  title: string;
+  description: string;
+  estimatedDuration: string;
+  skills: string[];
+  milestoneCheck: string;
+  recommendedCourseSlugs: string[];
+  keywords: string[];
+  fallbackResources: RoadmapFallbackResource[];
+};
+export type CareerRoadmap = { slug: string; title: string; icon: string; aliases: string[]; stages: Array<{ stageNumber: number; stageTitle: string; steps: RoadmapStep[] }>; steps: RoadmapStep[] };
+export const careerRoadmaps: Record<string, CareerRoadmap>;
+export function getCareerRoadmap(careerName?: string): CareerRoadmap;
+export function slugify(value?: string): string;
+export const learningStageLabels: string[];
