@@ -1,0 +1,87 @@
+.roadmap { --roadmap-line: #293b59; width: 100%; margin: 28px 0; color: #edf4ff; }
+.command { position: relative; overflow: hidden; padding: clamp(18px, 3vw, 30px); border: 1px solid #30476a; border-radius: 8px; background: radial-gradient(ellipse at 92% 0, #173856 0, transparent 39%), linear-gradient(145deg, #111d31, #0b1120); box-shadow: 0 18px 44px #0003; }
+.command:before { position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #f1c85a, #4ade80, #69d9ff); content: ""; }
+.commandTop { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.role { display: flex; min-width: 0; align-items: center; gap: 15px; }
+.roleIcon { display: grid; width: 64px; height: 64px; flex: 0 0 64px; place-items: center; border: 1px solid #3c5675; border-radius: 8px; background: #0c1729; }
+.role h2 { margin: 4px 0; color: #f4f5fb; font-family: var(--font-pixel), var(--font-mono), monospace; font-size: clamp(14px, 2vw, 20px); font-weight: 400; letter-spacing: .02em; line-height: 1.7; text-transform: uppercase; }
+.kicker { margin: 0; color: #8ef0b0; font: 700 9px/1.6 var(--font-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.stagePill,.duration,.completePill,.upNextPill { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 5px 9px; border: 1px solid #745e2c; border-radius: 3px; background: #332b18; color: #ffe08b; font: 700 9px var(--font-mono), monospace; text-transform: uppercase; }
+.careerSwitcher { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 20px 0 0; }
+.careerSwitcher label { color: #9aabc3; font: 700 9px var(--font-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
+.careerSelect { max-width: min(100%, 420px); min-height: 36px; padding: 6px 30px 6px 9px; border: 1px solid #3c5675; border-radius: 4px; background: #0b1526; color: #f2f6fc; font: 600 11px var(--font-mono), monospace; }
+.progressBlock { margin-top: 22px; }
+.progressLabels { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: #b9c7db; font: 700 10px var(--font-mono), monospace; }
+.progressLabels strong { color: #8ef0b0; }
+.progressTrack { height: 11px; overflow: hidden; border: 1px solid #35506b; border-radius: 2px; background: #07101c; }
+.progressTrack span { display: block; height: 100%; background: linear-gradient(90deg, #4ade80, #56e0c0, #67d8ff); box-shadow: 0 0 15px #4ade8070; transition: width .55s cubic-bezier(.22,1,.36,1); }
+.stageTrack { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-top: 12px; }
+.stageTrack span { height: 3px; border-radius: 2px; background: #25354d; }
+.stageTrack span[data-active="true"] { background: #4ade80; box-shadow: 0 0 9px #4ade8077; }
+.stageLabel { margin: 7px 0 0; color: #94a8c3; font: 600 9px var(--font-mono), monospace; }
+.stageLabel strong { color: #83dfff; }
+.milestoneBanner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 16px 0; padding: 12px 15px; border: 1px solid #277b54; border-radius: 5px; background: linear-gradient(100deg, #10251d, #111d31); color: #dbffeb; }
+.mascot { position: relative !important; top: auto !important; left: auto !important; width: 62px !important; height: 52px !important; flex: 0 0 62px; margin: 0 !important; transform: none !important; filter: drop-shadow(0 4px 10px #0008); }
+.mascotCopy strong { display: block; color: #a2ffc2; font: 700 10px var(--font-mono), monospace; text-transform: uppercase; }
+.mascotCopy span { display: block; margin-top: 4px; color: #c5d3e4; font-size: 12px; line-height: 1.5; }
+.dismiss { align-self: start; padding: 2px 6px; border: 0; background: transparent; color: #96b5a5; cursor: pointer; }
+.timeline { position: relative; display: grid; gap: 0; margin-top: 20px; }
+.timeline:before { position: absolute; top: 27px; bottom: 38px; left: 20px; width: 2px; background: linear-gradient(#4ade80, #54d8ff 34%, var(--roadmap-line) 75%); box-shadow: 0 0 10px #4ade8035; content: ""; }
+.stage { position: relative; z-index: 1; display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 10px; padding: 0 0 18px; }
+.stageNode { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #526480; border-radius: 50%; background: #111b2c; color: #b7c7de; font: 800 12px var(--font-mono), monospace; }
+.stageNode[data-complete="true"] { border-color: #4ade80; background: #123c2b; color: #afffca; box-shadow: 0 0 17px #4ade8050; }
+.stageNode[data-current="true"] { border-color: #ffe08b; background: #392f19; color: #ffe08b; box-shadow: 0 0 18px #ffd46c50; }
+.stageContent { min-width: 0; padding: 10px 0 0; }
+.stageHeading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.stageHeading h3 { margin: 0; color: #dbe9fa; font: 700 11px var(--font-mono), monospace; letter-spacing: .02em; }
+.stageHeading small { color: #8499b5; font: 600 9px var(--font-mono), monospace; }
+.steps { display: grid; gap: 10px; }
+.stepCard { min-width: 0; padding: 13px; border: 1px solid #263a59; border-radius: 5px; background: linear-gradient(140deg,#0e192b,#0b1321); transition: border-color .18s, box-shadow .18s, opacity .18s, transform .18s; }
+.stepCard[data-state="completed"] { border-color: #278653; background: linear-gradient(130deg,#10281f,#0d1928); box-shadow: inset 3px 0 #4ade80, 0 0 14px #35e88413; }
+.stepCard[data-state="active"] { border-color: #8bd9e5; background: radial-gradient(ellipse at 100% 0,#183345 0,transparent 48%),linear-gradient(140deg,#15263a,#0d1728); box-shadow: 0 0 0 1px #f1c85a40, 0 0 22px #55e0cf1b; }
+.stepCard[data-state="upcoming"] { opacity: .85; }
+.stepHeader { display: grid; grid-template-columns: 30px minmax(0,1fr) auto; align-items: start; gap: 10px; }
+.stepNumber { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #405875; border-radius: 4px; background: #121f33; color: #8bd9ff; font: 800 10px var(--font-mono), monospace; }
+.stepCard[data-state="completed"] .stepNumber { border-color: #4ade80; background: #4ade80; color: #07190e; }
+.stepName { min-width: 0; }
+.stepName h4 { margin: 1px 0 4px; color: #f1f5fb; font: 700 11px/1.6 var(--font-mono), monospace; }
+.stepName p { margin: 0; color: #aabbd1; font-size: 12px; line-height: 1.55; }
+.stepMeta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.duration { border-color: #425674; border-radius: 2px; background: #131e30; color: #a7b9d2; }
+.completePill { border-color: #247a50; background: #102d20; color: #87f0ad; }
+.upNextPill { border-color: #5d5437; background: #2e291a; color: #ffe08b; }
+.mascotRow { display: flex; align-items: center; gap: 8px; margin: 10px 0 0 38px; color: #a8f2c3; font: 700 9px var(--font-mono), monospace; }
+.mascotRow .mascot { width: 48px !important; height: 40px !important; flex-basis: 48px; }
+.stepDetails { margin: 12px 0 0 38px; border-top: 1px solid #273b57; }
+.stepDetails summary { padding: 9px 0 7px; color: #85dfff; cursor: pointer; font: 700 9px var(--font-mono), monospace; letter-spacing: .03em; list-style-position: inside; }
+.milestone { margin: 0 0 11px; padding: 9px 11px; border-left: 2px solid #eac65c; background: #181d27; color: #e9d695; font-size: 11px; line-height: 1.5; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; padding: 0; list-style: none; }
+.skills li { padding: 4px 7px; border: 1px solid #314661; border-radius: 2px; background: #101c2e; color: #9cc9e8; font: 600 9px var(--font-mono), monospace; }
+.toggle { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; gap: 7px; margin: 11px 0 0 38px; padding: 7px 12px; border: 1px solid #4ade80; border-radius: 3px; background: #173d2a; color: #b5ffcb; cursor: pointer; font: 700 9px var(--font-mono), monospace; text-transform: uppercase; transition: transform .15s, background .15s; }
+.toggle:hover { transform: translateY(-1px); background: #1c5035; }
+.toggle:focus-visible,.careerSelect:focus-visible,.dismiss:focus-visible { outline: 2px solid #67dfff; outline-offset: 3px; }
+.resources { display: grid; gap: 7px; padding-bottom: 4px; }
+.resourceCard { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr) auto; gap: 8px 10px; align-items: center; padding: 9px; border: 1px solid #2b405f; border-radius: 4px; background: #0b1423; }
+.resourceIdentity { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.courseMark { display: grid; width: 33px; height: 33px; flex: 0 0 33px; place-items: center; overflow: hidden; border: 1px solid #344b68; border-radius: 4px; background: #111d30; }
+.courseMark :global(.course-official-logo img) { width: 27px; height: 27px; object-fit: contain; }
+.resourceText { display: grid; min-width: 0; gap: 3px; }
+.resourceText strong { overflow: hidden; color: #eaf2ff; font: 700 9px/1.5 var(--font-mono), monospace; text-overflow: ellipsis; }
+.resourceText span { display: -webkit-box; overflow: hidden; color: #8fa4c0; font-size: 10px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.resourceFooter { display: flex; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 7px; }
+.formatPill { padding: 4px 6px; border: 1px solid #4b416e; border-radius: 2px; background: #211d37; color: #c6b4ff; font: 700 8px var(--font-mono), monospace; white-space: nowrap; }
+.formatPill[data-format="PDF Guide"],.formatPill[data-format="documentation"] { border-color: #315779; background: #14273b; color: #8cdbff; }
+.formatPill[data-format="practice"] { border-color: #386647; background: #12291d; color: #a7f2bb; }
+.studyButton { margin-left: auto; padding: 5px 8px; border: 1px solid #398c63; border-radius: 3px; background: #143423; color: #a4f9c2; font: 700 8px var(--font-mono), monospace; text-decoration: none; white-space: nowrap; }
+.studyButton:hover { background: #1a4b31; }
+.fallbackCard { grid-template-columns: 26px minmax(0,1fr) auto; }
+.fallbackIcon { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #435777; border-radius: 3px; color: #9fdfff; font-size: 12px; }
+.fallbackCard .formatPill { grid-column: 2; width: fit-content; }
+.fallbackCard .studyButton { grid-column: 3; grid-row: 1 / span 2; }
+.fallbackHint { margin: 3px 0 0; color: #e6ce81; font: 600 9px/1.5 var(--font-mono), monospace; }
+.empty { margin: 18px 0; padding: 22px; border: 1px dashed #445b7a; border-radius: 6px; background: #0e1929; color: #b8c7db; }
+.empty h3 { margin: 8px 0; color: #f2f5fb; font: 400 13px/1.7 var(--font-pixel), var(--font-mono), monospace; text-transform: uppercase; }
+.empty p { margin: 5px 0 14px; font-size: 12px; line-height: 1.6; }
+.empty a { display: inline-block; padding: 9px 12px; border: 1px solid #4ade80; border-radius: 3px; background: #173d2a; color: #b5ffcb; font: 700 9px var(--font-mono), monospace; text-decoration: none; }
+@media (max-width: 650px) { .commandTop { align-items: flex-start; flex-direction: column; gap: 10px; } .roleIcon { width: 54px; height: 54px; flex-basis: 54px; } .stepHeader { grid-template-columns: 26px minmax(0,1fr); } .stepNumber { width: 26px; height: 26px; } .stepMeta { grid-column: 2; justify-content: flex-start; } .stepDetails,.mascotRow,.toggle { margin-left: 0; } .milestoneBanner { grid-template-columns: auto 1fr auto; padding: 9px; } .progressLabels { font-size: 9px; } .resourceCard { grid-template-columns: minmax(0,1fr); } .resourceFooter { grid-column: 1; } .fallbackCard { grid-template-columns: 26px minmax(0,1fr); } .fallbackCard .formatPill { grid-column: 2; } .fallbackCard .studyButton { grid-column: 2; grid-row: auto; margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .progressTrack span,.stepCard,.toggle { transition: none; } }

@@ -7,8 +7,11 @@ import { ProfileEditModal } from "@/components/profile-edit-modal";
 import { ProfileProjectManager } from "@/components/profile-project-manager";
 import { ProfileSkillManager } from "@/components/profile-skill-manager";
 import { QuizResumeProfileCard } from "@/components/quiz-resume-profile-card";
+import { CareerRoadmapView } from "@/components/career-roadmap-view";
 import { getPersonalRecords, localDateInTimeZone, records } from "@/lib/records";
 import type { AppUser } from "@/lib/session";
+import { learningBooks } from "@/data/books";
+import { withLocalCareerCourses } from "@/lib/career-roadmap-catalog";
 
 function initials(name: string) { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "M"; }
 function toIsoDate(date: Date) { return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`; }
@@ -32,6 +35,10 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
       : withFallback(db.select({ id: courses.id, title: courses.title, level: courses.level, progress: sql<number>`0` }).from(courses).where(eq(courses.submittedById, user.id)).orderBy(desc(courses.createdAt)).limit(4), [] as { id: string; title: string; level: string; progress: number }[]),
     withFallback(db.select({ id: posts.id, title: posts.title, summary: posts.summary, createdAt: posts.createdAt }).from(posts).where(and(eq(posts.authorId, user.id), eq(posts.isPublished, true))).orderBy(desc(posts.createdAt)).limit(3), [] as { id: string; title: string; summary: string; createdAt: Date }[]),
   ]);
+  const [roadmapCourses, roadmapEnrollments] = user.role === "user" ? await Promise.all([
+    db.select({ id: courses.id, title: courses.title, description: courses.description, videoUrl: courses.videoUrl, imageUrl: courses.imageUrl, courseLogoUrl: courses.courseLogoUrl, techSlug: courses.techSlug, platformLogoUrl: courses.platformLogoUrl, platformDomain: courses.platformDomain }).from(courses).where(and(eq(courses.isPublished, true), eq(courses.isApproved, true))),
+    db.select({ courseId: enrollments.courseId, progress: enrollments.progress }).from(enrollments).where(eq(enrollments.userId, user.id)),
+  ]) : [[], []];
   const badgesEarned = data.badges.filter((badge) => badge.earned).length;
   const dateFormatter = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
   const today = localDateInTimeZone(user.timeZone);
@@ -79,7 +86,8 @@ export async function RoleProfile({ user, rankingHref }: { user: AppUser; rankin
           <p className="profile-bio">{user.bio || "Learning, sharing, and growing with the Mee-Eain community."}</p>
           <div className="profile-social-stats"><span><strong>{Number(courseCount[0]?.value ?? 0)}</strong> learning</span><span><strong>{recentPosts.length}</strong> posts</span><span><strong>✦ {user.xp.toLocaleString()}</strong> XP</span><span className="profile-joined">Joined {joinedDate}</span></div>
         </section>
-        <nav className="profile-section-tabs" aria-label="Profile sections"><a className="active" href="#overview">Overview</a><a href="#projects">Projects</a><a href="#posts">Posts</a></nav>
+        {user.role === "user" && <section id="career-roadmap" className="profile-content-section profile-roadmap-section"><div className="profile-section-heading"><div><span className="profile-section-kicker">YOUR NEXT LEVEL</span><h2>My Job-Ready Career Roadmap</h2><p>Track each skill quest, revisit your learning resources, and keep moving toward your next role.</p></div></div><CareerRoadmapView careerName={user.careerResult} courses={withLocalCareerCourses(roadmapCourses)} books={learningBooks} completedCourseIds={roadmapEnrollments.filter((item) => item.progress >= 100).map((item) => item.courseId)} /></section>}
+        <nav className="profile-section-tabs" aria-label="Profile sections"><a className="active" href="#overview">Overview</a><a href="#career-roadmap">Career roadmap</a><a href="#projects">Projects</a><a href="#posts">Posts</a></nav>
         <section id="overview" className="profile-activity-card">
           <div className="profile-section-heading"><div><span className="profile-section-kicker">YOUR LEARNING HISTORY</span><h2>Learning activity</h2><p><strong>{data.currentDays} days streak</strong><span> · {activeDaysThisYear} active days this year</span></p></div><Link className="profile-log-link" href="/app/dashboard/courses">Continue learning <span aria-hidden="true">✦</span></Link></div>
           <div className="profile-heatmap-wrap"><div className="profile-month-labels" aria-hidden="true">{Array.from({ length: 53 }, (_, week) => { const day = heatmap[week * 7]; return <span key={week}>{day && day.date.getUTCDate() <= 7 ? new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" }).format(day.date) : ""}</span>; })}</div><div className="profile-heatmap-content"><div className="profile-weekday-labels" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span></div><div className="profile-heatmap-grid" role="img" aria-label={`Learning activity over the past year: ${activity.filter((entry) => Number(entry.xp) > 0).length} active days`}>{heatmap.map(({ key, xp, date, future }) => <span key={key} className={`profile-heatmap-day level-${xp === 0 ? 0 : xp < 10 ? 1 : xp < 30 ? 2 : xp < 70 ? 3 : 4}${future ? " is-future" : ""}`} title={`${dateFormatter.format(date)}${xp ? ` · ${xp} XP` : " · No activity"}`} />)}</div></div><div className="profile-heatmap-legend"><span>Less</span><i className="level-0"/><i className="level-1"/><i className="level-2"/><i className="level-3"/><i className="level-4"/><span>More</span></div></div>
