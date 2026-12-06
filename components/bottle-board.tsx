@@ -49,6 +49,7 @@ export function BottleBoard({ bottles }: { bottles: LanternMessage[] }) {
     <section className="lantern-compose panel">
       <div className="lantern-sky" aria-label="Lanterns floating through a quiet night sky">
         <div className="lantern-sky-stars" aria-hidden="true" />
+        <div className="lantern-pixel-city" aria-hidden="true" />
         <div className="distant-lantern distant-lantern-one" aria-hidden="true"><LanternGlyph /></div>
         <div className="distant-lantern distant-lantern-two" aria-hidden="true"><LanternGlyph /></div>
         <div className="distant-lantern distant-lantern-three" aria-hidden="true"><LanternGlyph /></div>

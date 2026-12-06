@@ -7,7 +7,7 @@ import type { PostCategory } from "@/lib/types";
 
 export type ExplorePost = {
   id: string;
-  category: PostCategory;
+  category: PostCategory | "scholarship";
   title: string;
   summary: string;
   body: string;
@@ -16,14 +16,14 @@ export type ExplorePost = {
   link: string;
 };
 
-type ExploreFilter = "all" | Exclude<PostCategory, "announcement" | "volunteer">;
-const categories: ExploreFilter[] = ["all", "hackathon", "webinar", "event", "meetup", "internship"];
+type ExploreFilter = "all" | Exclude<PostCategory, "announcement" | "volunteer"> | "scholarship";
 
 export function Explore({ posts, variant = "default" }: { posts: ExplorePost[]; variant?: "default" | "landing" }) {
   const [category, setCategory] = useState<ExploreFilter>("all");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<ExplorePost | null>(null);
   const isLanding = variant === "landing";
+  const categories: ExploreFilter[] = ["all", "hackathon", "webinar", "event", "meetup", "internship", ...(posts.some((post) => post.category === "scholarship") ? ["scholarship" as const] : [])];
   const Title = isLanding ? "h2" : "h1";
   const filtered = useMemo(
     () => posts.filter((post) =>

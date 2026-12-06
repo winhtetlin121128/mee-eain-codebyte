@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { courses, enrollments, learningActivity, posts } from "@/db/schema";
+import { courses, enrollments, jobs, learningActivity, posts, scholarships } from "@/db/schema";
 import { requireRole } from "@/lib/guards";
 import { Explore } from "@/components/explore";
 import { CourseIcon } from "@/components/course-icon";
@@ -15,7 +15,7 @@ export default async function DashboardPage() {
   const db = getDb();
   const weekStart = mondayStartMyanmar();
   const activityStart = new Date(weekStart.getTime() - 77 * 24 * 60 * 60 * 1000);
-  const [learning, catalog, opportunities, activity, rankings, activeCourseCount] = await Promise.all([
+  const [learning, catalog, opportunities, activity, rankings, activeCourseCount, openJobs, openScholarships] = await Promise.all([
     db.select({ id: courses.id, title: courses.title, description: courses.description, level: courses.level, imageUrl: courses.imageUrl, videoUrl: courses.videoUrl, courseLogoUrl: courses.courseLogoUrl, techSlug: courses.techSlug, platformLogoUrl: courses.platformLogoUrl, platformDomain: courses.platformDomain, progress: enrollments.progress, lastWatchedAt: enrollments.lastWatchedAt })
       .from(enrollments).innerJoin(courses, eq(enrollments.courseId, courses.id))
       .where(and(eq(enrollments.userId, user.id), eq(courses.isPublished, true), eq(courses.isApproved, true)))
@@ -27,7 +27,14 @@ export default async function DashboardPage() {
     db.select({ createdAt: learningActivity.createdAt, studySeconds: learningActivity.studySeconds }).from(learningActivity).where(and(eq(learningActivity.userId, user.id), gte(learningActivity.createdAt, activityStart))),
     getRankings(),
     db.select({ count: sql<number>`count(*)::int` }).from(enrollments).innerJoin(courses, eq(enrollments.courseId, courses.id)).where(and(eq(enrollments.userId, user.id), eq(courses.isPublished, true), eq(courses.isApproved, true))),
+    db.select().from(jobs).where(eq(jobs.isOpen, true)).orderBy(desc(jobs.updatedAt)).limit(12),
+    db.select().from(scholarships).where(eq(scholarships.isOpen, true)).orderBy(desc(scholarships.featured), desc(scholarships.updatedAt)).limit(8),
   ]);
+  const explorePosts = [
+    ...opportunities.map((post) => ({ ...post, startsAt: post.startsAt })),
+    ...openJobs.filter((job) => job.applyUrl.startsWith("https://")).map((job) => ({ id: `job-${job.id}`, category: "internship" as const, title: job.title, summary: `${job.company} · ${job.type} · ${job.status}`, body: job.description, location: job.location, startsAt: null, link: job.applyUrl })),
+    ...openScholarships.map((scholarship) => ({ id: `scholarship-${scholarship.id}`, category: "scholarship" as const, title: scholarship.title, summary: `${scholarship.organization} · ${scholarship.fundingType} · ${scholarship.deadline}`, body: `${scholarship.description}\n\nIT relevance: ${scholarship.itRelevance}`, location: scholarship.location, startsAt: null, link: scholarship.applyUrl })),
+  ];
   const coursesToShow = [...learning];
   for (const course of catalog) {
     if (coursesToShow.length >= 2) break;
@@ -96,6 +103,6 @@ export default async function DashboardPage() {
       })}{!coursesToShow.length && <div className="dashboard-course-empty">No courses are available yet. Check back soon for a new learning path.</div>}</div>
     </section>
 
-    <Explore posts={opportunities} variant="landing" />
+    <Explore posts={explorePosts} variant="landing" />
   </div>;
 }
