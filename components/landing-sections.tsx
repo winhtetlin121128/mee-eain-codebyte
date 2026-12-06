@@ -44,7 +44,7 @@ export function LandingSections({ posts }: { posts: ExplorePost[] }) {
                           <p className="home-hero-description">Learn new skills, meet fellow builders, and find your next opportunity.</p>
                           <div className="home-hero-actions">
                             <Link className="home-hero-primary" href="/register">Join the community</Link>
-                            <Link className="home-hero-secondary" href="/app/activities">Explore opportunities</Link>
+                            <Link className="home-hero-secondary" href="/#opportunities">Explore opportunities</Link>
                           </div>
                           <p className="home-hero-note">Free to join · Events, learning, and projects</p>
                         </div>
