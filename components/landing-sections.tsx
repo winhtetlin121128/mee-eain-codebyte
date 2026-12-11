@@ -6,6 +6,7 @@ import { AnimatedLandingContent } from "@/components/animated-landing-content";
 import { LandingSky } from "@/components/landing-sky";
 import { Explore, type ExplorePost } from "@/components/explore";
 import { DeveloperTeam } from "@/components/developer-team";
+import { MeeEainMascot } from "@/components/mee-eain-mascot";
 
 const sections = [
   { id: "hero", number: "01", overline: "SEE WHAT'S OUT THERE", eyebrow: "FIND A NEW DIRECTION", before: "Follow your", accent: "curiosity." },
@@ -29,22 +30,11 @@ export function LandingSections({ posts }: { posts: ExplorePost[] }) {
                         <div className="home-hero-content">
                           <span className="home-hero-tag"><i aria-hidden="true" />Youth Builder Network</span>
                           <h1 className="home-hero-title" id="home-hero-title">Explore the world of <span>Mee-Eain</span></h1>
-                          <div className="home-hero-cat" role="img" aria-label="A flying cat carrying a lantern">
-                            {Array.from({ length: 9 }, (_, index) => (
-                              <img
-                                className="home-hero-cat-frame"
-                                key={index}
-                                src={`/lantern-cat/lantern-cat-frame-${String(index + 1).padStart(2, "0")}.png`}
-                                alt=""
-                                aria-hidden="true"
-                                style={{ animationDelay: `${index * -0.11}s` }}
-                              />
-                            ))}
-                          </div>
+                          <MeeEainMascot />
                           <p className="home-hero-description">Learn new skills, meet fellow builders, and find your next opportunity.</p>
                           <div className="home-hero-actions">
                             <Link className="home-hero-primary" href="/register">Join the community</Link>
-                            <Link className="home-hero-secondary" href="/app/activities">Explore opportunities</Link>
+                            <Link className="home-hero-secondary" href="/#opportunities">Explore opportunities</Link>
                           </div>
                           <p className="home-hero-note">Free to join · Events, learning, and projects</p>
                         </div>

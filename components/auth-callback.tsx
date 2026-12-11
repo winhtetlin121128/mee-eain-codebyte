@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/components/ui/logo";
@@ -9,8 +9,6 @@ import { completeAppSession } from "@/lib/auth/complete-client-session";
 export function AuthCallback() {
   const router = useRouter();
   const [error, setError] = useState("");
-  const started = useRef(false);
-
   useEffect(() => {
     let active = true;
     async function finishSignIn() {
@@ -21,10 +19,7 @@ export function AuthCallback() {
         if (active) setError(caught instanceof Error ? caught.message : "Could not finish signing in.");
       }
     }
-    if (!started.current) {
-      started.current = true;
-      void finishSignIn();
-    }
+    void finishSignIn();
     return () => { active = false; };
   }, [router]);
 

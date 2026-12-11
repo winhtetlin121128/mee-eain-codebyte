@@ -1,0 +1,514 @@
+[
+  {
+    "title": "Command Line: Introduction to Linux",
+    "topic": "Command Line",
+    "description": "Command Line learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Python for Beginners",
+    "topic": "Python",
+    "description": "Python learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://youtu.be/rfscVS0vtbw",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "SQL Tutorial",
+    "topic": "SQL",
+    "description": "SQL learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "CompTIA Security+: Professor Messer SY0-701, 121 free videos",
+    "topic": "CompTIA Security+",
+    "description": "CompTIA Security+ learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Google Cybersecurity Certificate",
+    "topic": "Google Cybersecurity Certificate",
+    "description": "Google Cybersecurity Certificate learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Forensics basics: Evidence Collection, Part 1",
+    "topic": "Forensics basics",
+    "description": "Forensics basics learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-300-evidence-collection-john-sammons-part-1-257362",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "JavaScript Course for Beginners",
+    "topic": "JavaScript",
+    "description": "JavaScript learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=Zi-Q0t4gMC8",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "C++ Tutorial for Beginners",
+    "topic": "C++",
+    "description": "C++ learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=vLnPwxZdW4Y",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Ethical hacking: Full Ethical Hacking Course, The Cyber Mentor",
+    "topic": "Ethical hacking",
+    "description": "Ethical hacking learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=3Kq1MIfTWCE",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Web testing: Ethical Hacking 101: Web App Penetration Testing",
+    "topic": "Web testing",
+    "description": "Web testing learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=2_lswM1S264",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "TryHackMe: Basic Pentesting walkthrough by HackerSploit",
+    "topic": "TryHackMe",
+    "description": "TryHackMe learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-tryhackme-basic-pentesting-walkthrough-174760",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Hack The Box: Penetration Testing Bootcamp by HackerSploit",
+    "topic": "Hack The Box",
+    "description": "Hack The Box learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Intermediate",
+    "url": "https://classcentral.com/course/youtube-penetration-testing-bootcamp-53185",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Pandas: Data Analysis with Python: NumPy, Pandas, visualization",
+    "topic": "Pandas",
+    "description": "Pandas learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=GPVsHOlRBBI",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "MITRE ATT&CK: Introduction to the MITRE ATT&CK Framework by HackerSploit",
+    "topic": "MITRE ATT&CK",
+    "description": "MITRE ATT&CK learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-introduction-to-the-mitre-att-ck-framework-307762",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "MITRE ATT&CK",
+    "topic": "MITRE ATT&CK",
+    "description": "MITRE ATT&CK learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://attack.mitre.org/resources/learn-more-about-attack/training/cti/",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Data Structures & Algorithms: Algorithms and Data Structures",
+    "topic": "Data Structures & Algorithms",
+    "description": "Data Structures & Algorithms learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=8hly31xKli0",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Git & GitHub: Git and GitHub for Beginners",
+    "topic": "Git & GitHub",
+    "description": "Git & GitHub learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Python, NumPy, Pandas, Matplotlib: Python for Data Science",
+    "topic": "Python, NumPy, Pandas, Matplotlib",
+    "description": "Python, NumPy, Pandas, Matplotlib learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=LHBE6Q9XlzI",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Machine Learning for Everybody",
+    "topic": "Machine Learning",
+    "description": "Machine Learning learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=i_LwzRVP7bg",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Machine Learning with Python and Scikit-Learn",
+    "topic": "Machine Learning",
+    "description": "Machine Learning learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Intermediate",
+    "url": "https://www.youtube.com/watch?v=hDKCxebp88A",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "GenAI: Non-Technical Intro to Generative AI",
+    "topic": "GenAI",
+    "description": "GenAI learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=y4SLh1cpap4",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "GenAI: Generative AI Full Course",
+    "topic": "GenAI",
+    "description": "GenAI learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=mEsleV16qdo",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Andrew Ng: CS229 full course, Autumn 2018",
+    "topic": "Andrew Ng",
+    "description": "Andrew Ng learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Intermediate",
+    "url": "https://classcentral.com/course/youtube-stanford-cs229-machine-learning-full-course-taught-by-andrew-ng-autumn-2018-107761",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "fast.ai: Practical Deep Learning for Coders",
+    "topic": "fast.ai",
+    "description": "fast.ai learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=0oyCUWLL_fU",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "ISTQB Foundation Tutorial by Software Testing Mentor",
+    "topic": "ISTQB Foundation",
+    "description": "ISTQB Foundation learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-istqb-foundation-tutorial-pass-istqb-foundation-certification-full-course-59657",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Playwright Automation Testing",
+    "topic": "Playwright",
+    "description": "Playwright learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-playwright-automation-tutorial-for-beginners-from-scratch-412487",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Playwright: Software Testing with Playwright",
+    "topic": "Playwright",
+    "description": "Playwright learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.freecodecamp.org/news/software-testing-with-playwright/",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "UI/UX Design: UI UX Design With Figma Full Course, Intellipaat",
+    "topic": "UI/UX Design",
+    "description": "UI/UX Design learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=8EPODCRnS1I",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Business analysis: Business Analyst Full Course, Intellipaat",
+    "topic": "Business analysis",
+    "description": "Business analysis learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=34VurPpy2Po",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Power BI Full Course",
+    "topic": "Power BI",
+    "description": "Power BI learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=WmiUdpmrG3g",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "HTML & CSS: Learn HTML & CSS",
+    "topic": "HTML & CSS",
+    "description": "HTML & CSS learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=a_iQb1lnAEQ",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "UI/UX Design: Learn Figma for UI/UX Design",
+    "topic": "UI/UX Design",
+    "description": "UI/UX Design learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.freecodecamp.org/news/learn-figma-for-ui-ux-design",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Startup School: Y Combinator Startup School talks",
+    "topic": "Startup School",
+    "description": "Startup School learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://ycombinator.com/blog/startup-school-videos",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "ITIL 4 Foundation Exam Preparation, Value Insights",
+    "topic": "ITIL 4 Foundation",
+    "description": "ITIL 4 Foundation learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-itil-4-foundation-free-exam-preparation-59672",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Agile and Scrum: Agile Scrum Full Course in 4 Hours, Simplilearn",
+    "topic": "Agile and Scrum",
+    "description": "Agile and Scrum learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=VFQtSqChlsk",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "AWS Cloud Practitioner: AWS Certified Cloud Practitioner (CLF-C01)",
+    "topic": "AWS Cloud Practitioner",
+    "description": "AWS Cloud Practitioner learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=SOTamWNgDKc",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "AWS Solutions Architect Associate: freeCodeCamp 50-hour course",
+    "topic": "AWS Solutions Architect Associate",
+    "description": "AWS Solutions Architect Associate learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Intermediate",
+    "url": "https://www.freecodecamp.org/news/pass-the-aws-certified-solutions-architect-associate-certification/",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Azure AZ-900: Azure Fundamentals course by Andrew Brown",
+    "topic": "Azure AZ-900",
+    "description": "Azure AZ-900 learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.freecodecamp.org/news/azure-fundamentals-certification-az-900-exam-course",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "CompTIA A+: Professor Messer A+ 220-1101",
+    "topic": "CompTIA A+",
+    "description": "CompTIA A+ learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.professormesser.com/free-a-plus-training/220-1101/220-1101-video/220-1101-training-course/",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "CompTIA A+ Full Course by Paul Browning",
+    "topic": "CompTIA A+",
+    "description": "CompTIA A+ learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/classroom/youtube-comptia-a-full-course-free-31-hours-140717",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Network+: Free Computer Networking Course",
+    "topic": "Network+",
+    "description": "Network+ learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.freecodecamp.org/news/free-computer-networking-course/",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "CompTIA Network+ Full Course",
+    "topic": "CompTIA Network+",
+    "description": "CompTIA Network+ learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/classroom/youtube-comptia-network-full-course-free-23-hours-140711",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Cisco CCNA: Free CCNA 200-301 Course by David Bombal",
+    "topic": "Cisco CCNA",
+    "description": "Cisco CCNA learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-free-cisco-ccna-200-301-course-80202",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Docker and Kubernetes: Docker Containers and Kubernetes Fundamentals",
+    "topic": "Docker and Kubernetes",
+    "description": "Docker and Kubernetes learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=kTp5xUtcalw",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Terraform Course for AWS",
+    "topic": "Terraform",
+    "description": "Terraform learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=SLB_c_ayRMo",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Arduino projects: Arduino Course for Beginners",
+    "topic": "Arduino projects",
+    "description": "Arduino projects learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=zJ-LqeX_fLU",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Modern Robotics: Northwestern lectures, 97 videos",
+    "topic": "Modern Robotics",
+    "description": "Modern Robotics learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-modern-robotics-all-videos-48187",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Modern Robotics: chapter-by-chapter playlists",
+    "topic": "Modern Robotics",
+    "description": "Modern Robotics learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "ROS: Robocademy free ROS 1 and ROS 2 sessions, 120+ videos",
+    "topic": "ROS",
+    "description": "ROS learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://discourse.openrobotics.org/t/free-ros-1-ros-2-video-tutorials-released/50730",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Node.js and Express.js Full Course",
+    "topic": "Node.js",
+    "description": "Node.js learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=Oe421EPjeBE",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "Arduino Course for Everybody",
+    "topic": "Arduino",
+    "description": "Arduino learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=DPqiIzK97K0",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "ESP32 and MQTT: Home Automation with ESP32",
+    "topic": "ESP32 and MQTT",
+    "description": "ESP32 and MQTT learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.freecodecamp.org/news/learn-iot-home-automation-by-building-a-project/",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "QGIS: Introduction to QGIS by GeoDelta Labs",
+    "topic": "QGIS",
+    "description": "QGIS learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-introduction-to-qgis-93222",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "GeoPandas: Geospatial Analysis with Python GeoPandas",
+    "topic": "GeoPandas",
+    "description": "GeoPandas learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-introduction-to-geospatial-analysis-with-python-geopandas-93221",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "NASA ARSET: ARSET trainings, recordings on YouTube",
+    "topic": "NASA ARSET",
+    "description": "NASA ARSET learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.earthdata.nasa.gov/learn/trainings",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Google Earth Engine: End-to-End Google Earth Engine by Spatial Thoughts, YouTube playlist",
+    "topic": "Google Earth Engine",
+    "description": "Google Earth Engine learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://courses.spatialthoughts.com/end-to-end-gee.html",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Google Earth Engine: NASA ARSET Earth Engine for land monitoring",
+    "topic": "Google Earth Engine",
+    "description": "Google Earth Engine learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://www.earthdata.nasa.gov/learn/trainings/using-google-earth-engine-land-monitoring-applications",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "React Course for Beginners",
+    "topic": "React",
+    "description": "React learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "GHG Protocol and ESG reporting: GHG Protocol's own e-learning",
+    "topic": "GHG Protocol and ESG reporting",
+    "description": "GHG Protocol and ESG reporting learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://ghgptechassistance.zendesk.com/hc/en-us/articles/45736817009812-GHG-Protocol-E-Learning-Courses",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "Project management: PMP Certification Full Course, Edureka",
+    "topic": "Project management",
+    "description": "Project management learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://cursa.app/en/free-course/pmp-certification-full-course-bibj",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "PostgreSQL: Learn PostgreSQL",
+    "topic": "PostgreSQL",
+    "description": "PostgreSQL learning resource from the provided career paths course list. Open the linked youtube video to study.",
+    "level": "Beginner",
+    "url": "https://www.youtube.com/watch?v=qw--VYLpxG4",
+    "sourceType": "YouTube video"
+  },
+  {
+    "title": "ITIL 4 Foundation eLearning",
+    "topic": "ITIL 4 Foundation",
+    "description": "ITIL 4 Foundation learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Beginner",
+    "url": "https://classcentral.com/course/youtube-itil-4-foundation-elearning-course-59675",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "ITIL 4 Managing Professional Transition Training",
+    "topic": "ITIL 4 Managing Professional",
+    "description": "ITIL 4 Managing Professional learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Intermediate",
+    "url": "https://classcentral.com/course/youtube-itil-4-managing-professional-transition-59426",
+    "sourceType": "Course hub"
+  },
+  {
+    "title": "ISTQB Test Manager course",
+    "topic": "ISTQB Test Manager",
+    "description": "ISTQB Test Manager learning resource from the provided career paths course list. Open the linked course hub to study.",
+    "level": "Intermediate",
+    "url": "https://classcentral.com/course/youtube-istqb-test-manager-2021-59660",
+    "sourceType": "Course hub"
+  }
+]

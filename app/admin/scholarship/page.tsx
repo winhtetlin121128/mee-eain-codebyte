@@ -1,0 +1,7 @@
+import { desc, eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import { opportunityApplications, scholarships, users } from "@/db/schema";
+import { AdminOpportunityManager } from "@/components/admin-opportunity-manager";
+import { seedWorkbookScholarships } from "@/lib/scholarship-catalog";
+export const dynamic = "force-dynamic";
+export default async function ScholarshipsAdminPage() { const db = getDb(); await seedWorkbookScholarships(db); const [rows, submissions] = await Promise.all([db.select().from(scholarships).orderBy(desc(scholarships.createdAt)), db.select({ opportunityId: opportunityApplications.opportunityId, id: opportunityApplications.id, name: users.name, email: users.email, resumeUrl: opportunityApplications.resumeUrl, portfolioUrl: opportunityApplications.portfolioUrl, note: opportunityApplications.note, status: opportunityApplications.status, submittedAt: opportunityApplications.createdAt }).from(opportunityApplications).innerJoin(users, eq(opportunityApplications.userId, users.id)).where(eq(opportunityApplications.opportunityType, "scholarship")).orderBy(desc(opportunityApplications.createdAt))]); const grouped = submissions.reduce<Record<string, typeof submissions>>((all, submission) => { (all[submission.opportunityId] ??= []).push(submission); return all; }, {}); return <AdminOpportunityManager kind="scholarship" records={rows.map((row) => ({ ...row, applicants: grouped[row.id] ?? [] }))} />; }

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { recordCourseWatch } from "@/lib/actions/user";
+import { getYouTubeVideoId } from "@/lib/course-resource";
 
 export type VideoCourse = { id: string; videoUrl: string | null; videoDurationSeconds: number | null; lessonsCount: number; lessonChapters: Array<{ title: string; startSeconds: number }> };
 type ProgressUpdate = { watchedSeconds: number; progress: number; completedParts: number[]; xpAwarded: number; durationSeconds: number; xpEarned: number };
@@ -19,7 +20,6 @@ function youtubeApi() {
   });
   return apiPromise;
 }
-function videoId(url: string) { try { const parsed = new URL(url); return parsed.hostname === "youtu.be" ? parsed.pathname.slice(1) : parsed.searchParams.get("v") ?? parsed.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? null; } catch { return null; } }
 function formatTime(seconds: number) { const safe = Math.max(0, Math.floor(seconds)); const hours = Math.floor(safe / 3600); const minutes = Math.floor((safe % 3600) / 60); return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}` : `${minutes}:${String(safe % 60).padStart(2, "0")}`; }
 
 export function CourseVideo({ course, initialWatched, initialProgress, initialCompletedParts, initialXpAwarded, initialPositionSeconds, onProgress }: {
@@ -36,7 +36,7 @@ export function CourseVideo({ course, initialWatched, initialProgress, initialCo
   const [watched, setWatched] = useState(initialWatched); const [progress, setProgress] = useState(initialProgress); const [duration, setDuration] = useState(course.videoDurationSeconds ?? 0);
   const [completedParts, setCompletedParts] = useState(initialCompletedParts); const [xpAwarded, setXpAwarded] = useState(initialXpAwarded); const [lastXpEarned, setLastXpEarned] = useState(0);
   useEffect(() => {
-    const id = course.videoUrl ? videoId(course.videoUrl) : null; if (!mountRef.current || !id) return;
+    const id = getYouTubeVideoId(course.videoUrl); if (!mountRef.current || !id) return;
     let poll: ReturnType<typeof setInterval> | undefined; let disposed = false; let lastSync = 0;
     const sync = (position: number, length: number) => {
       if (length < 1) return;
